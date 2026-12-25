@@ -1,6 +1,17 @@
 # Extreme expansions: why the shock position is wrong, and a conservative repair
 
-**Status: unreviewed.** The agent that wrote this was stopped before its final checks. No independent review has been done.
+**Status: reviewed, stands with limits** ([REVIEW.md](REVIEW.md)). Read these corrections first; the text below is the original.
+
+- **A simpler method does as well.** A plain uniform mesh started from the local exact Riemann solution, once the fan is 8 to 16 cells wide, matches or beats the telescoping
+  start for less work: on the density-gradient problem at N = 1600, 0.13% for 1.7e5 cell updates against 0.28% for 4.0e5. It needs the same information. So summary point 4 is wrong.
+  Telescoping keeps an advantage for smeared jumps and jumps created during the run.
+- **"0.01%" is a favourable setting.** Across the author's own settings it is 0.01 to 0.25%. The reviewer's separate code went from 19% to 0.1%.
+- **"N = 1600" is the base mesh.** The run starts with 3,100 cells, the finest 1/4096 of a base cell. Cost is 2.1 times uniform at N = 1600, but 21 times at N = 400.
+- **A bug affects every `telescope.py` and `breakout.py` table:** a bit-exact width test gives only 7 to 28% of uniform cells the intended slope. Conclusions survive (0.034% instead of
+  0.015%), the digits do not. **Not yet rerun.**
+- The law error ~ A/K holds for HLLC and HLL only. Merging cells heats the gas slightly, by as much as the quoted error.
+- `run` can return a failed state without raising an error.
+- **Gate 6 is not met:** the error does not fall on every refinement, and the four baselines were not reproduced first.
 
 Problem: gamma = 1.4, left (1, 0, 1), right (1e-M, 0, 1e-M), stopped when the exact shock has moved 0.25 of the domain.
 "Error" is always (shock distance - exact)/exact. All numbers were computed here in float64; raw output is in `results/`.
