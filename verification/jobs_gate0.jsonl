@@ -1,3 +1,3 @@
-{"name": "rule5-gpu1", "cmd": ["verification/gate0.py", "{session}", "{out}", "256,4096,16384"]}
-{"name": "rule5-gpu2", "cmd": ["verification/gate0.py", "{session}", "{out}", "256,4096,16384"]}
-{"name": "rule5-gpu3", "cmd": ["verification/gate0.py", "{session}", "{out}", "256,4096,16384"]}
+{"name": "rule6-gpu1", "cmd": ["verification/gate0.py", "{session}", "{out}", "256,4096,16384"]}
+{"name": "rule6-gpu2", "cmd": ["verification/gate0.py", "{session}", "{out}", "256,4096,16384"]}
+{"name": "rule6-gpu3", "cmd": ["verification/gate0.py", "{session}", "{out}", "256,4096,16384"]}

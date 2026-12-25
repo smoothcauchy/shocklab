@@ -61,3 +61,13 @@ The processor load says nothing about other use of the GPU.
 **Outcome of the fifth evaluation: no result.** Stopped by hand after 13 sessions, all void (`results/gate0_rule5_void.jsonl`). The PC was quiet enough to start each time, but "other load" came to 8 to 10% in every session.
 The check was flawed: while the benchmark runs, Windows itself does extra work for it, and the check counted that as other programs. Measured on 2026-12-25 with a small GPU case running: whole PC 26%, the benchmark
 8.3%, the System process 5% (2.5% without the benchmark), load that belongs to no process about 9%, all other programs together about 3%. The timings of the void sessions were not looked at.
+
+# Sixth evaluation, GPU only with the corrected idle check, written before its data
+
+The user approved counting only the processor time of other programs, with the 5% limit unchanged, and starting again. Points 1 to 6 of the fifth evaluation apply unchanged, with new sessions named `rule6`. The void
+sessions of the fifth evaluation do not count, and nobody has looked at their timings.
+
+**Tested before this was committed**, on the PC as it is, with a real GPU case: without a disturbance other programs read 4.8% and the run is accepted. One busy thread (8.3% of the PC) in Windows raises that to 14.9%, one in WSL to
+19.5%, and both runs are voided.
+
+**Known weaknesses**, besides those of the fifth evaluation: the correction makes sessions easier to accept, and it was made after 13 sessions had been rejected. A program that works mostly inside Windows itself is undercounted.
