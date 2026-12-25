@@ -1,10 +1,10 @@
 # Status
 
-**Current stage:** Gate 1 passed, with limits. **Gate 0 failed twice** on timing repeatability; the cause is now known.
+**Current stage:** Gate 1 passed, with limits. **Gate 0 failed three times** on timing repeatability. The GPU part is solved, the CPU part is not.
 
 | Gate | State |
 |---|---|
-| 0 Environment | **failed twice** on timing (3 of 24 cases, then 2 of 24). Cause found: the compiler picks a different GPU program in each process. Everything else passes (`docs/gates/stage-0.md`) |
+| 0 Environment | **failed three times** on timing. With the compiler pinned all 12 GPU cases pass, but 3 of 12 CPU cases miss. Everything else passes (`docs/gates/stage-0.md`) |
 | 1 Reproduce 2004 | **passed, with limits** at commit 0a993ba (`docs/gates/stage-1.md`). A bug in HLLC was fixed since. Every criterion was measured again and holds, but the gate procedure was not repeated |
 | 2 1D atlas | 18 schemes built and tested independently. Error sweep complete: 45,144 runs (`results/atlas/tables_errors_only.md`). Timings follow Gate 0, so no scheme is called faster yet |
 | 3 Adiabats | research ahead of schedule: `research/interval`, second version reviewed. Partial result with a known serious flaw |
@@ -13,7 +13,7 @@
 
 ## Next steps
 
-1. Third Gate 0 evaluation, with the compiler pinned (`docs/gates/stage-0-timing-rule.md`), then three atlas timing sessions.
+1. Settle the CPU part of the Gate 0 timing criterion (below), then three atlas timing sessions.
 2. Decide whether a third version of the adiabat scheme is worth building (`research/interval/NOTES.md`, section 7).
 3. Expansion study: add the exact-solution start to every comparison. (The tables hit by the cell-width bug are fixed and rerun.)
 4. Stage 2.
@@ -21,6 +21,8 @@
 ## Waiting on the user
 
 - **Licence.** The repository is public, and without one nobody else may legally reuse the code.
+- **CPU timings in Gate 0.** Proposed: judge the timing criterion on the GPU alone, with three fresh GPU sessions under the same limits, and report CPU timings with their spread. The alternative is to repeat with every
+  other program closed.
 - Protocol gaps: distribution of the random Riemann problems, end time of the boosted pulse, exact ghost cells for the collapse.
 
 ## Log
@@ -36,3 +38,4 @@
 - 2026-12-24: independent tests of the Stage 2 schemes found wrong HLLC wave speeds for colliding streams. Fixed.
 - 2026-12-24: atlas error sweep complete. Expansion tables rerun after the cell-width fix; conclusions unchanged.
 - 2026-12-24: compiler pinned for all timings and ties back to 10%, approved by the user.
+- 2026-12-24: third Gate 0 evaluation failed on 3 CPU cases. All GPU cases pass.

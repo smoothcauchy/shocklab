@@ -1,4 +1,4 @@
-# Gate 0: environment and exact solutions. FAILED on timing, twice
+# Gate 0: environment and exact solutions. FAILED on timing, three times
 
 Timing data from commit 3564db5, 2026-12-24, clean tree. Everything else from commit 0a993ba, clean checkout.
 
@@ -54,7 +54,30 @@ a slow program for the life of the process. Evidence (scripts in `verification/`
 - With `XLA_FLAGS=--xla_gpu_autotune_level=0` every process gets the same program, in all four combinations of scheme and precision tried. The two failing cases then repeat to 0.6% over three processes, at
   53.7 and 50.9 us, within 2% of the fastest seen.
 
-## What would fix it (second answer)
+## What would fix it (second answer, right for the GPU only)
 
-Switch the race off for every timing, and record the flag. The tie band could then return to 10%. That is a timing rule, so it needs the user's approval, and so does a third evaluation.
-Stage 0 has no stop rule.
+Switch the race off for every timing, and record the flag. The tie band goes back to 10%. The user approved this and a third evaluation.
+
+## Third evaluation: FAILED, 3 of 24 cases, all on the CPU
+
+Commit 87774cc, 2026-12-24, clean clone, compiler pinned, rule fixed in advance (`stage-0-timing-rule.md`): three sessions within 10%, max/min at most 1.20. Table: `results/gate0_rule3_table.md`.
+
+| Case | Sessions, us per step | Apart | Largest max/min inside a session |
+|---|---|---|---|
+| CPU float32 WENO5 N = 4096 | 1031, 1098, 1070 | 6.6% | **1.32** |
+| CPU float64 WENO5 N = 1024 | 404, 457, 453 | **13.0%** | 1.16 |
+| CPU float64 WENO5 N = 4096 | 1089, 1208, 1195 | **11.0%** | 1.12 |
+
+**All 12 GPU cases pass**, with sessions at most 9.0% apart. That confirms the diagnosis of the second evaluation: the two cases that had differed by 22% and 60% now agree to 2.0% and 1.8%.
+
+**Likely cause on the CPU: other load on the machine.** 14 of 36 CPU cases had max/min above 1.05, against 6 in the second evaluation, and all eight values above 1.09 fall in the second and third CPU session.
+WENO5 at these sizes runs on all 12 threads, so any other program slows it. Desktop programs were using most of one core when checked shortly afterwards. The load during the run itself was not logged, so this is not proven.
+
+## What it means
+
+GPU timings are now fit for claims at the 10% level. CPU timings of threaded cases are not, on a desktop that is in use. The protocol already treats CPU timings as diagnostic and takes headline runtimes from the GPU.
+
+## What would fix it (third answer)
+
+Either judge the timing criterion on the GPU alone and report CPU timings with their spread, or keep the criterion and repeat with every other program closed. The first changes the criterion after its result is
+known, so it would need the user's approval and fresh GPU sessions. Stage 0 has no stop rule.
