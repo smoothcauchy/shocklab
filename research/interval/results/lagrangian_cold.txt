@@ -1,0 +1,5 @@
+p0=1e-10 Lagrangian: shock half-width 0.0119; density at distance 0, .01, .02, .04, .06 from the centre: [125.619, 4.38, 2.869, 1.919, 1.545]
+interval N= 100 L1(rho) all 3.530e-01 outside centre 1.390e-01 | L1(p) 1.391e-02 | shock half-width 0.0350 | density at 0, .02, .04, .06: [6.652, 5.329, 3.115, 1.908] | p [0.3193, 0.308, 0.3089, 0.3113]
+interval N= 200 L1(rho) all 2.823e-01 outside centre 5.513e-02 | L1(p) 5.253e-03 | shock half-width 0.0225 | density at 0, .02, .04, .06: [10.268, 5.091, 2.109, 1.3] | p [0.3494, 0.345, 0.3425, 0.3427]
+interval N= 400 L1(rho) all 2.381e-01 outside centre 4.077e-02 | L1(p) 3.482e-03 | shock half-width 0.0188 | density at 0, .02, .04, .06: [15.311, 3.468, 1.49, 1.25] | p [0.343, 0.339, 0.3368, 0.335]
+interval N= 800 L1(rho) all 1.910e-01 outside centre 1.595e-02 | L1(p) 7.354e-04 | shock half-width 0.0131 | density at 0, .02, .04, .06: [23.273, 2.337, 1.706, 1.658] | p [0.3398, 0.3343, 0.3342, 0.3329]

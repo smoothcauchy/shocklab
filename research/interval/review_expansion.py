@@ -30,5 +30,6 @@ a4 = sp.factor(sp.simplify(DA.coeff(h, 4))); print('  X-K at h^4 =', a4, '| at r
 print('  extra from p* = largest of three: h^3 term = + g^2 |rho_x|^3/(24 rho^3) (since 1/p* = (1 - g h |rho_x|/rho + ..)/p)')
 # convexity of -(rho p)^(1/(g+1))
 a, m, E = sp.symbols('rho m E', positive=True); q = a*E-m**2/2; Q = sp.symbols('Q', positive=True); f = -q**(1/(g+1)); H = sp.hessian(f, (a, m, E))
-H = H.applyfunc(lambda z: sp.simplify(z/q**(1/(g+1)-2))); mi = [H[2, 2], H[1:, 1:].det(), H.det()]
-print('entropy: scaled Hessian minors (E), (m,E), (rho,m,E):', [sp.factor(sp.simplify(z)) for z in mi], ' q = rho E - m^2/2')
+b = 1/(g+1); hand = [b*(1-b)*a**2*q**(b-2), b**2*(1-b)*a**2*q**(2*b-3), b**3*(1-2*b)*q**(3*b-3)]   # all positive for q > 0 exactly when b < 1/2, i.e. g > 1
+mi = [H[2, 2], H[1:, 1:].det(), H.det()]; pt_ = [{a: 1.3, m: .7, E: 2.1, g: 1.4}, {a: .2, m: 1.9, E: 11., g: 5/3}, {a: 4., m: 3., E: 1.7, g: 3.}]
+print('entropy -(rho p)^(1/(g+1)): Hessian minors / closed forms b(1-b) rho^2 q^(b-2), b^2 (1-b) rho^2 q^(2b-3), b^3 (1-2b) q^(3b-3):', [[round(float((x/y).subs(p_)), 12) for x, y in zip(mi, hand)] for p_ in pt_])
