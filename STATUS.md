@@ -7,14 +7,14 @@
 | 0 Environment | **open.** Everything passes except that one CPU timing case may not repeat to 10%. A stricter rule was fixed in advance (`docs/gates/stage-0-timing-rule.md`); its runs are pending |
 | 1 Reproduce 2004 | **passed, with limits** (`docs/gates/stage-1.md`) |
 | 2 1D atlas | not started |
-| 3 Adiabats | research ahead of schedule: `research/interval`, second version, under review |
+| 3 Adiabats | research ahead of schedule: `research/interval`, second version reviewed. Partial result with a known serious flaw |
 | 4 Two dimensions, 5 Tuning | not started |
 | 6 Expansions | studied and reviewed; its gate is not met (`research/expansion/REVIEW.md`) |
 
 ## Next steps
 
 1. Six timing sessions on an idle machine, then decide Gate 0.
-2. Act on the second review of the adiabat scheme.
+2. Decide whether a third version of the adiabat scheme is worth building (`research/interval/NOTES.md`, section 7).
 3. Rerun the expansion tables affected by the cell-width bug, and add the exact-solution start to every comparison.
 4. Stage 2.
 

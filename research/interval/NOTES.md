@@ -1,12 +1,23 @@
 # Conserving total energy while keeping the adiabat: the energy-budget closure
 
-**Status: candidate scheme, second version, awaiting its second adversarial review.** The first version was refuted
-([REVIEW_THEORY.md](REVIEW_THEORY.md)): its main theorem was false for the code, and in a moving frame it heated cold gas like 1/pressure. The current version,
-`scheme.py`, was built to answer that review. No claim of novelty (`docs/NOVELTY_ADIABATS.md`).
+**Status: second version, reviewed twice. A partial result; do not use it as it stands.** The first version was refuted ([REVIEW_THEORY.md](REVIEW_THEORY.md)). The second
+([REVIEW_2.md](REVIEW_2.md)) keeps its theorems and conserves energy, but its global tolerance is a new flaw, and a much simpler switch does as well on the central test.
+No claim of novelty (`docs/NOVELTY_ADIABATS.md`).
+
+**What the second review established**
+- **The tolerance acts at a distance.** A violent region elsewhere in the domain, too far away to matter physically, hides shock heating in a quiet one: entropy behind the shock is 0.20, 0.38, 0.82, 0.96 of
+  the right value for N = 100 to 800. When the distant driver stops, the quiet gas heats in a burst. Doubling the box length also changes the answer.
+- **A simple switch does as well.** Use the transported adiabat where E - m^2/2rho < 1e-3 rho (max u - min u)^2/8, otherwise total energy. In the cold collision at rest, N = 400, its density error outside the core is
+  0.0051 against our 0.0106. That switch is global too, and fails the same distance test.
+- **The clip (3.2) brings no measurable benefit** over using the same budget as a plain on/off switch.
+- **The budget K is the useful part.** For cold smooth flow on coarse grids (N = 50) it gives density errors 8.5 to 17 times smaller than any fixed threshold tried.
+- **It is second order, not fifth, in smooth warm flow with varying entropy.** Cause: K leaves out entropy variation, and R/rho is reconstructed as if it were a cell average. Fixing both restores order 5 on that problem.
+- **Against a proper fifth-order scheme** it is worse on Noh (2.4 to 3.3 times) and Shu-Osher (1.5 to 1.8 times), 5% worse on Sod, 10% better on the shock collision, and costs 2 to 3.2 times as much.
+- **It can cool gas unphysically:** S falls to 0.16 of its initial value in 2 or 3 cells at the centre of a double rarefaction, at every N.
 
 **In one paragraph.** Cell averages cannot tell heat from unresolved motion. The scheme transports entropy as a fourth quantity and lets gas stay on its adiabat as long as
 the energy this leaves unexplained is small enough to be unresolved motion. The unexplained part is stored in the total energy and carried with the gas. Otherwise it becomes
-heat. Total energy is conserved to round-off. In every cold smooth flow tested, entropy is exact to round-off once the grid is fine enough, however cold the gas. Shocks converge.
+heat. Total energy is conserved to round-off. In the cold smooth flows tested, with one wave in the box, entropy is exact to round-off once the grid is fine enough. Shocks converge.
 
 ## 1. Problem and prior work
 
@@ -48,7 +59,7 @@ applied after every Runge-Kutta stage. Four things differ from the first version
 - **Pressure is reconstructed at faces**, from pbar = pa plus at most the acoustic sub-cell part. Contacts then stay in equilibrium. Sigma at faces is used only in the flux of R.
 - WENO-Z weights instead of WENO-JS.
 
-The base is fifth-order finite volume, HLLC, SSPRK(10,4). The tolerance uses a maximum over the whole domain, so the scheme is not strictly local.
+The base uses fifth-order reconstruction, HLLC and SSPRK(10,4), but the whole scheme is second order when entropy varies. The tolerance uses a maximum over the whole domain, so the scheme is not strictly local.
 
 ## 4. What is proved
 
@@ -97,7 +108,7 @@ Raw output: `results/v2_*.txt`. S0 is the initial entropy; "exact" means to roun
 
 **Contacts and entropy waves.** Moving 1000:1 contact: velocity error 2e-7 (first version 4.4 at N = 200). Entropy wave: density error 2.9e-9 at N = 200 (1.6e-4).
 
-**Ordinary shock tubes**, E1 at N = 400 against `standard`: Sod -12%, Lax +4%, collision +8%, strong shock +12%, Noh L1 -52%. Position errors converge.
+**Ordinary shock tubes.** Position errors converge. *Percentages against our `standard` mode were withdrawn: that baseline is weak. See the comparison with a proper fifth-order scheme above.*
 
 **Constants** (`results/v2_sensitivity.txt`): C1 from 0.5 to 2 and C2 from 0.25 to 4 change shock-tube errors by about 1% and Noh by 5%. C2 = 0 brings the frame failure back.
 
@@ -109,11 +120,19 @@ Raw output: `results/v2_*.txt`. S0 is the initial entropy; "exact" means to roun
 2. **Entropy is removed, not only added.** In Sod the closure removes 49%, 47%, 40%, 30% of what it adds for N = 100 to 800. In Noh the removed amount is 0.2% or less but *grows* with N. No discrete entropy inequality.
 3. **Overshoots.** Total variation reaches 1.13 in the shock collision (1.05 for `standard`). There is no characteristic decomposition.
 4. **Extreme expansions are not helped**: the 10^6:1 case has a 28% shock-position error at N = 400.
-5. The tolerance is global, and it hides shocks with velocity jumps below roughly (max u - min u)/N.
+5. The tolerance is global: see the second review, above. This is the most serious defect.
 6. Positivity is not guaranteed. One dimension, ideal gas, float64 only. Cost not measured: ten stages, one extra equation.
 7. `standard` and the dual-energy and de-averaging modes of `dual.py` are our own simplified versions, not the published codes.
 
-## 7. Scripts
+## 7. What a third version needs
+
+1. **A local tolerance** that moves at finite speed, tested on the distance, burst and multi-wave cases of `review2_bubble.py` and `review2_domain.py`.
+2. The full thermal term in K and reconstruction of R, rechecked on shocks and cold flow.
+3. A lower bound on entropy.
+4. A plain switch on the budget instead of the clip, unless some flow shows that the clip helps.
+5. A proper fifth-order scheme and the simple switch as baselines in every table.
+
+## 8. Scripts
 
 `scheme.py` the scheme; `v2.py`, `sensitivity.py`, `compare_lag.py`, `diag_moving.py`, `diag_tail.py` its tests; `lagref.py` the Lagrangian reference; `review_*.py` the reviewer's. First version and its
 intermediate repairs: `proto.py`, `high.py`, `repair.py`, `dual.py`.
