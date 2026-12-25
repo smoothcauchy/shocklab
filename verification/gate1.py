@@ -32,6 +32,11 @@ b = PROBLEMS["blast_wave"] if "blast_wave" in PROBLEMS else PROBLEMS["blast"]
 for s in SOD:
     o, f = solve(s, b, 400); U = b.initial(f); V = np.asarray(o.U); d = max(abs((V[i]-U[i]).sum()/U[i].sum()) for i in (0, 2)); worst = max(worst, d); print(f"blast wave {s} N=400 ok={bool(o.ok)} max density {V[0].max():.3f} mass/energy drift {d:.1e}", flush=True)
     o, f = solve(s, "sod", 400); U = p.initial(f); V = np.asarray(o.U); d = abs((V-U).sum(1)*(f[1]-f[0])-np.array([0, .9*p.t_end, 0])).max(); worst = max(worst, d); print(f"sod {s} N=400 drift with boundary pressure {d:.1e}")
+for s in SOD:   # closed boxes, where no assumption about boundary fluxes is needed. Walls: mass and energy. Periodic: all three.
+    for q, n in ((p, 100), (p, 200), (p, 400), (PROBLEMS["shu_osher"], 200), (PROBLEMS["shu_osher"], 800)):
+        f = q.faces(n); U = np.asarray(q.initial(f)); d = []
+        for bc, comp in (("reflect", (0, 2)), ("periodic", (0, 1, 2))): V = np.asarray(march(s, U, f[1]-f[0], q.t_end, q.gamma, bc=bc).U); d.append(max(abs((V[i]-U[i]).sum())/max(abs(U[i]).sum(), 1e-300) for i in comp))
+        worst = max(worst, *d); print(f"closed box {q.name} {s} N={n} drift walls {d[0]:.1e} periodic {d[1]:.1e}", flush=True)
 print(f"largest conservation drift {worst:.1e} (limit 1e-12)")
 L, R = (.1261192, 8.9047029, 782.92899), (6.591492, 2.2654207, 3.1544874); g = 1.4; T = .0039; cons = lambda W: np.stack([W[0], W[0]*W[1], W[2]/(g-1)+.5*W[0]*W[1]**2])
 for n in (100, 200, 400, 800):

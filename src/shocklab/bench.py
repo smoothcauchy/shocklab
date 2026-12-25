@@ -19,7 +19,7 @@ from . import march
 from .schemes import default_params
 
 MAX_BLOCK_STEPS = 200  # steps in one timed block; fewer if the whole run is shorter
-MIN_SAMPLE_SECONDS = 1.0  # each repeat lasts at least this long. With 0.2 s, GPU clock changes gave max/min up to 3
+MIN_SAMPLE_SECONDS = 1.0  # target length of a repeat, set from one short run, so repeats can be shorter. With 0.2 s, max/min reached 3
 MIN_REPEATS, MAX_SPREAD = 7, 1.20  # protocol section 3
 
 

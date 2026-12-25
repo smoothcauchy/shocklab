@@ -26,5 +26,6 @@
 | cpu | float64 | weno5 | 4096 | 1081.1 | 1140.7 | +5.5% | 1.06 | pass |
 
 24 cases, 0 outside the limits. Commit 5b71619, dirty: True, NVIDIA GeForce RTX 4070, driver 617.14, JAX 0.12.2
+Superseded rows, from sessions repeated under the protocol: 12. Of these, outside max/min 1.20: ['cpu1 float64 weno5 N=1024 1.22']
 GPU float64/float32 time: {'plm 256': 2.1, 'plm 4096': 2.3, 'plm 16384': 3.5, 'weno5 256': 3.4, 'weno5 4096': 3.8, 'weno5 16384': 7.4}
 GPU WENO5/PLM cost per unit of simulated time: {'float32 256': 4.7, 'float32 4096': 5.6, 'float32 16384': 4.1, 'float64 256': 7.7, 'float64 4096': 9.2, 'float64 16384': 8.6}

@@ -136,10 +136,13 @@ published numbers were known to its author, and both codes share the same readin
 
 ## CPU timings depend on the compiler (found at Gate 0)
 
-With JAX 0.12, the cost of the same scheme per cell and step jumps at particular array sizes (ns, float32, PLM: 37 at N = 3000, **179** at 4096, 108 at 16384; WENO5:
-662 at 1024, 288 at 2048). One core gives the same numbers, and so does gas at rest or moving, so neither threads nor denormal numbers explain it. It is a code-generation
-effect of up to 5x, larger than most differences between schemes. **CPU runtime ratios from JAX must not be read as properties of the schemes.** GPU timings show no such
-jumps between N = 256 and 16384.
+With JAX 0.12, cost per cell and step jumps with array size, for two different reasons.
+- **PLM** (float32): 37 ns at N = 3000, 179 at 4096. It is a threshold at which the compiled program changes, and it happens on one core too.
+- **WENO5** (float32): 662 ns at N = 1024, 288 at 2048. This is threading: the compiler starts splitting work across cores there. On one core there is no drop.
+
+These are effects of up to 5x, larger than most differences between schemes. **CPU runtime ratios from JAX must not be read as properties of the schemes**, and the thread count
+must be recorded with them. Denormal numbers are ruled out: gas at rest and moving gas cost the same. GPU timings show no such jumps between N = 256 and 16384. *(An earlier version of this section said that
+one core gives the same numbers for both schemes. The Gate 0 skeptic showed that this is wrong for WENO5.)*
 
 ## Mistakes caught while probing
 
