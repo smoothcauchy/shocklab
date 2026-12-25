@@ -32,3 +32,14 @@ back to 10%, and a third evaluation. Fixed here before any new run:
 **What differs from the second evaluation besides the flag:** PLM uses the corrected HLLC wave speeds, the harness can also time batches (not used here), records the flag, and marks a GPU record invalid without it.
 
 **Known weaknesses:** this is the third attempt. The flag was chosen after seeing that it makes the two failed cases repeat. It cannot help the CPU cases, one of which missed 10% in the first evaluation (12.3%).
+
+# Fourth evaluation, GPU only, written before its data
+
+The third evaluation failed on 3 CPU cases while all 12 GPU cases passed. The user then approved judging this criterion on the GPU alone, on fresh sessions. Fixed here before any new run:
+
+1. Three new GPU sessions, one after another, from a clean clone of the commit that adds this section, compiler pinned. The same 12 GPU cases, the same harness.
+2. Every case needs max/min at most 1.20 in **every** session, and all three session medians within **10%** of each other.
+3. No repeats. If any case fails either limit, Gate 0 fails again. The GPU sessions of the third evaluation do not count.
+4. The processor load of the whole PC is logged every 10 s, for information only. It decides nothing.
+
+**Known weakness:** the criterion was narrowed after its result was known, so a pass here says that GPU timings are repeatable and nothing about the CPU. WENO5 float32 N = 256 came to 9.0% last time, close to the limit.

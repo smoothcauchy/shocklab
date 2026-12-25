@@ -39,7 +39,8 @@ Stages 0 to 2 run in order. Stages 3 to 6 depend only on Stage 2, so any of them
 - JAX sees the GPU and runs in both precisions. The float32 to float64 speed ratio is recorded.
 - Star states match `PROTOCOL.md` to 5 digits, and agree with ExactPack on Sod, Lax and LeBlanc.
 - Exact cell averages conserve mass, momentum and energy to 1e-14.
-- Timing repeats stay within max/min 1.20, and three sessions agree within 10%. *(Was: a second session within 10%. The user approved three sessions within 15% after the first evaluation failed, and 10% again after the second.)*
+- GPU timing repeats stay within max/min 1.20, and three sessions agree within 10%. CPU timings are reported with their spread and not gated. *(Changed three times with the user's approval, each time
+  after a failed evaluation: the full history is in `docs/gates/stage-0.md`. The original asked for a second session within 10%, on both devices.)*
 
 ### Stage 1: reproduce 2004 (medium)
 

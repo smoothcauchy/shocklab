@@ -35,7 +35,7 @@ Density is the primary variable. Report velocity and pressure as well, but do no
 - At least 7 repeats: report the median and max/min. Repeat the session if max/min exceeds 1.20.
 - Record commit, dirty flag, device, driver, JAX version, precision, N, step count, CFL and, on the CPU, the processor model and thread count.
 - Samples aim at 1 s each, after one full-length warm-up that is not recorded. Shorter samples catch the GPU while its clock is still rising.
-- **Headline runtimes come from the GPU.** JAX's CPU cost per cell jumps by up to 5x with array size, through code generation and threading. CPU timings are diagnostic.
+- **Headline runtimes come from the GPU.** JAX's CPU cost per cell jumps by up to 5x with array size, through code generation and threading. CPU timings are diagnostic: report them with their spread, and base no headline on them.
 - Time every case in three sessions, each in its own process. The runtime is the median of the three session medians, and their spread (max/min - 1) is its uncertainty.
 - Set `XLA_FLAGS=--xla_gpu_autotune_level=0` for every timing and record it. Otherwise the compiler races kernels while it compiles, and each process may get a different program, up to 2x apart in speed.
 - Differences below 10% are ties.
@@ -104,3 +104,5 @@ Ideal gas, gamma = 1.4, unit domain and jump at x = 0.5 unless stated. States ar
   was chosen knowing that figure. The limit of 1.20 on max/min within a session is unchanged. The fourth Gate 0 criterion in `PLAN.md` was reworded to match.
 - 2026-12-24: the compiler's kernel race is switched off for all timings, and ties go back from 15% to 10%. Approved by the user after a second failed Gate 0 evaluation was traced to that race
   (`docs/gates/stage-0.md`). The fourth Gate 0 criterion in `PLAN.md` was reworded to match.
+- 2026-12-24: the Gate 0 timing criterion applies to the GPU only. Approved by the user after the third evaluation, in which all GPU cases passed and 3 of 12 CPU cases did not. CPU timings are still
+  reported, with their spread.

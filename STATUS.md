@@ -13,7 +13,7 @@
 
 ## Next steps
 
-1. Settle the CPU part of the Gate 0 timing criterion (below), then three atlas timing sessions.
+1. Fourth Gate 0 timing evaluation, GPU only (`docs/gates/stage-0-timing-rule.md`), then three atlas timing sessions.
 2. Decide whether a third version of the adiabat scheme is worth building (`research/interval/NOTES.md`, section 7).
 3. Expansion study: add the exact-solution start to every comparison. (The tables hit by the cell-width bug are fixed and rerun.)
 4. Stage 2.
@@ -21,8 +21,6 @@
 ## Waiting on the user
 
 - **Licence.** The repository is public, and without one nobody else may legally reuse the code.
-- **CPU timings in Gate 0.** Proposed: judge the timing criterion on the GPU alone, with three fresh GPU sessions under the same limits, and report CPU timings with their spread. The alternative is to repeat with every
-  other program closed.
 - Protocol gaps: distribution of the random Riemann problems, end time of the boosted pulse, exact ghost cells for the collapse.
 
 ## Log
@@ -39,3 +37,4 @@
 - 2026-12-24: atlas error sweep complete. Expansion tables rerun after the cell-width fix; conclusions unchanged.
 - 2026-12-24: compiler pinned for all timings and ties back to 10%, approved by the user.
 - 2026-12-24: third Gate 0 evaluation failed on 3 CPU cases. All GPU cases pass.
+- 2026-12-24: Gate 0 timing criterion limited to the GPU, approved by the user.
