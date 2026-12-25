@@ -20,17 +20,10 @@
 
 ## Waiting on the user
 
-- Approval of the two protocol additions below. `docs/PROTOCOL.md` has not been changed.
-- Licence, needed only before release.
-
-### Proposed protocol additions (from Zhao et al. 2019)
-
-1. **Dispersion guard.** A tuned scheme fails if Im(Phi) is above round-off at any reduced wavenumber in (0, pi]. This joins
-   the entropy-wave test and does not replace it.
-2. **Waves crossing a jump.** Add the scalar test u_t + (c u)_x = 0 with c = 2 for x < 0 and c = 1 for x > 0, fed by a small
-   sine wave. Report amplitude and phase error behind the jump. It has an exact solution, unlike Shu-Osher.
+- Licence. The repository is public, and without one nobody else may legally reuse the code.
 
 ## Log
 
 - 2026-12-24: planning finished. Literature review, code review, eight numerical probes, protocol, plan and agents.
 - 2026-12-24: read Zhao et al. 2019 in full. The gap holds, more narrowly stated. Added MPWENO5 and a ninth probe.
+- 2026-12-24: both protocol additions approved, tested against the paper's figures, and added.

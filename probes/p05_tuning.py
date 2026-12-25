@@ -21,5 +21,6 @@ J.pad = lambda U, n: jnp.pad(U, ((0, 0), (n, n)), mode='wrap')
 def wave(th, M):
     f = np.linspace(0, 1, M+1); r = 1+.2*(np.cos(2*np.pi*f[:-1])-np.cos(2*np.pi*f[1:]))/(2*np.pi)*M; U = jnp.asarray(P.cons(np.stack([r, np.ones(M), np.ones(M)]), g)); n = int(np.ceil(4*M*(1+np.sqrt(g/.8))/.9))
     return np.mean(abs(np.asarray(jax.jit(lambda U: jax.lax.scan(lambda V, _: (J.step_plm(V, 4*M/n, g, jnp.array(th)), None), U, None, length=n)[0])(U))[0]-r))
-print('smooth entropy wave, 4 periods, L1: cells | default | tuned on sod | tuned on lax')
-for M in (32, 64, 128, 256): e = [wave([2., 1.], M)]+[wave([a[best[k][0]], b[best[k][1]]], M) for k in ('sod', 'lax')]; print(f'  {M:3d}', ' | '.join(f'{v:.2e}' for v in e), f'  lax-tuned / default = {e[2]/e[0]:.1f}')
+print('smooth entropy wave, 4 periods. Convergence guard: observed order at least 1.9 on every refinement')
+for name, th in (('default', [2., 1.]), ('tuned on sod', [a[best['sod'][0]], b[best['sod'][1]]]), ('tuned on lax', [a[best['lax'][0]], b[best['lax'][1]]])):
+    e = np.array([wave(th, M) for M in (32, 64, 128, 256, 512)]); o = np.log2(e[:-1]/e[1:]); print(f'  {name:13s} L1 at N=32..512:', ' '.join(f'{v:.2e}' for v in e), '| orders', ' '.join(f'{v:.2f}' for v in o), '|', 'pass' if (o >= 1.9).all() else 'FAIL')

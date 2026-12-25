@@ -1,0 +1,19 @@
+(a) dispersion guard over 0 < phi < pi. Round-off floor from a scheme with exactly zero diffusion: 2e-17
+  first-order upwind   passes, least negative value -3.0e-04
+  minmod               passes, least negative value -2.4e-06
+  superbee             FAILS for phi 0.02 to 0.59, peak +4.2e-03
+  PLM default          passes, least negative value -1.5e-08
+  PLM tuned on Sod     passes, least negative value -3.0e-09
+  PLM tuned on Lax     FAILS for phi 0.02 to 0.32, peak +1.3e-05
+  WENO5                passes, least negative value -2.5e-11
+(b) waves crossing a jump, at phi2 = 0.5: amplitude error, phase error, total | read from their Fig. 6
+  first-order upwind   -0.392, +0.119, 0.403 | -0.4, +0.12, 0.40
+  minmod               -0.163, +0.178, 0.230 | -0.16, +0.17, 0.23
+  superbee             +0.148, +0.341, 0.392 | +0.15, -, 0.39
+  PLM default          +0.088, +0.358, 0.381 | 
+  PLM tuned on Sod     +0.127, +0.364, 0.404 | 
+  PLM tuned on Lax     +0.145, +0.365, 0.415 | 
+  WENO5                +0.038, +0.153, 0.160 | +0.02 to 0.04, +0.12 to 0.16, 0.16
+    same test with pure upwinding instead of flux splitting:
+  first-order upwind   -0.226, +0.047, 0.230
+  WENO5                -0.019, -0.009, 0.021

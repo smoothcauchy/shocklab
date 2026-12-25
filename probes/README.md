@@ -14,5 +14,6 @@ The package must not import this code.
 | `p07_checks.py` | Is the probe code itself correct? |
 | `p08_crossover.py` | Which scheme wins, given error and cost ratios? |
 | `p09_dispersion.py` | Can a one-wave test catch an over-sharpened limiter? |
+| `p10_wave_jump.py` | Do both checks from Zhao et al. work before they are frozen? |
 
 `core_np.py` holds the exact Riemann solver, `core_jax.py` the two schemes.

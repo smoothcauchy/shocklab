@@ -58,7 +58,8 @@ Stages 0 to 2 run in order. Stages 3 to 6 depend only on Stage 2, so any of them
   WENO5 without quadrature.
 - Riemann solvers: Lax-Friedrichs, HLL, HLLC, exact. Integrators: single-step tracing, RK2, SSPRK3.
 - Both precisions, CPU and GPU. Then IGR as the limiter-free rival.
-- A dispersion check for every scheme. It is cheap and explains smooth-flow behaviour.
+- The dispersion check and the wave-crossing-a-jump test for every reconstruction. Both are cheap and explain *why* a
+  scheme does well or badly.
 
 **Questions to answer**
 - How does the WENO5/PLM cost ratio vary with precision, grid size and device? *(Probe, CPU: 2.0 to 5.4.)*
@@ -107,7 +108,7 @@ Stages 0 to 2 run in order. Stages 3 to 6 depend only on Stage 2, so any of them
 
 **Gate 5**
 - Geometric-mean time-to-error on held-out problems at least 10% below the **best hand-made** scheme.
-- No held-out problem more than 5% worse. The smooth guard passes up to N = 512. *(The shock-tuned probe fails this.)*
+- No held-out problem more than 5% worse. Both smooth guards pass. *(The Lax-tuned probe fails both.)*
 - State plainly whether gradients beat brute force.
 
 **Stop after** two failed design rounds, and publish the negative result.
@@ -166,7 +167,6 @@ Forward runs use `lax.while_loop`. Reverse-mode runs use `lax.scan` with a fixed
 | Too broad | One research stage at a time, each with a stop rule |
 | Agents mark their own work | Separate implementer, verifier and skeptic; gates run by script |
 
-## Open questions for you
+## Open question
 
-1. Do you approve the two protocol additions proposed in `STATUS.md`?
-2. After Stage 2, do you agree that adiabats come before 2D?
+After Stage 2, do adiabats come before 2D? The plan assumes so.

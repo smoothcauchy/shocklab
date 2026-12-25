@@ -1,4 +1,4 @@
-1156 runs in 11.2 s including compilation
+1156 runs in 4.6 s including compilation
 sod        default (2,1) 2.316e-03 best 2.035e-03 at th=2.3 k4=1.4: 12% lower
 lax        default (2,1) 1.020e-02 best 6.301e-03 at th=2.6 k4=1.6: 38% lower
 strong     default (2,1) 4.636e-02 best 3.474e-02 at th=2.6 k4=1.6: 25% lower
@@ -12,8 +12,7 @@ AD [-0.00142, -0.000739] central differences [-0.00142, -0.000739]
 AD [-0.000367, -0.001016] central differences [-0.000367, -0.001016]
 AD [-0.000378, -0.000646] central differences [-0.000378, -0.000646]
 521-point line scan in th: slope sign changes 0 | largest neighbour jump / range 0.0082
-smooth entropy wave, 4 periods, L1: cells | default | tuned on sod | tuned on lax
-   32 5.33e-03 | 4.69e-03 | 4.88e-03   lax-tuned / default = 0.9
-   64 1.22e-03 | 1.15e-03 | 1.44e-03   lax-tuned / default = 1.2
-  128 2.73e-04 | 2.90e-04 | 6.15e-04   lax-tuned / default = 2.3
-  256 6.30e-05 | 7.83e-05 | 1.10e-03   lax-tuned / default = 17.5
+smooth entropy wave, 4 periods. Convergence guard: observed order at least 1.9 on every refinement
+  default       L1 at N=32..512: 5.33e-03 1.22e-03 2.73e-04 6.30e-05 1.46e-05 | orders 2.12 2.16 2.11 2.11 | pass
+  tuned on sod  L1 at N=32..512: 4.69e-03 1.15e-03 2.90e-04 7.83e-05 2.78e-05 | orders 2.03 1.98 1.89 1.49 | FAIL
+  tuned on lax  L1 at N=32..512: 4.88e-03 1.44e-03 6.15e-04 1.10e-03 1.02e-03 | orders 1.77 1.22 -0.84 0.12 | FAIL

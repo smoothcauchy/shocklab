@@ -14,6 +14,7 @@ Density is the primary variable. Report velocity and pressure as well, but do no
 | `x_shock` | Shock-position error / distance travelled. The shock is where density crosses the geometric mean of its two sides | Expansions |
 | `E_region` | `E1` restricted to a window around the shock, contact or fan | Diagnosis |
 | `overshoot` | Excess beyond the exact range / that range | Diagnosis |
+| `jump` | Amplitude, phase and total error of waves transmitted through a jump (section 6) | Diagnosis |
 | `conservation` | Relative drift of total mass, momentum and energy, minus boundary fluxes | Must be round-off |
 
 - Region windows are fixed in x/t, never in cells. Half-width: 10% of the shock-to-contact distance.
@@ -49,7 +50,11 @@ Density is the primary variable. Report velocity and pressure as well, but do no
 
 - Training: random Riemann problems from seeds 0-31, plus Sod, strong shock and shock collision.
 - Held out: random Riemann problems from seeds 1000-1063, plus Lax, double rarefaction, LeBlanc, blast wave and Shu-Osher.
-- Smooth guard: the entropy wave at N = 32 to 512. Observed order must stay at 1.9 or above on **every** refinement.
+- Smooth guards. A tuned scheme must pass **both**:
+  - *Convergence.* The entropy wave at N = 32 to 512. Observed order stays at 1.9 or above on **every** refinement.
+  - *Dispersion.* The scheme may not amplify any single wave. Apply its space discretisation to u_t + u_x = 0 for sine waves
+    at every resolvable reduced wavenumber phi in (0, pi), with N = 256, 64 phase shifts averaged, in float64. It fails if
+    the imaginary part of the modified wavenumber exceeds 1e-12 anywhere.
 - Looking at held-out results and then retuning uses up that set. Draw new seeds and log it here.
 
 ## 6. Problems
@@ -73,7 +78,19 @@ Ideal gas, gamma = 1.4, unit domain and jump at x = 0.5 unless stated. States ar
 - **Collapse:** gamma 5/3, rho = 1/(1-t), u = -x/(1-t), p = p0/(1-t)^gamma, end time 0.9, p0 = 1e-2, 1e-4, 1e-6.
 - **Boosted pulse:** rho = 1 + 0.2 exp(-((x-0.5)/0.08)^2), p = rho^gamma, u = M sqrt(gamma), M = 1 to 1000.
 - **Entropy wave:** rho = 1 + 0.2 sin(2 pi x), u = p = 1, periodic, 4 periods.
+- **Waves crossing a jump (scalar, Zhao et al. 2019):** u_t + (c u)_x = 0 on [-2, 2], with c = 2 for x < 0, c = 1 for x > 0
+  and the jump on a cell face. Inflow: u = 1 + 0.1 sin(2 pi (x - 2t)). Exact solution behind the jump:
+  u = 2 + 0.2 sin(4 pi (x - t)).
+  - Every scheme uses Lax-Friedrichs flux splitting with speed 2. With pure upwinding the flux is continuous across the jump
+    and the test becomes nearly trivial.
+  - Use SSPRK3 at a Courant number of 0.1 or less for 24 forcing periods. Fourier-analyse the last 4 in the second cell on
+    each side of the jump, and extrapolate both waves to the jump.
+  - Report the amplitude, phase and total error of the transfer ratio, whose exact value is 2 with no phase shift, at
+    downstream reduced wavenumbers 0.2, 0.5 and 0.8.
+  - Check: at 0.5 the total error is 0.40 for first-order upwind, 0.23 for minmod, 0.39 for superbee and 0.16 for WENO5.
 
 ## Change log
 
 - 2026-12-24: first version.
+- 2026-12-24: added the dispersion guard and the wave-crossing-a-jump test, both from Zhao et al. 2019. Approved by the user.
+  Both were tested first in `probes/p10_wave_jump.py`.

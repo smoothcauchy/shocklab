@@ -1,6 +1,7 @@
 # Planning evidence
 
-Numerical probes run on 2026-12-24 to test the assumptions the plan rests on. Item 11 was added after reading Zhao et al.
+Numerical probes run on 2026-12-24 to test the assumptions the plan rests on. Items 11 and 12 were added after reading Zhao
+et al. (2019).
 Code is in `probes/`, raw output in `probes/results/`. Everything ran on the CPU (Ryzen 5 5600X) with JAX 0.4.38
 under Windows. **Nothing here has been measured on the GPU.**
 
@@ -22,7 +23,8 @@ under Windows. **Nothing here has been measured on the GPU.**
 | 8 | What causes adiabat errors? | Mostly unresolved kinetic energy inside each cell, not round-off | Stage 3 has a concrete mechanism |
 | 9 | Are gradients needed for tuning? | They are correct, but brute force is nearly free with 2 parameters | Gradients must beat brute force (Stage 5) |
 | 10 | Is tuning on shocks alone safe? | No, it destroys convergence on smooth flow | Smooth-flow guard is mandatory |
-| 11 | Can a cheap check catch over-sharpened limiters? | Yes. It flags the bad one, passes the others, and needs no simulation | Proposed as an extra guard for Stage 5 |
+| 11 | Can a cheap check catch over-sharpened limiters? | Yes. It flags the bad one, passes the others, and needs no simulation | Added to the protocol as a second smooth guard |
+| 12 | Do the two checks from Zhao et al. work as worded? | Yes, once flux splitting is specified. Our numbers match theirs | Both are in the protocol |
 
 ## Details
 
@@ -82,12 +84,12 @@ exact (1 is perfect), float64:
 - In float32 at pressure 1e-6 and N=800 the corrected scheme is 29% low, so round-off then dominates.
 
 **9-10. Tuning (`p05`).** Two PLM parameters, N=200, four Riemann problems.
-- Brute force cut error by 12-38% against default PLM, using 1,156 runs in 11 s. Three of the four optima sat on the
+- Brute force cut error by 12-38% against default PLM, using 1,156 runs in 5 to 11 s. Three of the four optima sat on the
   edge of the search range.
 - Tuning on Sod and testing on Lax gives an error 25% above Lax's own optimum.
 - Forward-mode derivatives match central differences to all printed digits, and the landscape is smooth.
 - On a smooth wave the Lax-tuned scheme looks harmless at 32-64 cells but is 17.5x worse at 256, where its error *rises*
-  on refinement.
+  on refinement. The Sod-tuned scheme degrades later: its order falls to 1.89 at 256 cells and 1.49 at 512.
 
 **11. Dispersion check (`p09`).** Following Zhao et al. (2019), apply a scheme to one sine wave and read off its numerical
 diffusion, Im(Phi). A positive value means the wave is amplified.
@@ -96,6 +98,25 @@ diffusion, Im(Phi). A positive value means the wave is amplified.
   one whose error rises on refinement.
 - Linear theory for this family gives Im(Phi) = -phi^4 (3 - 2 k4) / 24, and the probe matches it at low wavenumber. **Any k4
   above 1.5 amplifies waves.** Three of the four tuned optima above had k4 = 1.6.
+
+**12. Testing the checks before freezing them (`p10`).**
+- *Dispersion guard.* Over the full range it passes first-order upwind, minmod, default PLM, Sod-tuned PLM and WENO5, and
+  fails superbee and Lax-tuned PLM. The round-off floor is 2e-17, far below the 1e-12 threshold.
+- **Both smooth guards are needed.** Sod-tuned PLM passes the dispersion guard but fails the convergence guard. Default PLM
+  passes both, with order 2.1 or above up to N = 512.
+- *Waves crossing a jump*, at downstream reduced wavenumber 0.5. The paper's values are read off its Fig. 6:
+
+| Scheme | Amplitude error | Phase error | Total error | Total in the paper |
+|---|---|---|---|---|
+| First-order upwind | -0.39 | 0.12 | 0.40 | 0.40 |
+| Minmod | -0.16 | 0.18 | 0.23 | 0.23 |
+| Superbee | +0.15 | 0.34 | 0.39 | 0.39 |
+| WENO5 | +0.04 | 0.15 | 0.16 | 0.16 |
+| Default PLM | +0.09 | 0.36 | 0.38 | not tested |
+
+- Default PLM passes waves through the jump with more than twice WENO5's error at the same resolution. That is a hint, not a
+  result, for the Stage 4 question: it says nothing about cost.
+- With pure upwinding WENO5's error drops from 0.16 to 0.02, so the test must fix the flux splitting.
 
 **The "peak" test (`p07`) is not usable as a gate.** Our PLM errors match GR04 under neither reading of their grid
 labels, and WENO5 without a positivity fix fails within two steps.
