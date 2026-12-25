@@ -3,13 +3,14 @@
 Compiled 2026-12-24. Bibliographic details of journal papers were checked against Crossref unless marked †.
 
 **How deeply each source was read:** [R] relevant sections read in full text; [S] full text skimmed or searched;
-[A] abstract or summary only. Treat [A] entries as leads. Read them before relying on them.
+[A] abstract or summary only; [C] known only because another source cites it. Treat [A] and [C] entries as leads. Read them
+before relying on them.
 
 ## What this means for the project
 
 | Idea | State of the field | Our opening |
 |---|---|---|
-| Error against runtime on shocked problems | Done in 2004, rarely since. None of the JAX codes reviewed does it | **Open, and useful even if every other idea fails** |
+| Error against runtime on shocked problems | Done in 2004, rarely since. The closest paper (2019) maps cost only for smooth waves | **Open, and useful even if every other idea fails** |
 | Curing adiabat errors in conservative schemes | Cause known in cosmology; the usual cures give up strict conservation | **Promising.** Novelty of the sub-cell correction is unverified |
 | Learning or tuning limiters | Crowded: at least six groups | Weak, unless judged on runtime and held-out problems |
 | Extreme expansions | Unsolved in general, with strong partial solutions | Open but hard |
@@ -20,9 +21,25 @@ Compiled 2026-12-24. Bibliographic details of journal papers were checked agains
 - **Greenough & Rider 2004** [R], JCP 196:259, [doi](https://doi.org/10.1016/j.jcp.2003.11.002),
   [open report](https://digital.library.unt.edu/ark:/67531/metadc1407685/). PLMDE had about half WENO5's error on Sod, at
   about one sixth of the cost. WENO5 won only on fine-grid Shu-Osher at equal N. This is the Stage 1 target.
-- **Zhao, Sun, Memmolo & Pirozzoli 2019** [A], JCP 376:924, [doi](https://doi.org/10.1016/j.jcp.2018.10.013). A framework
-  separating propagation error from error at shocks, with computational efficiency among its keywords. The closest prior
-  work to our atlas. The PDF was behind a bot check. **Must be read in full before Stage 2.**
+- **Zhao, Sun, Memmolo & Pirozzoli 2019** [R, in full], JCP 376:924, [doi](https://doi.org/10.1016/j.jcp.2018.10.013), open
+  access. **The closest prior work to our atlas.** It measures two things separately:
+  - *Propagation error* of single sine waves in smooth flow, turned into a map of cost against error from the CPU time per
+    point and step.
+  - *Shock-capturing error*, from a scalar model in which waves cross a jump in wave speed. The model has an exact solution.
+
+  **It never relates cost to error at shocks.** The authors stress that their cost map assumes smooth solutions, and their
+  one Euler test is judged from plots. That is exactly our opening. What we take from it:
+  - Every scheme is first order behind a shock, yet the errors differ widely between schemes.
+  - WENO5 with monotonicity-preserving bounds (MPWENO5) had among the lowest shock errors for well-resolved waves. It was
+    missing from our scheme list.
+  - Superbee is weakly anti-diffusive. The same test exposes an over-sharpened tuned limiter (`EVIDENCE.md`, item 11).
+  - Their warning applies to us too: no finite set of tests fully characterises a nonlinear scheme.
+- **Earlier work it builds on** [C]: cost-against-error maps by Colonius & Lele 2004,
+  [doi](https://doi.org/10.1016/j.paerosci.2004.09.001), and Pirozzoli 2007, [doi](https://doi.org/10.1016/j.jcp.2006.08.006);
+  the wave-and-jump model of Casper & Carpenter 1998, [doi](https://doi.org/10.1137/s1064827595294101); convergence behind
+  shocks by Engquist & Sjögreen 1998, [doi](https://doi.org/10.1137/s0036142997317584); post-shock oscillations by Arora &
+  Roe 1997, [doi](https://doi.org/10.1006/jcph.1996.5534). Our time-to-error formula follows the same scaling as these maps,
+  so it is not new.
 - **Rider & Kamm 2006** [A], [doi](https://doi.org/10.1007/3-540-31801-1_56). Asks whether higher order pays off for shocks.
 - **Motheau & Wakefield 2020** [A], CAMCoS 15:1, [arXiv](https://arxiv.org/abs/1902.06665). Second-order Godunov with PPM
   matched a fourth-order finite-volume WENO at lower cost.
@@ -122,7 +139,8 @@ Colella 1985 [doi](https://doi.org/10.1137/0906009) · PPM, Colella & Woodward 1
 [doi](https://doi.org/10.1016/0021-9991(84)90143-8) · PPM extrema limiter, Colella & Sekora 2008
 [doi](https://doi.org/10.1016/j.jcp.2008.03.034) · MP5, Suresh & Huynh 1997
 [doi](https://doi.org/10.1006/jcph.1997.5745) · WENO-JS, Jiang & Shu 1996 [doi](https://doi.org/10.1006/jcph.1996.0130) ·
-WENO-Z, Borges et al. 2008 [doi](https://doi.org/10.1016/j.jcp.2007.11.038) · TENO, Fu et al. 2016
+WENO-Z, Borges et al. 2008 [doi](https://doi.org/10.1016/j.jcp.2007.11.038) · MPWENO5, Balsara & Shu 2000 [C]
+[doi](https://doi.org/10.1006/jcph.2000.6443) · TENO, Fu et al. 2016
 [doi](https://doi.org/10.1016/j.jcp.2015.10.037) · Hybrids, Rider et al. 2007
 [doi](https://doi.org/10.1016/j.jcp.2007.02.023) · GRP, Ben-Artzi et al. 2006
 [doi](https://doi.org/10.1016/j.jcp.2006.01.044) · Blast wave, Woodward & Colella 1984

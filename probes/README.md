@@ -13,5 +13,6 @@ The package must not import this code.
 | `p06_shu_osher.py` | Which WENO5 variant matches the 2004 paper? Run with `ref` first |
 | `p07_checks.py` | Is the probe code itself correct? |
 | `p08_crossover.py` | Which scheme wins, given error and cost ratios? |
+| `p09_dispersion.py` | Can a one-wave test catch an over-sharpened limiter? |
 
 `core_np.py` holds the exact Riemann solver, `core_jax.py` the two schemes.

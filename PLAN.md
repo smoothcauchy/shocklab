@@ -4,7 +4,8 @@
 given error first on problems with shocks?* It then uses that machinery to attack two open problems from Bill Rider's blog.
 
 **What would count as success**
-1. A reproducible atlas of error against runtime on shocked problems. We found none in the codes reviewed.
+1. A reproducible atlas of error against runtime on shocked problems. We found none in the codes reviewed, and the closest
+   paper (Zhao et al. 2019) maps cost only for smooth waves.
 2. A conservative scheme that keeps cold adiabatic flow adiabatic.
 3. Stretch: a conservative scheme that handles million-to-one expansions at practical resolution.
 
@@ -33,7 +34,6 @@ Stages 0 to 2 run in order. Stages 3 to 6 depend only on Stage 2, so any of them
 
 - Create a Python 3.12 environment inside WSL with `uv`, JAX 0.12 and CUDA 13. Confirm the GPU works.
 - Build the package skeleton, the exact Riemann solver with cell averages, the error metrics and the timing harness.
-- Read Zhao et al. 2019 in full and adjust the protocol if it already covers something.
 
 **Gate 0**
 - JAX sees the GPU and runs in both precisions. The float32 to float64 speed ratio is recorded.
@@ -54,10 +54,11 @@ Stages 0 to 2 run in order. Stages 3 to 6 depend only on Stage 2, so any of them
 
 ### Stage 2: the 1D atlas (large)
 
-- Reconstructions: PLM family, PPM (1984 and 2008 limiters), MP5, WENO5-JS, WENO5-Z, TENO5, and finite-volume WENO5 without
-  quadrature.
+- Reconstructions: PLM family, PPM (1984 and 2008 limiters), MP5, WENO5-JS, WENO5-Z, MPWENO5, TENO5, and finite-volume
+  WENO5 without quadrature.
 - Riemann solvers: Lax-Friedrichs, HLL, HLLC, exact. Integrators: single-step tracing, RK2, SSPRK3.
 - Both precisions, CPU and GPU. Then IGR as the limiter-free rival.
+- A dispersion check for every scheme. It is cheap and explains smooth-flow behaviour.
 
 **Questions to answer**
 - How does the WENO5/PLM cost ratio vary with precision, grid size and device? *(Probe, CPU: 2.0 to 5.4.)*
@@ -167,6 +168,5 @@ Forward runs use `lax.while_loop`. Reverse-mode runs use `lax.scan` with a fixed
 
 ## Open questions for you
 
-1. GitHub: repository name, and public or private?
-2. Zhao et al. 2019 sits behind a bot check. Can you download the PDF?
-3. After Stage 2, do you agree that adiabats come before 2D?
+1. Do you approve the two protocol additions proposed in `STATUS.md`?
+2. After Stage 2, do you agree that adiabats come before 2D?

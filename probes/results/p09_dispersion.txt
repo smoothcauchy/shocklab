@@ -1,0 +1,8 @@
+N=256, phi from 0.025 to 1.99. Im(Phi) > 0 is anti-diffusive. Columns at phi = 0.025, 0.098, 0.196, 0.295, 0.417
+PLM default (2, 1)           -1.5e-08 -3.9e-06 -7.4e-05 -4.0e-04 -1.9e-03 | anti-diffusive for no phi
+  linear theory              -1.5e-08 -3.9e-06 -6.2e-05 -3.1e-04 -1.3e-03   = -phi^4 (3 - 2 k4) / 24, positive when k4 > 1.5
+PLM tuned on Sod (2.3, 1.4)  -3.0e-09 -8.0e-07 -2.1e-05 -1.3e-04 -6.8e-04 | anti-diffusive for no phi
+  linear theory              -3.0e-09 -7.7e-07 -1.2e-05 -6.3e-05 -2.5e-04   = -phi^4 (3 - 2 k4) / 24, positive when k4 > 1.5
+PLM tuned on Lax (2.6, 1.6)  +3.0e-09 +7.4e-07 +5.4e-06 +1.3e-05 -1.2e-04 | anti-diffusive for phi 0.025 to 0.32, peak +1.3e-05 at 0.27
+  linear theory              +3.0e-09 +7.7e-07 +1.2e-05 +6.3e-05 +2.5e-04   = -phi^4 (3 - 2 k4) / 24, positive when k4 > 1.5
+superbee                     +2.3e-06 +1.4e-04 +9.2e-04 +2.4e-03 +4.1e-03 | anti-diffusive for phi 0.025 to 0.59, peak +4.2e-03 at 0.44

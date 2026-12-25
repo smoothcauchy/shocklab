@@ -17,14 +17,20 @@
 
 1. Create the WSL environment and confirm that JAX sees the GPU.
 2. `verifier`: exact Riemann solver, cell averages and error metrics.
-3. `literature-scout`: read Zhao et al. 2019 in full, once the PDF is available.
 
 ## Waiting on the user
 
-- GitHub repository name and visibility. Nothing has been pushed.
-- The Zhao et al. 2019 PDF, which is behind a bot check.
+- Approval of the two protocol additions below. `docs/PROTOCOL.md` has not been changed.
 - Licence, needed only before release.
+
+### Proposed protocol additions (from Zhao et al. 2019)
+
+1. **Dispersion guard.** A tuned scheme fails if Im(Phi) is above round-off at any reduced wavenumber in (0, pi]. This joins
+   the entropy-wave test and does not replace it.
+2. **Waves crossing a jump.** Add the scalar test u_t + (c u)_x = 0 with c = 2 for x < 0 and c = 1 for x > 0, fed by a small
+   sine wave. Report amplitude and phase error behind the jump. It has an exact solution, unlike Shu-Osher.
 
 ## Log
 
 - 2026-12-24: planning finished. Literature review, code review, eight numerical probes, protocol, plan and agents.
+- 2026-12-24: read Zhao et al. 2019 in full. The gap holds, more narrowly stated. Added MPWENO5 and a ninth probe.

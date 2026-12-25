@@ -1,6 +1,6 @@
 # Planning evidence
 
-Numerical probes run on 2026-12-24, before the plan was written, to test the assumptions it rests on.
+Numerical probes run on 2026-12-24 to test the assumptions the plan rests on. Item 11 was added after reading Zhao et al.
 Code is in `probes/`, raw output in `probes/results/`. Everything ran on the CPU (Ryzen 5 5600X) with JAX 0.4.38
 under Windows. **Nothing here has been measured on the GPU.**
 
@@ -22,6 +22,7 @@ under Windows. **Nothing here has been measured on the GPU.**
 | 8 | What causes adiabat errors? | Mostly unresolved kinetic energy inside each cell, not round-off | Stage 3 has a concrete mechanism |
 | 9 | Are gradients needed for tuning? | They are correct, but brute force is nearly free with 2 parameters | Gradients must beat brute force (Stage 5) |
 | 10 | Is tuning on shocks alone safe? | No, it destroys convergence on smooth flow | Smooth-flow guard is mandatory |
+| 11 | Can a cheap check catch over-sharpened limiters? | Yes. It flags the bad one, passes the others, and needs no simulation | Proposed as an extra guard for Stage 5 |
 
 ## Details
 
@@ -87,6 +88,14 @@ exact (1 is perfect), float64:
 - Forward-mode derivatives match central differences to all printed digits, and the landscape is smooth.
 - On a smooth wave the Lax-tuned scheme looks harmless at 32-64 cells but is 17.5x worse at 256, where its error *rises*
   on refinement.
+
+**11. Dispersion check (`p09`).** Following Zhao et al. (2019), apply a scheme to one sine wave and read off its numerical
+diffusion, Im(Phi). A positive value means the wave is amplified.
+- Superbee peaks at +0.0042 near phi = 0.44, in line with Fig. 2(d) of the paper.
+- The default and Sod-tuned limiters are never positive. The Lax-tuned one is, for phi below about 0.32, and it is the
+  one whose error rises on refinement.
+- Linear theory for this family gives Im(Phi) = -phi^4 (3 - 2 k4) / 24, and the probe matches it at low wavenumber. **Any k4
+  above 1.5 amplifies waves.** Three of the four tuned optima above had k4 = 1.6.
 
 **The "peak" test (`p07`) is not usable as a gate.** Our PLM errors match GR04 under neither reading of their grid
 labels, and WENO5 without a positivity fix fails within two steps.
