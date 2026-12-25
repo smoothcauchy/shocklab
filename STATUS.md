@@ -5,8 +5,8 @@
 | Gate | State |
 |---|---|
 | 0 Environment | **failed twice** on timing (3 of 24 cases, then 2 of 24). Cause found: the compiler picks a different GPU program in each process. Everything else passes (`docs/gates/stage-0.md`) |
-| 1 Reproduce 2004 | **passed, with limits** (`docs/gates/stage-1.md`) |
-| 2 1D atlas | code written, under test. Its timings wait for the decision below |
+| 1 Reproduce 2004 | **passed, with limits** at commit 0a993ba (`docs/gates/stage-1.md`). A bug in HLLC was fixed since. Every criterion was measured again and holds, but the gate procedure was not repeated |
+| 2 1D atlas | 18 schemes built and tested independently. Error sweep running. Timings wait for the decision below |
 | 3 Adiabats | research ahead of schedule: `research/interval`, second version reviewed. Partial result with a known serious flaw |
 | 4 Two dimensions, 5 Tuning | not started |
 | 6 Expansions | studied and reviewed; its gate is not met (`research/expansion/REVIEW.md`) |
@@ -35,3 +35,4 @@
 - 2026-12-24: three protocol clarifications approved and added.
 - 2026-12-24: Gate 0 failed on timing repeatability, under a rule fixed before the data.
 - 2026-12-24: three-session rule and 15% ties approved. Gate 0 failed again. Cause traced to the compiler's kernel race.
+- 2026-12-24: independent tests of the Stage 2 schemes found wrong HLLC wave speeds for colliding streams. Fixed.

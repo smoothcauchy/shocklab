@@ -156,7 +156,9 @@ GPU timings taken without that flag, ours or anyone's, need several separate pro
   the right one, while the true shocks move at -0.4 and +0.4. HLLC then returned a mass flux of 1 where symmetry requires 0. No earlier test had two streams meeting faster than Mach 1.8 each. The speeds now follow Batten
   et al. 1997 and cannot cross. The Gate 1 criteria were measured again and still hold. The planning probes and `research/expansion/solver.py` keep the old formula. Expansions have no colliding streams.
 - **The 2008 PPM limiter is sensitive to round-off next to shocks.** In a Mach 1.9 collision at N = 100, changing the input in its last digit changes the density of a cell by up to 0.12, against about 1e-14 for nine other
-  schemes. McCorquodale & Colella 2011 report the same sensitivity. Results for `ppm08` and `ppm08_rk3` near shocks carry that uncertainty.
+  schemes. The cause is a jump in the limiter itself, on a plateau of two equal cells between two jumps, which a symmetric collision always has at its centre: cells (2, 1, 1, 2, 2) give the edge value 1, and 4/3 if the
+  second cell is lowered by one unit in the last place. It comes from the "or" in the extremum test, which later papers give as a correction of Eq. (20); we have not seen the original text. McCorquodale & Colella 2011
+  report round-off sensitivity as well. Results for `ppm08` and `ppm08_rk3` near shocks carry that uncertainty.
 
 ## Mistakes caught while probing
 
