@@ -10,7 +10,7 @@ Density is the primary variable. Report velocity and pressure as well, but do no
 | Name | Definition | Use |
 |---|---|---|
 | `E1` | sum(abs(rho - ref)) / sum(ref), both as cell averages | **Primary** |
-| `E_GR` | mean(abs(rho - exact) / exact), exact solution sampled at cell centres | Reproducing GR04, and expansions, where `E1` barely sees the thin gas |
+| `E_GR` | mean(abs(rho - exact) / exact), exact solution sampled at cell centres. Where no exact solution exists, the reference is averaged over cells instead, as GR04 did | Reproducing GR04, and expansions, where `E1` barely sees the thin gas |
 | `x_shock` | Shock-position error / distance travelled. The shock is where density crosses the geometric mean of its two sides | Expansions |
 | `E_region` | `E1` restricted to a window around the shock, contact or fan | Diagnosis |
 | `overshoot` | Excess beyond the exact range / that range | Diagnosis |
@@ -33,7 +33,9 @@ Density is the primary variable. Report velocity and pressure as well, but do no
 - One timing job at a time, on an otherwise idle machine. Record GPU memory already in use by the desktop.
 - Report compile time separately. Call `block_until_ready`. Time a scanned block of steps, not single dispatches.
 - At least 7 repeats: report the median and max/min. Repeat the session if max/min exceeds 1.20.
-- Record commit, dirty flag, device, driver, JAX version, precision, N, step count and CFL.
+- Record commit, dirty flag, device, driver, JAX version, precision, N, step count, CFL and, on the CPU, the processor model and thread count.
+- Samples aim at 1 s each, after one full-length warm-up that is not recorded. Shorter samples catch the GPU while its clock is still rising.
+- **Headline runtimes come from the GPU.** JAX's CPU cost per cell jumps by up to 5x with array size, through code generation and threading. CPU timings are diagnostic.
 - Differences below 10% are ties.
 
 ## 4. Comparing schemes
@@ -94,3 +96,5 @@ Ideal gas, gamma = 1.4, unit domain and jump at x = 0.5 unless stated. States ar
 - 2026-12-24: first version.
 - 2026-12-24: added the dispersion guard and the wave-crossing-a-jump test, both from Zhao et al. 2019. Approved by the user.
   Both were tested first in `probes/p10_wave_jump.py`.
+- 2026-12-24: three clarifications, approved by the user. (a) `E_GR` uses cell-averaged references where no exact solution exists. (b) Timing samples aim at 1 s after a full warm-up; this
+  records a harness change made after the first Gate 0 attempt had failed. (c) CPU records carry processor and thread count, and headline runtimes come from the GPU.

@@ -21,8 +21,6 @@
 ## Waiting on the user
 
 - **Licence.** The repository is public, and without one nobody else may legally reuse the code.
-- **Three protocol clarifications.** (a) `E_GR` compares with cell-averaged references where no exact solution exists, as GR04 did. (b) Log the harness change to 1 s samples. (c) Record the thread count with
-  CPU timings, and base headline runtimes on the GPU, because JAX's CPU cost jumps with array size.
 - Protocol gaps: distribution of the random Riemann problems, end time of the boosted pulse, exact ghost cells for the collapse.
 
 ## Log
@@ -32,3 +30,4 @@
 - 2026-12-24: both protocol additions approved, tested against the paper's figures, and added.
 - 2026-12-24: Stage 0-1 code and tests, novelty check, adversarial review of the adiabat closure, expansion study. Stopped at the usage limit.
 - 2026-12-25: second implementation, reviews of the expansion study and of both gates. Gate 1 passed with limits.
+- 2026-12-24: three protocol clarifications approved and added.

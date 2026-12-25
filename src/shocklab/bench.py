@@ -2,6 +2,7 @@
 
 import json
 import math
+import os
 import platform
 import shutil
 import subprocess
@@ -117,6 +118,15 @@ def _command(*args):
     return done.stdout.strip()
 
 
+def _cpu_model():
+    """Processor name from /proc/cpuinfo where it exists, otherwise what Python reports."""
+    try:
+        lines = Path("/proc/cpuinfo").read_text(encoding="utf-8").splitlines()
+        return next(line.split(":", 1)[1].strip() for line in lines if line.startswith("model name"))
+    except (OSError, StopIteration):
+        return platform.processor() or platform.machine()
+
+
 def _metadata():
     device = jax.devices()[0]
     here = str(Path(__file__).parent)
@@ -129,7 +139,8 @@ def _metadata():
         "platform": device.platform,
         "device": device.device_kind,
         "os": platform.system(),
-        "cpu": platform.processor() or platform.machine(),
+        "cpu": _cpu_model(),
+        "cpu_threads": len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count(),
     }
 
 
