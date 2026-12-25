@@ -1,5 +1,6 @@
 """Interval scheme against the independent Lagrangian reference on the cold collision. usage: compare_lag.py p0 mode N[,N..]"""
 import sys, numpy as np, dual as D, lagref as L
+if sys.argv[2] == 'v2': import high as H, scheme as S; H.march = S.march
 p0 = float(sys.argv[1]); g = 5/3; Ns = [int(v) for v in sys.argv[3].split(',')]; ref = {}
 f = L.cell_means(4000, p0, 3200)
 def shock(r, x):  # outermost place where density crosses 3 (between the pre-shock and post-shock values), averaged over both sides

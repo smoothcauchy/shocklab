@@ -1,0 +1,25 @@
+boosted V=10 p0=1e-06 N=  50 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 106
+boosted V=10 p0=1e-06 N= 100 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 211
+boosted V=10 p0=1e-06 N= 200 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 421
+boosted V=10 p0=1e-06 N= 400 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 841
+boosted V=10 p0=1e-12 N=  50 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 106
+boosted V=10 p0=1e-12 N= 100 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 211
+boosted V=10 p0=1e-12 N= 200 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 421
+boosted V=10 p0=1e-12 N= 400 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 841
+boosted V=100 p0=1e-10 N=  50 interval  S/S0 max 5.823e+06 min 1.000e+00 mass-mean 1.4584e+06 cells off by >1% 0.500 clip share 8.9e-05 steps 965
+boosted V=100 p0=1e-10 N= 100 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 1929
+boosted V=100 p0=1e-10 N= 200 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 3858
+boosted V=0 p0=1e-14 N=  50 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 10
+boosted V=0 p0=1e-14 N= 100 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 20
+boosted V=0 p0=1e-14 N= 200 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 39
+patch V=1 p0=1e-10 N=  50 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 10
+patch V=1 p0=1e-10 N= 100 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 20
+patch V=1 p0=1e-10 N= 200 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 40
+patch V=1 p0=1e-10 N= 400 interval  S/S0 max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 0.0e+00 steps 80
+contact 1:0.001 V=1 N= 100 interval  max|p-1| 2.19e-07 mean|p-1| 2.26e-08 max|u-V| 2.42e-07 mean|u-V| 4.39e-08
+contact 1:0.001 V=1 N= 200 interval  max|p-1| 1.74e-07 mean|p-1| 2.57e-08 max|u-V| 2.28e-07 mean|u-V| 7.40e-08
+contact 1:0.001 V=1 N= 400 interval  max|p-1| 1.50e-07 mean|p-1| 9.57e-09 max|u-V| 1.46e-07 mean|u-V| 4.58e-08
+entropy wave N=  50 interval  mean|rho error| 1.04e-06 max|p-1| 4.46e-07
+entropy wave N= 100 interval  mean|rho error| 4.06e-08 max|p-1| 5.90e-08
+entropy wave N= 200 interval  mean|rho error| 2.94e-09 max|p-1| 7.45e-09
+entropy wave N= 400 interval  mean|rho error| 3.13e-10 max|p-1| 9.33e-10

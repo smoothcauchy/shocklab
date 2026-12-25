@@ -1,0 +1,9 @@
+C1=0.5 C2=1: boosted S-1 1e-14 | moving shocks S ahead 1 | sod E1 4.50e-03 TV 1.02 | collision E1 1.64e-02 TV 1.07 | strong E1 6.34e-02 TV 1.01 | Noh L1 1.62e-02 wall 4.13
+C1=1 C2=0: boosted S-1 6e+03 | moving shocks S ahead 1.01 | sod E1 4.51e-03 TV 1.02 | collision E1 1.65e-02 TV 1.08 | strong E1 6.32e-02 TV 1.01 | Noh L1 1.69e-02 wall 4.16
+C1=1 C2=0.25: boosted S-1 1e-14 | moving shocks S ahead 1 | sod E1 4.51e-03 TV 1.02 | collision E1 1.64e-02 TV 1.08 | strong E1 6.32e-02 TV 1.01 | Noh L1 1.68e-02 wall 4.16
+C1=1 C2=1: boosted S-1 1e-14 | moving shocks S ahead 1 | sod E1 4.50e-03 TV 1.02 | collision E1 1.64e-02 TV 1.08 | strong E1 6.31e-02 TV 1.01 | Noh L1 1.68e-02 wall 4.16
+C1=1 C2=4: boosted S-1 1e-14 | moving shocks S ahead 1 | sod E1 4.50e-03 TV 1.02 | collision E1 1.65e-02 TV 1.07 | strong E1 6.28e-02 TV 1.01 | Noh L1 1.67e-02 wall 4.16
+C1=2 C2=1: boosted S-1 1e-14 | moving shocks S ahead 1 | sod E1 4.50e-03 TV 1.02 | collision E1 1.64e-02 TV 1.08 | strong E1 6.28e-02 TV 1.01 | Noh L1 1.76e-02 wall 4.22
+V=0 p0=1e-10 N=200, shocks formed: relative drift of mass, momentum, energy ['3e-14', '2e-16', '3e-14']
+V=10 p0=1e-06 N=200, shocks formed: relative drift of mass, momentum, energy ['3e-13', '3e-13', '3e-13']
+V=0 p0=1e-02 N=200, shocks formed: relative drift of mass, momentum, energy ['3e-14', '1e-16', '3e-14']

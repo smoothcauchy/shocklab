@@ -1,0 +1,64 @@
+collide V=0 p0=1e-14 N= 100 interval  S/S0 ahead of the shocks max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 1.1e-01 steps 111
+                     centre rho 5.9920 p 0.33489
+collide V=0 p0=1e-14 N= 200 interval  S/S0 ahead of the shocks max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 9.1e-02 steps 222
+                     centre rho 6.4270 p 0.33656
+collide V=0 p0=1e-14 N= 400 interval  S/S0 ahead of the shocks max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 7.1e-02 steps 446
+                     centre rho 6.3746 p 0.33530
+collide V=10 p0=1e-06 N= 100 interval  S/S0 ahead of the shocks max 3.915e+01 min 1.000e+00 mass-mean 2.0508e+00 cells off by >1% 0.150 clip share 1.3e-01 steps 1108
+                     centre rho 3.4892 p 0.32892
+collide V=10 p0=1e-06 N= 200 interval  S/S0 ahead of the shocks max 1.001e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 1.1e-01 steps 2221
+                     centre rho 4.7971 p 0.33450
+collide V=10 p0=1e-06 N= 400 interval  S/S0 ahead of the shocks max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 8.2e-02 steps 4438
+                     centre rho 6.0482 p 0.33741
+collide V=10 p0=1e-12 N= 100 interval  S/S0 ahead of the shocks max 3.584e+07 min 1.000e+00 mass-mean 9.2965e+05 cells off by >1% 0.350 clip share 1.3e-01 steps 1108
+                     centre rho 3.4890 p 0.32892
+collide V=10 p0=1e-12 N= 200 interval  S/S0 ahead of the shocks max 1.411e+00 min 1.000e+00 mass-mean 1.0069e+00 cells off by >1% 0.037 clip share 1.1e-01 steps 2221
+                     centre rho 4.7973 p 0.33449
+collide V=10 p0=1e-12 N= 400 interval  S/S0 ahead of the shocks max 1.000e+00 min 1.000e+00 mass-mean 1.0000e+00 cells off by >1% 0.000 clip share 8.3e-02 steps 4438
+                     centre rho 6.0483 p 0.33741
+collide V=100 p0=1e-06 N= 100 interval  S/S0 ahead of the shocks max 6.677e+03 min 1.000e+00 mass-mean 3.7264e+02 cells off by >1% 0.500 clip share 5.7e-02 steps 10101
+                     centre rho 2.6950 p 0.36766
+collide V=100 p0=1e-06 N= 200 interval  S/S0 ahead of the shocks max 1.951e+02 min 1.000e+00 mass-mean 5.4132e+00 cells off by >1% 0.163 clip share 7.8e-02 steps 20221
+                     centre rho 3.7896 p 0.33625
+p0=1e-10 Lagrangian: shock half-width 0.0119; density at distance 0, .01, .02, .04, .06 from the centre: [125.619, 4.38, 2.869, 1.919, 1.545]
+v2 N= 100 L1(rho) all 2.431e-01 outside centre 5.573e-02 | L1(p) 3.033e-03 | shock half-width 0.0250 | density at 0, .02, .04, .06: [6.373, 3.308, 1.956, 1.432] | p [0.3341, 0.3345, 0.3323, 0.3315]
+v2 N= 200 L1(rho) all 2.015e-01 outside centre 1.964e-02 | L1(p) 1.915e-03 | shock half-width 0.0200 | density at 0, .02, .04, .06: [13.595, 4.07, 1.881, 1.373] | p [0.3411, 0.3355, 0.3347, 0.3339]
+v2 N= 400 L1(rho) all 1.658e-01 outside centre 1.058e-02 | L1(p) 9.393e-04 | shock half-width 0.0137 | density at 0, .02, .04, .06: [14.032, 2.647, 1.703, 1.517] | p [0.335, 0.3354, 0.3349, 0.3338]
+v2 N= 800 L1(rho) all 1.352e-01 outside centre 2.874e-03 | L1(p) 4.029e-04 | shock half-width 0.0119 | density at 0, .02, .04, .06: [32.312, 2.638, 1.92, 1.551] | p [0.3373, 0.3345, 0.3338, 0.3327]
+p0=1e-02 Lagrangian: shock half-width 0.0203; density at distance 0, .01, .02, .04, .06 from the centre: [8.263, 8.253, 4.027, 1.968, 1.538]
+v2 N= 100 L1(rho) all 1.601e-01 outside centre 7.308e-02 | L1(p) 4.602e-03 | shock half-width 0.0300 | density at 0, .02, .04, .06: [6.34, 4.47, 2.526, 1.572] | p [0.3433, 0.3403, 0.3364, 0.3345]
+v2 N= 200 L1(rho) all 4.848e-02 outside centre 1.181e-02 | L1(p) 8.577e-04 | shock half-width 0.0250 | density at 0, .02, .04, .06: [8.505, 4.252, 1.947, 1.448] | p [0.3413, 0.341, 0.3412, 0.3401]
+v2 N= 400 L1(rho) all 2.376e-02 outside centre 4.972e-03 | L1(p) 3.702e-04 | shock half-width 0.0225 | density at 0, .02, .04, .06: [8.451, 4.183, 2.007, 1.516] | p [0.3416, 0.3404, 0.3398, 0.3388]
+v2 N= 800 L1(rho) all 1.127e-02 outside centre 2.419e-03 | L1(p) 2.120e-04 | shock half-width 0.0213 | density at 0, .02, .04, .06: [8.32, 4.028, 1.973, 1.542] | p [0.3416, 0.3405, 0.3396, 0.3385]
+sod       N= 100 E1 8.990e-03 E_GR 1.411e-02 x_shock +8.15e-03 TV 1.034 entropy added 4.1e-03 removed 2.0e-03
+sod       N= 200 E1 4.504e-03 E_GR 7.495e-03 x_shock +4.64e-03 TV 1.023 entropy added 3.2e-03 removed 1.5e-03
+sod       N= 400 E1 2.339e-03 E_GR 4.001e-03 x_shock +2.55e-03 TV 1.015 entropy added 2.5e-03 removed 9.9e-04
+sod       N= 800 E1 1.246e-03 E_GR 2.260e-03 x_shock +1.36e-03 TV 1.010 entropy added 2.0e-03 removed 6.1e-04
+lax       N= 100 E1 3.048e-02 E_GR 2.163e-02 x_shock +1.21e-02 TV 1.026 entropy added 3.0e-02 removed 1.3e-02
+lax       N= 200 E1 1.906e-02 E_GR 1.826e-02 x_shock +6.92e-03 TV 1.020 entropy added 2.5e-02 removed 1.0e-02
+lax       N= 400 E1 9.476e-03 E_GR 9.151e-03 x_shock +3.07e-03 TV 1.021 entropy added 2.2e-02 removed 8.0e-03
+lax       N= 800 E1 5.102e-03 E_GR 4.068e-03 x_shock +1.56e-03 TV 1.019 entropy added 1.9e-02 removed 5.9e-03
+collision N= 100 E1 2.855e-02 E_GR 2.320e-02 x_shock +1.48e-02 TV 1.066 entropy added 8.8e+00 removed 1.1e+00
+collision N= 200 E1 1.636e-02 E_GR 1.393e-02 x_shock +6.88e-03 TV 1.081 entropy added 8.5e+00 removed 8.4e-01
+collision N= 400 E1 9.697e-03 E_GR 6.497e-03 x_shock +3.32e-03 TV 1.081 entropy added 8.3e+00 removed 6.9e-01
+collision N= 800 E1 6.229e-03 E_GR 5.173e-03 x_shock +1.99e-03 TV 1.134 entropy added 8.1e+00 removed 6.1e-01
+strong    N= 100 E1 9.780e-02 E_GR 9.920e-02 x_shock +2.47e-02 TV 1.004 entropy added 2.3e+00 removed 4.7e-01
+strong    N= 200 E1 6.309e-02 E_GR 5.075e-02 x_shock +1.49e-02 TV 1.013 entropy added 2.2e+00 removed 4.4e-01
+strong    N= 400 E1 3.017e-02 E_GR 2.184e-02 x_shock +8.52e-03 TV 1.059 entropy added 2.0e+00 removed 3.2e-01
+strong    N= 800 E1 1.700e-02 E_GR 1.182e-02 x_shock +4.51e-03 TV 1.032 entropy added 1.9e+00 removed 2.5e-01
+noh       N= 100 L1 2.02e-02 wall 4.19 plateau 4.017 entropy added 5.3e-01 removed 1.2e-04
+noh       N= 200 L1 1.68e-02 wall 4.16 plateau 3.999 entropy added 5.3e-01 removed 3.4e-04
+noh       N= 400 L1 9.56e-03 wall 4.20 plateau 4.000 entropy added 5.3e-01 removed 6.4e-04
+noh       N= 800 L1 7.42e-03 wall 4.27 plateau 3.999 entropy added 5.3e-01 removed 9.3e-04
+leblanc   N= 100 E1 1.441e-02 E_GR 3.387e-01 x_shock +1.13e-01 TV 1.001 entropy added 2.2e-02 removed 2.1e-03
+leblanc   N= 200 E1 1.130e-02 E_GR 2.895e-01 x_shock +9.96e-02 TV 1.012 entropy added 1.8e-02 removed 1.7e-03
+leblanc   N= 400 E1 4.251e-03 E_GR 1.578e-01 x_shock +5.02e-02 TV 1.015 entropy added 1.5e-02 removed 1.7e-03
+leblanc   N= 800 E1 3.022e-03 E_GR 9.023e-02 x_shock +2.74e-02 TV 1.017 entropy added 1.3e-02 removed 1.5e-03
+1e4       N= 100 E1 5.402e-03 E_GR 9.389e-02 x_shock +2.27e-02 TV 1.000 entropy added 1.3e-03 removed 3.1e-05
+1e4       N= 200 E1 3.028e-03 E_GR 2.083e-01 x_shock +4.92e-02 TV 1.000 entropy added 7.2e-04 removed 4.1e-05
+1e4       N= 400 E1 1.841e-03 E_GR 3.108e-01 x_shock +1.17e-01 TV 1.000 entropy added 4.2e-04 removed 4.6e-05
+1e4       N= 800 E1 1.095e-03 E_GR 3.001e-01 x_shock +1.18e-01 TV 1.001 entropy added 2.6e-04 removed 3.7e-05
+1e6       N= 100 E1 5.192e-03 E_GR 1.016e+00 x_shock +2.08e-01 TV 1.000 entropy added 1.3e-03 removed 8.8e-07
+1e6       N= 200 E1 2.700e-03 E_GR 1.718e+00 x_shock +2.23e-01 TV 1.000 entropy added 6.6e-04 removed 5.3e-06
+1e6       N= 400 E1 1.537e-03 E_GR 3.392e+00 x_shock +2.80e-01 TV 1.000 entropy added 3.3e-04 removed 6.0e-06
+1e6       N= 800 E1 8.123e-04 E_GR 4.506e+00 x_shock +3.21e-01 TV 1.000 entropy added 1.7e-04 removed 3.9e-06

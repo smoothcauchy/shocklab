@@ -1,11 +1,12 @@
 # Conserving total energy while keeping the adiabat: the energy-budget closure
 
-**Status: a partial result, not a solution.** An adversarial review ([REVIEW_THEORY.md](REVIEW_THEORY.md)) refuted the main theorem of the
-first version. These notes state what survived. No claim of novelty (`docs/NOVELTY_ADIABATS.md`).
+**Status: candidate scheme, second version, awaiting its second adversarial review.** The first version was refuted
+([REVIEW_THEORY.md](REVIEW_THEORY.md)): its main theorem was false for the code, and in a moving frame it heated cold gas like 1/pressure. The current version,
+`scheme.py`, was built to answer that review. No claim of novelty (`docs/NOVELTY_ADIABATS.md`).
 
-**In one paragraph.** For cold flow at rest in the grid frame, the scheme conserves total energy to round-off, keeps the adiabat exactly without a
-threshold, and still captures shocks. **Seen from a moving frame it fails**: the base scheme's advection error is turned into heat, and the
-entropy error grows like 1/pressure again. On that flow a conventional dual-energy switch stays exact.
+**In one paragraph.** Cell averages cannot tell heat from unresolved motion. The scheme transports entropy as a fourth quantity and lets gas stay on its adiabat as long as
+the energy this leaves unexplained is small enough to be unresolved motion. The unexplained part is stored in the total energy and carried with the gas. Otherwise it becomes
+heat. Total energy is conserved to round-off. In every cold smooth flow tested, entropy is exact to round-off once the grid is fine enough, however cold the gas. Shocks converge.
 
 ## 1. Problem and prior work
 
@@ -29,79 +30,90 @@ of order h^(k+1). QED
 
 So a fourth evolved quantity is necessary, not a convenience.
 
-## 3. Scheme
+## 3. Scheme (`scheme.py`)
 
-Evolve averages of rho, m, E and R = rho sigma, sigma = (p/rho^gamma)^(1/(gamma+1)); the flux of R is the mass flux times the upwind, limited face value of
-sigma. -(rho p)^(1/(gamma+1)) is a strictly convex entropy for gamma > 1. After each step, with ea the thermal energy on the transported adiabat:
+Evolve averages of rho, m, E and R = rho sigma, sigma = (p/rho^gamma)^(1/(gamma+1)). -(rho p)^(1/(gamma+1)) is a strictly convex entropy for gamma > 1.
+With ea the thermal energy on the transported adiabat, and Var the variance of a quadratic profile, [du^2 + D2u^2/60]/12:
 
-    X = top - ea                                                                               (budget: energy not yet explained)
-    K = rho [du^2/24 + D2u^2/1440] + [dp^2/24 + D2p^2/1440]/(gamma p*),   K* = largest K of the cell and its neighbours       (3.1)
-    e = clip(ea, top - K - C K*, max(top - K + C K*, K*)),  C = 1;  R recomputed from e;  E never modified                      (3.2)
+    X     = top - ea                                             energy explained neither by resolved motion nor by adiabatic heat
+    K     = rho Var(v)/2 + Var(pa)/(2 gamma p*)                  what unresolved smooth motion and sound account for
+    width = C1 K* + C2 rho (max u - min u)^2 / N^2               K* = largest K of the cell and its neighbours; C1 = C2 = 1        (3.1)
+    e     = clip(ea, top - K - width, max(top - K + width, width)),   R recomputed from e,   E never modified                       (3.2)
 
-du is the central difference, D2u the second difference, p* the largest adiabatic pressure of the three cells.
-The pressure used in the fluxes is therefore not the pressure implied by (rho, m, E). The difference sits in E as sub-cell energy.
+applied after every Runge-Kutta stage. Four things differ from the first version.
+- **A vanishing tolerance**, the C2 term. K* is of order h^4 at velocity extrema and 0 in uniform flow, so the errors of any base scheme overflow it. The new term is
+  Galilean invariant and tends to 0 under refinement. A fixed dual-energy threshold has neither property.
+- **The bank travels with the gas.** b = (X - K)/rho is added to the energy flux as (mass flux) x (upwind b). Fluxes built from face values of rho, u, p know nothing of
+  it. Without this term stored energy stays on the grid while the gas moves on, and heats whatever arrives next. This was the worst defect found after the review.
+- **Pressure is reconstructed at faces**, from pbar = pa plus at most the acoustic sub-cell part. Contacts then stay in equilibrium. Sigma at faces is used only in the flux of R.
+- WENO-Z weights instead of WENO-JS.
+
+The base is fifth-order finite volume, HLLC, SSPRK(10,4). The tolerance uses a maximum over the whole domain, so the scheme is not strictly local.
 
 ## 4. What is proved
 
-**Theorem 2.** Mass, momentum and total energy are conserved to round-off.
+**Theorem 2.** Mass, momentum and total energy are conserved to round-off. *(The bank term is a flux.)*
 
-**Theorem 3.** If sigma starts constant, it stays constant while the closure is inactive, whatever eps is.
+**Theorem 3.** If sigma starts constant it stays constant while the closure is inactive, whatever the pressure. *(R - s0 rho obeys a homogeneous update, in every stage.)*
 
-**Proposition 4 (unconditional).** One application changes the thermal energy by at most max(|X - K| - C K*, 0). For smooth isentropic flow the relative
-entropy change is thus at most (error of the base scheme in X)/ea, up to the remainder of (3.1). The usual recovery makes an error O(h^2)/ea *even from
-exact averages*. This is a better exponent, **not uniformity in eps**.
+**Proposition 4 (energy accounting).** On a periodic domain, while the closure is inactive, the sum of X grows by exactly the resolved kinetic energy and adiabatic heat that the scheme
+loses. So a conservative scheme with an exact adiabat must store all the kinetic energy it dissipates, and the store must be large enough for the base scheme.
 
-**Proposition 5 (energy accounting).** On a periodic domain, while the closure is inactive,
+**Theorem 5 (conditional).** Smooth flow with uniform entropy, periodic, C^6 bounds uniform in the pressure level eps, rho >= rho_min, max u - min u >= omega > 0. Suppose that with the closure
+inactive the numerical X - K is within C h^r of the exact one, **r > 2**, with C independent of eps. Then for h < h0, independent of eps, the closure never acts and S is exact.
+*Proof.* For exact averages |X - K| <= M h^3 (expansion in `REVIEW_THEORY.md`). With the error, |X - K| <= M h^3 + C h^r. The width is at least C2 rho_min omega^2 h^2. As r > 2 it dominates for small h,
+independently of eps. Induct over stages: while inactive, the scheme is the one in the hypothesis. QED
+*Compared with the first version:* r > 2 instead of r > 4, and no condition on the velocity gradient. The review measured order 4.00 for the density error at stagnation points and fourth-order time errors.
+Both broke the old hypothesis and are compatible with this one. It is still a hypothesis: uniform stability in the pressureless limit is not proved. C grows with the speed of the frame, so h0 shrinks.
 
-    sum h X(t) = sum h X(0) + [resolved kinetic energy + adiabatic heat](0) - [the same](t).
-
-*Proof.* E is conserved and E = m^2/(2 rho) + ea + X. QED
-So every bit of kinetic energy that the base scheme dissipates must be stored in X. A closure whose store is bounded by local gradients can be
-uniformly adiabatic only if the base scheme dissipates less than that bound. This is why the moving frame defeats it.
-
-**Theorem 6 (conditional).** Smooth uniform-entropy flow, |u_x| + |u_xx| >= delta > 0, C^6 bounds uniform in eps. If, with the closure inactive, the numerical X is
-within C1 h^r of the exact one with r > 4 and C1 independent of eps, then for h < h0, independent of eps, the closure never acts and S is exact.
-*The hypothesis is unproved, and it is where the difficulty lies*: it is a uniform stability statement in the pressureless limit, where the
-equations are only weakly hyperbolic. It needs dt = O(h^(r/4)) with the present fourth-order time integrator. C1 grows with the velocity of the frame.
-Proof of the implication: `REVIEW_THEORY.md`, section 2.
-
-**Theorem 7 (Lax-Wendroff).** If rho, m, E, R stay bounded with rho >= rho_min > 0, converge almost everywhere, dt/h is bounded and top >= 0, the limit of (rho, m, E) is a
-weak solution with p = (gamma-1)(E - m^2/2rho). It is **not** shown to be the entropy solution.
+**Theorem 6 (Lax-Wendroff).** If rho, m, E, R stay bounded with rho >= rho_min > 0, converge almost everywhere, dt/h is bounded and top >= 0, the limit of (rho, m, E) is a weak solution with
+p = (gamma-1)(E - m^2/2rho). *Proof.* As before, with two additions: the C2 term is O(h^2), and the bank flux is bounded by a constant times width + K, which tends to 0 in L1. QED
+It is **not** shown to be the entropy solution.
 
 ## 5. Measurements (CPU, float64, one dimension)
 
-At rest, `results/`:
-- **Cold sine flow, no shocks:** S exact to round-off for p0 from 1e-2 to 1e-10, N = 50 to 200.
-- **Cold collision with shocks, p0 = 1e-6 to 1e-14:** runs at N = 100, 200, 400 with S ahead of the shocks exact. The average-based and dual-energy versions of this
-  code fail. Our simplified de-averaging fails from 1e-10 down; the original WHAM reports running this problem.
-- **Against an independent Lagrangian code at p0 = 1e-10** (`lagref.py`), N = 100 to 800: L1(p) 1.4e-2, 5.3e-3, 3.5e-3, 7.4e-4. The dense core is unresolved: peak density 23
-  at N = 800 against 126.
-- **Shock tubes:** within about 7% of the standard version in E1 at N = 200 and 400. **Noh:** wall density 4.45 instead of 4, worse than the standard version (4.17).
+Raw output: `results/v2_*.txt`. S0 is the initial entropy; "exact" means to round-off.
 
-Where it fails, from the review:
+**Cold smooth flow.** Cold sine wave to 60% of the caustic time, plus a constant velocity V. Uniform patch beside a smooth bump.
 
-| Flow | Result |
-|---|---|
-| Cold sine + constant velocity 10, p0 = 1e-6 | max S/S0 = 2442, 134, 8.6, 1.45 for N = 50 to 400. Dual energy: 1 |
-| the same, N = 200 | max S/S0 - 1 = 7.6e-6/p0 |
-| Uniform patch beside a velocity bump, p0 = 1e-10 | 4.8e5, 3.2e4, 897 for N = 100 to 400 |
-| Moving 1000:1 contact, u = p = 1 | velocity error 5.3, 4.4, 4.6, not converging. Also a defect of the standard version here |
-| Smooth entropy wave, N = 200 | density error 1.6e-4, against 7.4e-9 for finite-difference WENO5 |
+| Flow | N = 50 | 100 | 200 | 400 | First version |
+|---|---|---|---|---|---|
+| V = 0, p0 = 1e-14 | exact | exact | exact | | exact |
+| V = 10, p0 = 1e-6 and 1e-12 | exact | exact | exact | exact | S/S0 = 2442 to 1.45 at 1e-6 |
+| V = 100, p0 = 1e-10 | **5.8e6** | exact | exact | | not run |
+| patch, p0 = 1e-10 | exact | exact | exact | exact | 4.8e5 to 897 |
 
-**Cause of the frame dependence (`boost.py`).** Spatial reconstruction, not time stepping. With V = 10, p0 = 1e-6, N = 200, max S/S0 - 1 is 7.5 with WENO5 weights and 0.47 with the
-linear fifth-order weights. CFL 0.125 to 2 leaves the WENO5 value between 6.8 and 7.5.
+**Shocks running into cold gas**, mean S/S0 ahead of the shocks (exact answer 1).
 
-**Two warnings about earlier numbers.** S equal to S0 only shows that the closure did not act, so density and pressure errors must be judged too. And
-`standard` here is second order in entropy by construction. Against finite-difference WENO5 the isentropic pulse improves by 0.75 to 9 times, not 20 to 1000.
+| Flow | N = 100 | 200 | 400 |
+|---|---|---|---|
+| V = 0, p0 = 1e-14 | exact | exact | exact |
+| V = 10, p0 = 1e-6 | 2.05 | 1.0000 | exact |
+| V = 10, p0 = 1e-12 | **9.3e5** | 1.007 | 1.0000 |
+| V = 100, p0 = 1e-6 | **373** | **5.4** | |
 
-## 6. Open
+**Against the independent Lagrangian code**, p0 = 1e-10, V = 0, N = 100 to 800: L1(p) 3.0e-3, 1.9e-3, 9.4e-4, 4.0e-4. L1(rho) outside the core 5.6e-2, 2.0e-2, 1.1e-2, 2.9e-3. At N = 800 the shock half-width is
+0.0119, equal to the reference. The needle-thin core is unresolved (peak density 32 against 126).
 
-1. Remove the frame dependence: a base scheme that dissipates less kinetic energy, or a budget that accounts for what it dissipates without hiding shock heat.
-2. Reconstruct p, not only sigma, so that contacts stay in equilibrium.
-3. A discrete entropy inequality. Positivity. Several dimensions. Single precision.
+**Contacts and entropy waves.** Moving 1000:1 contact: velocity error 2e-7 (first version 4.4 at N = 200). Entropy wave: density error 2.9e-9 at N = 200 (1.6e-4).
 
-## 7. Attempted repair (preliminary, `repair.py`)
+**Ordinary shock tubes**, E1 at N = 400 against `standard`: Sod -12%, Lax +4%, collision +8%, strong shock +12%, Noh L1 -52%. Position errors converge.
 
-WENO-Z weights and K* taken over 3 cells each side instead of 1. Cold sine + velocity 10, p0 = 1e-6, max S/S0 - 1 at N = 100, 200:
-published scheme 130, 7.5; WENO-Z alone 10, 0.45; wider K* alone 120, 5.9; **both: round-off**. Sod and collision at N = 200 do not get worse than the published
-scheme. **Two grids, one pressure, and chosen after seeing the failure.** Not tested: N = 50, lower pressures, the patch, moving shocks, Noh, the contact.
+**Constants** (`results/v2_sensitivity.txt`): C1 from 0.5 to 2 and C2 from 0.25 to 4 change shock-tube errors by about 1% and Noh by 5%. C2 = 0 brings the frame failure back.
+
+**Conservation:** relative drift 3e-14 to 3e-13 after shocks form, from accumulated round-off.
+
+## 6. Weak points
+
+1. **Fast frames on coarse grids still fail**: V = 100 at N = 50, and moving shocks at V = 100. The store overflows when the base scheme dissipates too much. No uniformity in V is claimed.
+2. **Entropy is removed, not only added.** In Sod the closure removes 49%, 47%, 40%, 30% of what it adds for N = 100 to 800. In Noh the removed amount is 0.2% or less but *grows* with N. No discrete entropy inequality.
+3. **Overshoots.** Total variation reaches 1.13 in the shock collision (1.05 for `standard`). There is no characteristic decomposition.
+4. **Extreme expansions are not helped**: the 10^6:1 case has a 28% shock-position error at N = 400.
+5. The tolerance is global, and it hides shocks with velocity jumps below roughly (max u - min u)/N.
+6. Positivity is not guaranteed. One dimension, ideal gas, float64 only. Cost not measured: ten stages, one extra equation.
+7. `standard` and the dual-energy and de-averaging modes of `dual.py` are our own simplified versions, not the published codes.
+
+## 7. Scripts
+
+`scheme.py` the scheme; `v2.py`, `sensitivity.py`, `compare_lag.py`, `diag_moving.py`, `diag_tail.py` its tests; `lagref.py` the Lagrangian reference; `review_*.py` the reviewer's. First version and its
+intermediate repairs: `proto.py`, `high.py`, `repair.py`, `dual.py`.
