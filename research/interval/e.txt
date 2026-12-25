@@ -1,0 +1,6 @@
+sine p0=1e-02 N= 50 weno5   standard: S max 1.2462 min 0.9867 mean 1.04206 clip 1.0e+00 cons 2e-15
+                                 interval: S max 1 min 1 mean 1 clip 0.0e+00 cons 2e-15
+sine p0=1e-02 N= 50 linear5 standard: S max 1.2435 min 0.9855 mean 1.04108 clip 1.0e+00 cons 2e-15
+                                 interval: S max 1 min 1 mean 1 clip 0.0e+00 cons 2e-15
+sine p0=1e-02 N=200 weno5   standard: S max 1.0169 min 0.999 mean 1.00262 clip 1.0e+00 cons 7e-15
+                                 interval: S max 1 min 1 mean 1 clip 0.0e+00 cons 7e-15

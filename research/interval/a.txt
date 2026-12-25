@@ -1,0 +1,5 @@
+noh N=100 std    L1 6.32e-02 wall rho 5.853 plateau 4.0372 p 1.3398 entropy added 4.7e-02 removed 4.0e-05
+noh N=100 stage  L1 6.26e-02 wall rho 5.830 plateau 4.0164 p 1.3358 entropy added 4.2e-02 removed 3.7e-06
+noh N=100 step   L1 5.54e-02 wall rho 5.670 plateau 4.0242 p 1.3433 entropy added 3.7e-01 removed 2.9e-05
+noh N=200 std    L1 3.90e-02 wall rho 5.758 plateau 4.0060 p 1.3363 entropy added 4.6e-02 removed 3.8e-05
+noh N=200 stage  L1 3.84e-02 wall rho 5.790 plateau 4.0011 p 1.3311 entropy added 4.1e-02 removed 2.3e-06
