@@ -43,3 +43,17 @@ The third evaluation failed on 3 CPU cases while all 12 GPU cases passed. The us
 4. The processor load of the whole PC is logged every 10 s, for information only. It decides nothing.
 
 **Known weakness:** the criterion was narrowed after its result was known, so a pass here says that GPU timings are repeatable and nothing about the CPU. WENO5 float32 N = 256 came to 9.0% last time, close to the limit.
+
+# Fifth evaluation, GPU only with the idle check, written before its data
+
+The fourth evaluation failed on 7 of 12 cases while other programs kept the processor 30 to 84% busy. The user then approved an idle check with a limit of 5%, and a fifth evaluation. Fixed here before any new run:
+
+1. Three GPU sessions of the same 12 cases, from a clean clone of the commit that adds this section, compiler pinned, run by `verification/quiet.py` with its default settings (5%, one minute, at most 12 hours).
+2. The first three sessions that are not void count. A session is void only because of the load of other programs. The script never looks at the timings.
+3. Every case needs max/min at most 1.20 in **every** counted session, and the three medians within **10%** of each other.
+4. A counted session is never repeated. If any case fails either limit, Gate 0 fails again.
+5. Void sessions are kept and listed. If three valid sessions do not come within 12 hours, the evaluation has no result and decides nothing.
+6. If all cases pass, the atlas timing sessions start right away under the same check, to use the quiet time. They count only if the skeptic then finds nothing that sinks this gate.
+
+**Known weaknesses:** it is the fifth attempt, and each change was made after seeing a failure. The load is averaged over a session of about two minutes, so a short burst can still hide in it; its largest sample is recorded.
+The processor load says nothing about other use of the GPU.

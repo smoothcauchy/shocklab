@@ -13,7 +13,7 @@
 
 ## Next steps
 
-1. Settle how "idle machine" is checked (below), then a fifth Gate 0 timing evaluation and three atlas timing sessions.
+1. Fifth Gate 0 timing evaluation, started automatically once the PC is quiet (`verification/quiet.py`), then the atlas timing sessions.
 2. Decide whether a third version of the adiabat scheme is worth building (`research/interval/NOTES.md`, section 7).
 3. Expansion study: add the exact-solution start to every comparison. (The tables hit by the cell-width bug are fixed and rerun.)
 4. Stage 2.
@@ -21,7 +21,6 @@
 ## Waiting on the user
 
 - **Licence.** The repository is public, and without one nobody else may legally reuse the code.
-- **Idle check for timings.** Proposed: a session starts only when other programs use less than 5% of the processor, and is void if they average more than that while it runs. Needs a PC that nobody and no other agent is using.
 - Protocol gaps: distribution of the random Riemann problems, end time of the boosted pulse, exact ghost cells for the collapse.
 
 ## Log
@@ -40,3 +39,4 @@
 - 2026-12-24: third Gate 0 evaluation failed on 3 CPU cases. All GPU cases pass.
 - 2026-12-24: Gate 0 timing criterion limited to the GPU, approved by the user.
 - 2026-12-24: fourth Gate 0 evaluation, GPU only, failed on a busy PC.
+- 2026-12-24: idle check for timings approved by the user and built.

@@ -31,6 +31,8 @@ Density is the primary variable. Report velocity and pressure as well, but do no
 ## 3. Timing
 
 - One timing job at a time, on an otherwise idle machine. Record GPU memory already in use by the desktop.
+- "Idle" is checked, by `verification/quiet.py`: a session starts only when other programs have averaged less than 5% of the processor for a minute, and is void if they average more than 5% while it runs,
+  whatever its timings say. Void sessions are kept, marked and repeated.
 - Report compile time separately. Call `block_until_ready`. Time a scanned block of steps, not single dispatches.
 - At least 7 repeats: report the median and max/min. Repeat the session if max/min exceeds 1.20.
 - Record commit, dirty flag, device, driver, JAX version, precision, N, step count, CFL and, on the CPU, the processor model and thread count.
@@ -106,3 +108,4 @@ Ideal gas, gamma = 1.4, unit domain and jump at x = 0.5 unless stated. States ar
   (`docs/gates/stage-0.md`). The fourth Gate 0 criterion in `PLAN.md` was reworded to match.
 - 2026-12-24: the Gate 0 timing criterion applies to the GPU only. Approved by the user after the third evaluation, in which all GPU cases passed and 3 of 12 CPU cases did not. CPU timings are still
   reported, with their spread.
+- 2026-12-24: the idle check with its 5% limit. Approved by the user after the fourth Gate 0 evaluation had run on a PC that other programs loaded to 30-84%.

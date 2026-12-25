@@ -52,6 +52,8 @@ class Atlas:
             self.rows[key] = r
         steps = collections.defaultdict(dict)
         for r in timing:
+            if r.get("void"):  # disturbed by other programs, see verification/quiet.py
+                continue
             steps[r["platform"], r["dtype"], r["scheme"], r["n"], r["batch"]][r["session"]] = r["step_seconds"], r["max_over_min"]
         self.time = {k: float(np.median([t for t, _ in v.values()])) for k, v in steps.items()}
         self.sessions = steps
