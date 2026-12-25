@@ -1,12 +1,12 @@
 # Status
 
-**Current stage:** Gate 1 passed, with limits. **Gate 0 failed** on timing repeatability.
+**Current stage:** Gate 1 passed, with limits. **Gate 0 failed twice** on timing repeatability; the cause is now known.
 
 | Gate | State |
 |---|---|
-| 0 Environment | **failed**: 3 of 24 timing cases miss a rule fixed in advance. Everything else passes (`docs/gates/stage-0.md`) |
+| 0 Environment | **failed twice** on timing (3 of 24 cases, then 2 of 24). Cause found: the compiler picks a different GPU program in each process. Everything else passes (`docs/gates/stage-0.md`) |
 | 1 Reproduce 2004 | **passed, with limits** (`docs/gates/stage-1.md`) |
-| 2 1D atlas | not started |
+| 2 1D atlas | code written, under test. Its timings wait for the decision below |
 | 3 Adiabats | research ahead of schedule: `research/interval`, second version reviewed. Partial result with a known serious flaw |
 | 4 Two dimensions, 5 Tuning | not started |
 | 6 Expansions | studied and reviewed; its gate is not met (`research/expansion/REVIEW.md`) |
@@ -20,7 +20,8 @@
 
 ## Waiting on the user
 
-- **Timing rule.** Proposed: report the median of three sessions with their spread as uncertainty, and treat differences below 15% as ties. This changes the protocol and the fourth Gate 0 criterion.
+- **Pin the compiler for timings.** Proposed: `--xla_gpu_autotune_level=0` for every timing, ties back to 10%, and a third Gate 0 evaluation under that rule. See `docs/gates/stage-0.md`.
+- **Stage 5 gate.** It asks for a 10% improvement, which a 15% tie band would call a tie. This settles itself if ties go back to 10%.
 - **Licence.** The repository is public, and without one nobody else may legally reuse the code.
 - Protocol gaps: distribution of the random Riemann problems, end time of the boosted pulse, exact ghost cells for the collapse.
 
@@ -33,3 +34,4 @@
 - 2026-12-24: second implementation, reviews of the expansion study and of both gates. Gate 1 passed with limits.
 - 2026-12-24: three protocol clarifications approved and added.
 - 2026-12-24: Gate 0 failed on timing repeatability, under a rule fixed before the data.
+- 2026-12-24: three-session rule and 15% ties approved. Gate 0 failed again. Cause traced to the compiler's kernel race.

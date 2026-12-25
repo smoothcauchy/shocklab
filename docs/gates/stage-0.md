@@ -1,4 +1,4 @@
-# Gate 0: environment and exact solutions. FAILED on timing
+# Gate 0: environment and exact solutions. FAILED on timing, twice
 
 Timing data from commit 3564db5, 2026-12-24, clean tree. Everything else from commit 0a993ba, clean checkout.
 
@@ -28,7 +28,33 @@ There is no partial pass, so the gate fails.
 
 Most cases repeat to 1 to 3%. Now and then a whole session runs 10 to 12% slow, for reasons outside the program. **A single session cannot support a claim finer than about 15%.**
 
-## What would fix it
+## What would fix it (first answer, now known to be wrong)
 
-Not more reruns. The measurement has to account for slow sessions: report the median of three sessions, give their spread as the uncertainty, and treat differences below 15% as ties. That changes the
-protocol and this criterion, so it needs the user's approval. Stage 0 has no stop rule.
+*Written after the first evaluation:* treat slow sessions as noise, report the median of three sessions, and call differences below 15% ties. The user approved this. It did not work: see below.
+
+## Second evaluation: FAILED, 2 of 24 cases
+
+Commit 1de7c48, 2026-12-24, clean clone, rule fixed in advance (`stage-0-timing-rule.md`): three sessions within 15%, max/min at most 1.20. Table: `results/gate0_rule2_table.md`.
+
+| Case | Sessions, us per step | Apart | Largest max/min inside a session |
+|---|---|---|---|
+| GPU float32 WENO5 N = 4096 | 50.6, 50.5, 61.8 | 22% | 1.01 |
+| GPU float32 WENO5 N = 16384 | 87.2, 54.6, 56.4 | 60% | 1.01 |
+
+All 12 CPU cases and the other 10 GPU cases pass.
+
+## The cause
+
+Not noise. **The XLA compiler builds a different GPU program in each process from identical input**, because by default it races candidate kernels on the live GPU and keeps the winner. One disturbed race fixes
+a slow program for the life of the process. Evidence (scripts in `verification/`):
+
+- In 13 processes the same case ran at 52 us in nine of them and at 74, 82, 83 and 103 us in the other four. Processes whose compiled programs had equal hashes had equal speeds (`slow_process.py`).
+- JAX passed the same input to the compiler in 16 of 16 processes, and got 14 different programs back (`program_hash.py`).
+- Clocks, power state and temperature were the same in a slow process as in fast ones, and recompiling inside it did not help (`slow_sessions.py`). Moving the buffers changed nothing (`buffer_placement.py`).
+- With `XLA_FLAGS=--xla_gpu_autotune_level=0` every process gets the same program, in all four combinations of scheme and precision tried. The two failing cases then repeat to 0.6% over three processes, at
+  53.7 and 50.9 us, within 2% of the fastest seen.
+
+## What would fix it (second answer)
+
+Switch the race off for every timing, and record the flag. The tie band could then return to 10%. That is a timing rule, so it needs the user's approval, and so does a third evaluation.
+Stage 0 has no stop rule.

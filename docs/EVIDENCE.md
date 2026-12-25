@@ -144,6 +144,12 @@ These are effects of up to 5x, larger than most differences between schemes. **C
 must be recorded with them. Denormal numbers are ruled out: gas at rest and moving gas cost the same. GPU timings show no such jumps between N = 256 and 16384. *(An earlier version of this section said that
 one core gives the same numbers for both schemes. The Gate 0 skeptic showed that this is wrong for WENO5.)*
 
+## GPU timings depend on which program the compiler happened to pick (found at Gate 0)
+
+XLA races candidate kernels on the live GPU while compiling. Identical code gave a different program in almost every process, and for float32 WENO5 those programs differed in speed by up to 2x (52 to 103 us per
+step). Inside one process the timing repeats to 1%, so **repeats within a session cannot reveal it**. With `XLA_FLAGS=--xla_gpu_autotune_level=0` the program is the same every time and about as fast as the best.
+GPU timings taken without that flag, ours or anyone's, need several separate processes before they mean much. Details: `docs/gates/stage-0.md`.
+
 ## Mistakes caught while probing
 
 - The first expansion probe stopped too late. The numerical shock reached the boundary, silently capping the error at +11%.
