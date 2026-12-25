@@ -1,0 +1,28 @@
+device cpu JAX 0.12.2
+sod plm N=100 E_GR 8.721e-03 published 8.22e-03 +6.1% (limit 10) | E1 3.777e-03
+sod plm N=200 E_GR 4.702e-03 published 4.48e-03 +5.0% (limit 10) | E1 2.316e-03
+sod plm N=400 E_GR 2.588e-03 published 2.62e-03 -1.2% (limit 10) | E1 1.126e-03
+sod weno5 N=100 E_GR 1.662e-02 published 1.58e-02 +5.2% (limit 10) | E1 9.484e-03
+sod weno5 N=200 E_GR 8.662e-03 published 8.24e-03 +5.1% (limit 10) | E1 5.186e-03
+sod weno5 N=400 E_GR 4.662e-03 published 4.47e-03 +4.3% (limit 10) | E1 2.596e-03
+shu-osher plm N=200 E_GR 1.823e-02 / 1.822e-02 (two references) published 1.858e-02 -1.9% / -1.9% (limit 10)
+shu-osher plm N=400 E_GR 1.842e-02 / 1.840e-02 (two references) published 1.837e-02 +0.3% / +0.2% (limit 10)
+shu-osher plm N=800 E_GR 1.655e-02 / 1.653e-02 (two references) published 1.669e-02 -0.8% / -1.0% (limit 10)
+shu-osher plm N=1600 E_GR 5.639e-03 / 5.605e-03 (two references) published 7.018e-03 -19.7% / -20.1% (reported, not gated)
+shu-osher plm N=3200 E_GR 1.811e-03 / 1.782e-03 (two references) published 2.423e-03 -25.3% / -26.5% (reported, not gated)
+shu-osher weno5 N=200 E_GR 2.260e-02 / 2.259e-02 (two references) published 2.104e-02 +7.4% / +7.4% (limit 10)
+shu-osher weno5 N=400 E_GR 2.024e-02 / 2.023e-02 (two references) published 1.959e-02 +3.3% / +3.2% (limit 10)
+shu-osher weno5 N=800 E_GR 1.660e-02 / 1.658e-02 (two references) published 1.626e-02 +2.1% / +2.0% (limit 10)
+shu-osher weno5 N=1600 E_GR 4.229e-03 / 4.197e-03 (two references) published 4.001e-03 +5.7% / +4.9% (reported, not gated)
+shu-osher weno5 N=3200 E_GR 1.521e-03 / 1.475e-03 (two references) published 1.358e-03 +12.0% / +8.6% (reported, not gated)
+order plm 2.13 2.17 2.12 2.11 min 2.11 (limit 1.9)
+order weno5 5.01 5.01 5.03 min 5.01 (limit 4.8)
+blast wave plm N=400 ok=True max density 5.732 mass/energy drift 1.4e-16
+sod plm N=400 drift with boundary pressure 7.1e-17
+blast wave weno5 N=400 ok=True max density 5.925 mass/energy drift 2.0e-16
+sod weno5 N=400 drift with boundary pressure 7.1e-17
+largest conservation drift 6.6e-16 (limit 1e-12)
+peak (reported, not gated) N=100 plm E_GR 1.271 ok=True steps 75 weno5 E_GR 0.447 ok=True steps 102
+peak (reported, not gated) N=200 plm E_GR 0.342 ok=True steps 121 weno5 E_GR 0.158 ok=True steps 171
+peak (reported, not gated) N=400 plm E_GR 0.412 ok=True steps 213 weno5 E_GR 0.257 ok=True steps 309
+peak (reported, not gated) N=800 plm E_GR 0.147 ok=True steps 396 weno5 E_GR 0.101 ok=True steps 586
