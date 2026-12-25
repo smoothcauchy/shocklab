@@ -134,6 +134,13 @@ tracing. The four combinations span 7.67e-3 to 9.98e-3 at N = 100, and the publi
 **So the WENO5/PLM error ratio on Sod is 1.8 to 2.1 depending on details nobody states.** Quote it with that spread. Not a fully blind test: the
 published numbers were known to its author, and both codes share the same reading of the WENO5 variant.
 
+## CPU timings depend on the compiler (found at Gate 0)
+
+With JAX 0.12, the cost of the same scheme per cell and step jumps at particular array sizes (ns, float32, PLM: 37 at N = 3000, **179** at 4096, 108 at 16384; WENO5:
+662 at 1024, 288 at 2048). One core gives the same numbers, and so does gas at rest or moving, so neither threads nor denormal numbers explain it. It is a code-generation
+effect of up to 5x, larger than most differences between schemes. **CPU runtime ratios from JAX must not be read as properties of the schemes.** GPU timings show no such
+jumps between N = 256 and 16384.
+
 ## Mistakes caught while probing
 
 - The first expansion probe stopped too late. The numerical shock reached the boundary, silently capping the error at +11%.

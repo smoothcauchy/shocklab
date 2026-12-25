@@ -19,7 +19,7 @@ from . import march
 from .schemes import default_params
 
 MAX_BLOCK_STEPS = 200  # steps in one timed block; fewer if the whole run is shorter
-MIN_SAMPLE_SECONDS = 0.2  # each repeat solves the block often enough to last at least this long
+MIN_SAMPLE_SECONDS = 1.0  # each repeat lasts at least this long. With 0.2 s, GPU clock changes gave max/min up to 3
 MIN_REPEATS, MAX_SPREAD = 7, 1.20  # protocol section 3
 
 
@@ -69,6 +69,7 @@ def time_scheme(problem, scheme, n, dtype, repeats=7) -> dict:
 
     sample(1)  # warm up
     loops = max(1, math.ceil(MIN_SAMPLE_SECONDS / sample(1)))
+    sample(loops)  # one full-length sample, not recorded, brings the device to its working clock speed
     seconds = np.array([sample(loops) for _ in range(repeats)]) / (loops * steps)
     median, spread = float(np.median(seconds)), float(seconds.max() / seconds.min())
 
