@@ -7,10 +7,10 @@
   Telescoping keeps an advantage for smeared jumps and jumps created during the run.
 - **"0.01%" is a favourable setting.** Across the author's own settings it is 0.01 to 0.25%. The reviewer's separate code went from 19% to 0.1%.
 - **"N = 1600" is the base mesh.** The run starts with 3,100 cells, the finest 1/4096 of a base cell. Cost is 2.1 times uniform at N = 1600, but 21 times at N = 400.
-- **A bug affects every `telescope.py` and `breakout.py` table:** a bit-exact width test gives only 7 to 28% of uniform cells the intended slope. Conclusions survive (0.034% instead of
-  0.015%), the digits do not. **Not yet rerun.**
+- **A bug affected every `telescope.py` and `breakout.py` table, now fixed and rerun (2026-12-24).** A bit-exact width test gave only 7 to 28% of uniform cells the intended slope. The numbers below are the new ones, from
+  `results/width_fixed/`. Every old value stands next to its new one in `results/width_fixed/comparison.txt`. The uniform grid is worse than first reported (13.0% instead of 10.6% at N = 1600), the graded start nearly the same.
 - The law error ~ A/K holds for HLLC and HLL only. Merging cells heats the gas slightly, by as much as the quoted error.
-- `run` can return a failed state without raising an error.
+- `run` used to return a failed state without raising an error. It raises now, and no run failed.
 - **Gate 6 is not met:** the error does not fall on every refinement, and the four baselines were not reproduced first.
 
 Problem: gamma = 1.4, left (1, 0, 1), right (1e-M, 0, 1e-M), stopped when the exact shock has moved 0.25 of the domain.
@@ -27,7 +27,7 @@ exact Riemann fluxes are standard, and no systematic literature search was done.
    On a uniform grid the error is about A/K with K = N/N1 and A = 0.012 to 0.023. For M = 6, 1% needs N = 200,000.
 3. **Repair.** Start on a mesh graded towards the jump and merge its finest cells in pairs as the fan grows ("telescoping
    start", `telescope.py`). Same scheme, one flux per face, conservative to round-off (5e-16). For M = 6 the error at N = 400, 800, 1600,
-   3200, 6400 is 0.43, 0.12, 0.01, <0.01, <0.01%.
+   3200, 6400 is 0.40, 0.12, 0.03, 0.01, 0.01%.
 4. **What this is not.** It is local refinement near the jump, by a factor 2^12 at t = 0. "N = 1600" is the base mesh. No scheme
    tried on a strictly uniform mesh met the target.
 
@@ -137,18 +137,17 @@ By Theorem 1 each level costs the same number of steps, so the extra cost grows 
   jump (`levels`, which aims at K 2^L >= a target). Overshooting is cheap: L = 8 to 14 changes the cost by 15% (n0 = 8).
 - *Not used:* the exact solution, constant states, or the wave pattern.
 
-**Measured, Riemann family** (HLLC, n0 = 16, L = 12 for M = 6 and 8 for M = 4; `results/e07_headline.txt`)
+**Measured, Riemann family** (HLLC, n0 = 16, L = 12 for M = 6 and 8 for M = 4; `results/width_fixed/e07_headline_*.txt`)
 
 | N | 400 | 800 | 1600 | 3200 | 6400 |
 |---|---|---|---|---|---|
-| M = 6 uniform | -3.6% | +5.5% | +10.6% | +10.7% | +9.6% |
-| M = 6 telescoping | +0.43% | +0.12% | +0.01% | <0.01% | <0.01% |
-| M = 4 uniform | +4.0% | +5.0% | +3.5% | +2.5% | +1.4% |
-| M = 4 telescoping | +0.32% | +0.12% | +0.05% | +0.02% | +0.01% |
+| M = 6 uniform | +0.7% | +9.6% | +13.0% | +12.9% | +10.8% |
+| M = 6 telescoping | +0.40% | +0.12% | +0.03% | +0.01% | +0.01% |
+| M = 4 uniform | +4.7% | +4.8% | +3.4% | +2.1% | +1.1% |
+| M = 4 telescoping | +0.28% | +0.11% | +0.04% | +0.01% | +0.01% |
 
-The uniform rows differ from the probe (13.0% at N = 1600) because negative face states fall back to first order here instead of
-being clipped. That such a detail moves the answer by 2.4 points is itself a symptom. n0 = 4 is too small (-1.4% at N = 1600).
-n0 = 8 stays below 0.25% but is not monotone (0.02, 0.17, 0.24, 0.14, 0.07%). The exact flux gives the same results as HLLC.
+The uniform row for M = 6 now agrees with the probe on every grid. An earlier version explained the gap between them by the treatment of negative face states. That was wrong: it was the width bug. n0 = 4 is too small
+(-0.89% at N = 400, -0.38% at N = 1600). n0 = 8 gives +0.11, -0.03, -0.05, -0.01, +0.01%. The exact flux agrees with HLLC to 0.2 points at N = 400 and 0.1 or better beyond.
 
 **Measured, not Riemann problems** (`problems.py`; n0 = 16, L = 12 for M = 6 and 8 for M = 4). The reference is a separate
 Lagrangian code with mass-graded zones (`lagrange.py`), which shares only the Riemann solver. On the Riemann problem its contact
@@ -156,27 +155,27 @@ error is 0.27, 0.07, 0.02% on three levels.
 
 | Error in % at N = | 400 | 800 | 1600 | 3200 | 6400 | uniform, 1600 / 6400 |
 |---|---|---|---|---|---|---|
-| Density gradient on both sides, M = 6 | 1.31 | 0.66 | 0.28 | 0.11 | 0.06 | 9.5 / 6.7 |
-| Dense gas already moving and compressed unevenly, M = 6 | 1.06 | 0.51 | 0.18 | 0.06 | 0.04 | 13.1 / 10.2 |
-| Cylinder, M = 6 | 0.50 | 0.21 | 0.08 | 0.03 | 0.02 | 10.4 / 8.5 |
-| Sphere, M = 6 | 0.53 | 0.22 | 0.07 | 0.03 | 0.01 | 9.8 / 7.9 |
-| Density gradient, M = 4 | 1.12 | 0.57 | 0.29 | 0.15 | 0.07 | 2.1 / 0.7 |
-| Moving gas, M = 4 | 0.91 | 0.38 | 0.20 | 0.09 | 0.06 | 4.0 / 1.5 |
-| Cylinder, M = 4 | 0.30 | 0.14 | 0.07 | 0.04 | 0.03 | 2.8 / 1.0 |
-| Sphere, M = 4 | 0.40 | 0.17 | 0.06 | 0.05 | 0.03 | 2.5 / 0.9 |
+| Density gradient on both sides, M = 6 | 1.15 | 0.60 | 0.28 | 0.10 | 0.07 | 11.0 / 7.0 |
+| Dense gas already moving and compressed unevenly, M = 6 | 1.03 | 0.49 | 0.19 | 0.07 | 0.04 | 15.6 / 12.2 |
+| Cylinder, M = 6 | 0.48 | 0.19 | 0.10 | 0.04 | 0.04 | 12.4 / 9.2 |
+| Sphere, M = 6 | 0.50 | 0.22 | 0.09 | 0.04 | 0.01 | 11.6 / 8.6 |
+| Density gradient, M = 4 | 1.10 | 0.55 | 0.28 | 0.13 | 0.06 | 2.0 / 0.5 |
+| Moving gas, M = 4 | 0.87 | 0.38 | 0.20 | 0.09 | 0.05 | 3.8 / 1.1 |
+| Cylinder, M = 4 | 0.28 | 0.13 | 0.06 | 0.04 | 0.03 | 2.7 / 0.8 |
+| Sphere, M = 4 | 0.38 | 0.16 | 0.06 | 0.05 | 0.03 | 2.4 / 0.7 |
 
 The reference position is extrapolated from two levels assuming first order, and is uncertain by about 0.1% of the distance.
 **Entries below 0.1% therefore only show agreement with the reference to that accuracy.**
 
-**Measured, rule fixed in advance** (`e18_blind.py`, run once: n0 = 16, K 2^L >= 40, seven Riemann problems not used before,
-including LeBlanc, separate pressure and density ratios, moving frame, gamma 1.3). Largest error 0.44% at N = 400 and 0.18% at
-N = 1600. Four of the seven are not strictly decreasing, always at errors of 0.1% or less: this rule fixes the effective resolution
+**Measured, rule fixed in advance** (`e18_blind.py`, rerun once after the bug fix with the same rule: n0 = 16, K 2^L >= 40, seven Riemann problems not used before,
+including LeBlanc, separate pressure and density ratios, moving frame, gamma 1.3). Largest error 0.37% at N = 400 and 0.16% at
+N = 1600. At least three of the seven are not strictly decreasing, always at errors of 0.1% or less: this rule fixes the effective resolution
 K 2^L, so it is not meant to converge. For convergence keep L fixed or raise the target with N.
 
 **Measured, a jump created during the run** (`breakout.py`). A strong shock leaves dense gas and enters thin gas (M = 6). The plain
 scheme gets *worse* on refinement: +11.9, +12.8, +16.0, +17.0% at N = 800 to 6400. Here levels are also added as the shock
 approaches, while the gas at the jump is undisturbed (conservative to 3e-15). With 16-cell levels and a wide approach zone (`left` = 5.2) the error is
-0.53, 0.39, 0.08, 0.01% at N = 400 to 3200. With a narrow zone (1.3) it settles near -0.4% (n0 = 16) or -1% (n0 = 8) and does
+0.61, 0.36, 0.12, <0.01% at N = 400 to 3200. With a narrow zone (1.3) it settles near -0.4% (n0 = 16) or -0.8 to -1% (n0 = 8) and does
 **not** vanish on refinement. The zone width was tuned on this problem.
 
 **Cost** (N = 1600, M = 6): cell updates +19% for n0 = 8 and 2.1x for n0 = 16; steps 2.0x and 3.0x; single-thread time 1.6x and

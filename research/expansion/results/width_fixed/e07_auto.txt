@@ -1,0 +1,6 @@
+# e07_telescope.py 6 0 16 auto 400,800,1600,3200,6400
+M=6 solver=0 n0=16 N=   400 L=11 cells  1775 steps   1475 updates 2.29e+05   0.1s | shock +0.0059 | L1 rel rho 0.0819 | u* -0.0006 p*left -0.0005 p*right -0.0012 | conservation 1e-17
+M=6 solver=0 n0=16 N=   800 L=10 cells  2050 steps   1506 updates 2.40e+05   0.0s | shock +0.0035 | L1 rel rho 0.0497 | u* -0.0004 p*left -0.0020 p*right -0.0010 | conservation 4e-16
+M=6 solver=0 n0=16 N=  1600 L= 9 cells  2725 steps   1679 updates 3.30e+05   0.0s | shock +0.0024 | L1 rel rho 0.0551 | u* -0.0003 p*left +0.0093 p*right -0.0006 | conservation 2e-16
+M=6 solver=0 n0=16 N=  3200 L= 8 cells  4200 steps   2138 updates 7.37e+05   0.1s | shock +0.0023 | L1 rel rho 0.0271 | u* +0.0001 p*left +0.0030 p*right +0.0004 | conservation 4e-16
+M=6 solver=0 n0=16 N=  6400 L= 7 cells  7275 steps   3174 updates 2.40e+06   0.3s | shock +0.0024 | L1 rel rho 0.0297 | u* +0.0001 p*left +0.0007 p*right +0.0003 | conservation 3e-16

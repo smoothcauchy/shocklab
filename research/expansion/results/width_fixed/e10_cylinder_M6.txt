@@ -1,0 +1,21 @@
+# e10_general.py cylinder 6 0 8 0 400,800,1600,3200,6400
+cylinder M=6 solver=0 n0=8: reference shock levels 0.80196 0.80127 0.80097 0.80088 -> 0.80079
+  N=   400 L= 0 steps    206 updates 1.77e+04 | shock 0.81243 error/distance +0.0387 | L1 log p 0.1048 L1 u 0.1256 | conservation 2e-16
+  N=   800 L= 0 steps    409 updates 6.89e+04 | shock 0.83251 error/distance +0.1054 | L1 log p 0.1518 L1 u 0.2063 | conservation 0e+00
+  N=  1600 L= 0 steps    808 updates 2.68e+05 | shock 0.83813 error/distance +0.1242 | L1 log p 0.1690 L1 u 0.2198 | conservation 0e+00
+  N=  3200 L= 0 steps   1585 updates 1.03e+06 | shock 0.83555 error/distance +0.1155 | L1 log p 0.1515 L1 u 0.1897 | conservation 2e-16
+  N=  6400 L= 0 steps   3105 updates 3.95e+06 | shock 0.82849 error/distance +0.0921 | L1 log p 0.1183 L1 u 0.1440 | conservation 0e+00
+# e10_general.py cylinder 6 0 8 12 400,800,1600,3200,6400
+cylinder M=6 solver=0 n0=8: reference shock levels 0.80196 0.80127 0.80097 0.80088 -> 0.80079
+  N=   400 L=12 steps    910 updates 8.12e+04 | shock 0.80188 error/distance +0.0036 | L1 log p 0.0077 L1 u 0.0077 | conservation 2e-16
+  N=   800 L=12 steps   1086 updates 1.23e+05 | shock 0.80096 error/distance +0.0005 | L1 log p 0.0027 L1 u 0.0030 | conservation 2e-16
+  N=  1600 L=12 steps   1437 updates 2.84e+05 | shock 0.80069 error/distance -0.0003 | L1 log p 0.0010 L1 u 0.0005 | conservation 0e+00
+  N=  3200 L=12 steps   2141 updates 9.16e+05 | shock 0.80087 error/distance +0.0003 | L1 log p 0.0007 L1 u 0.0006 | conservation 0e+00
+  N=  6400 L=12 steps   3550 updates 3.42e+06 | shock 0.80088 error/distance +0.0003 | L1 log p 0.0003 L1 u 0.0002 | conservation 0e+00
+# e10_general.py cylinder 6 0 16 12 400,800,1600,3200,6400
+cylinder M=6 solver=0 n0=16: reference shock levels 0.80196 0.80127 0.80097 0.80088 -> 0.80079
+  N=   400 L=12 steps   1614 updates 2.50e+05 | shock 0.80225 error/distance +0.0048 | L1 log p 0.0086 L1 u 0.0089 | conservation 2e-16
+  N=   800 L=12 steps   1791 updates 2.92e+05 | shock 0.80135 error/distance +0.0019 | L1 log p 0.0021 L1 u 0.0017 | conservation 2e-16
+  N=  1600 L=12 steps   2143 updates 4.54e+05 | shock 0.80108 error/distance +0.0010 | L1 log p 0.0013 L1 u 0.0014 | conservation 2e-16
+  N=  3200 L=12 steps   2848 updates 1.09e+06 | shock 0.80091 error/distance +0.0004 | L1 log p 0.0004 L1 u 0.0003 | conservation 2e-16
+  N=  6400 L=12 steps   4258 updates 3.59e+06 | shock 0.80090 error/distance +0.0004 | L1 log p 0.0002 L1 u 0.0002 | conservation 2e-16

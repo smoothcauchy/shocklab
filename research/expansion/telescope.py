@@ -43,7 +43,9 @@ def slope(q, h, i):
     a = q[i]-q[i-1]; b = q[i+1]-q[i]
     if a*b <= 0: return 0.
     lim = 2*min(abs(a), abs(b))
-    if h[i-2] == h[i-1] == h[i] == h[i+1] == h[i+2]:
+    # Widths are differences of rounded face positions, so equal cells differ in the last digits. Neighbouring levels differ by a factor of 2.
+    e = 1e-6*h[i]
+    if abs(h[i-2]-h[i]) < e and abs(h[i-1]-h[i]) < e and abs(h[i+1]-h[i]) < e and abs(h[i+2]-h[i]) < e:
         def_ = .5*(a+b); m = p = 0.
         x, y = q[i-1]-q[i-2], a
         if x*y > 0: c = .5*(x+y); m = np.sign(c)*min(abs(c), 2*min(abs(x), abs(y)))
@@ -127,6 +129,7 @@ def run(init, dom, N, xj, T, g=1.4, d=0, L=0, n0=8, cfl=.9, solver=0, amax=None,
     stops = [2*n0*dx/2**l/amax for l in range(L, 0, -1)] if L else []
     for k, te in enumerate(stops+[T]):
         te = min(te, T); t, fac, s, w, pm, net = advance(U, xf, g, d, t, te, cfl, fac, solver, reflect, 10**9); info['steps'] += s; info['net'] += net; info['updates'] += w; info['pmin'] = min(info['pmin'], pm)
+        if not (pm > 0) or t < te*(1-1e-12): raise RuntimeError(f'run failed at t = {t:.4g} of {T:.4g}, smallest pressure {pm:.2e}')
         if probe: info['track'].append(probe(U, xf, t))
         if k < len(stops): U, xf, lev = merge(U, xf, lev, L-k, d)
     info['after'] = (U*vol(xf)).sum(1); info['balance'] = (info['after']-info['before']-info['net'])[:3]/info['before'][[0, 0, 2]]   # momentum is scaled with the mass (sound speed about 1)

@@ -1,0 +1,14 @@
+# e10_general.py sphere 4 0 8 0 400,800,1600,3200,6400
+sphere M=4 solver=0 n0=8: reference shock levels 0.78869 0.78819 0.78802 -> 0.78784
+  N=   400 L= 0 steps    203 updates 1.78e+04 | shock 0.79982 error/distance +0.0416 | L1 log p 0.0466 L1 u 0.0534 | conservation 1e-16
+  N=   800 L= 0 steps    381 updates 6.21e+04 | shock 0.79816 error/distance +0.0359 | L1 log p 0.0366 L1 u 0.0391 | conservation 2e-16
+  N=  1600 L= 0 steps    736 updates 2.31e+05 | shock 0.79480 error/distance +0.0242 | L1 log p 0.0243 L1 u 0.0238 | conservation 2e-16
+  N=  3200 L= 0 steps   1443 updates 8.83e+05 | shock 0.79177 error/distance +0.0136 | L1 log p 0.0135 L1 u 0.0127 | conservation 1e-16
+  N=  6400 L= 0 steps   2856 updates 3.45e+06 | shock 0.78982 error/distance +0.0069 | L1 log p 0.0065 L1 u 0.0060 | conservation 2e-16
+# e10_general.py sphere 4 0 16 8 400,800,1600,3200,6400
+sphere M=4 solver=0 n0=16: reference shock levels 0.78869 0.78819 0.78802 -> 0.78784
+  N=   400 L= 8 steps    916 updates 1.14e+05 | shock 0.78894 error/distance +0.0038 | L1 log p 0.0060 L1 u 0.0053 | conservation 0e+00
+  N=   800 L= 8 steps   1089 updates 1.57e+05 | shock 0.78829 error/distance +0.0016 | L1 log p 0.0017 L1 u 0.0014 | conservation 0e+00
+  N=  1600 L= 8 steps   1435 updates 3.18e+05 | shock 0.78801 error/distance +0.0006 | L1 log p 0.0007 L1 u 0.0007 | conservation 0e+00
+  N=  3200 L= 8 steps   2126 updates 9.47e+05 | shock 0.78798 error/distance +0.0005 | L1 log p 0.0004 L1 u 0.0003 | conservation 1e-16
+  N=  6400 L= 8 steps   3509 updates 3.44e+06 | shock 0.78793 error/distance +0.0003 | L1 log p 0.0005 L1 u 0.0005 | conservation 1e-16

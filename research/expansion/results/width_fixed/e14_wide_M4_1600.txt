@@ -1,0 +1,2 @@
+# e14_breakout_params.py 4 1600 8 16 5.2
+M=4 N=1600 L=8 n0=16 left=5.2: updates 3.82e+06 arrival -8.6e-06 shock +0.0003

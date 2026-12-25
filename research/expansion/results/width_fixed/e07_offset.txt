@@ -1,0 +1,36 @@
+# e07_telescope.py 6 0 16 0 400,800,1600,3200,6400 .3
+M=6 solver=0 n0=16 N=   400 L= 0 cells   400 steps    185 updates 1.42e+04   0.5s | shock +0.1112 | L1 rel rho 1.9667 | u* +0.1190 p*left +3.8378 p*right +0.5770 | conservation 6e-17
+M=6 solver=0 n0=16 N=   800 L= 0 cells   800 steps    366 updates 5.46e+04   0.0s | shock +0.1923 | L1 rel rho 2.4504 | u* +0.0710 p*left +2.1789 p*right -0.0555 | conservation 1e-17
+M=6 solver=0 n0=16 N=  1600 L= 0 cells  1600 steps    717 updates 2.09e+05   0.0s | shock +0.2135 | L1 rel rho 2.0991 | u* +0.0479 p*left +1.1435 p*right -0.4543 | conservation 1e-17
+M=6 solver=0 n0=16 N=  3200 L= 0 cells  3200 steps   1393 updates 7.93e+05   0.1s | shock +0.2006 | L1 rel rho 1.6530 | u* +0.0362 p*left +0.4674 p*right -0.6941 | conservation 2e-16
+M=6 solver=0 n0=16 N=  6400 L= 0 cells  6400 steps   2693 updates 2.98e+06   0.3s | shock +0.1688 | L1 rel rho 1.2553 | u* +0.0299 p*left +0.0428 p*right -0.1038 | conservation 7e-17
+# e07_telescope.py 6 0 16 12 400,800,1600,3200,6400 .3
+M=6 solver=0 n0=16 N=   400 L=12 cells  1910 steps   1609 updates 2.53e+05   0.5s | shock +0.0051 | L1 rel rho 0.1182 | u* -0.0006 p*left +0.0010 p*right -0.0011 | conservation 2e-16
+M=6 solver=0 n0=16 N=   800 L=12 cells  2310 steps   1752 updates 2.82e+05   0.0s | shock +0.0021 | L1 rel rho 0.0615 | u* -0.0004 p*left -0.0012 p*right -0.0008 | conservation 2e-16
+M=6 solver=0 n0=16 N=  1600 L=12 cells  3110 steps   2037 updates 3.90e+05   0.1s | shock +0.0007 | L1 rel rho 0.0268 | u* -0.0002 p*left +0.0078 p*right -0.0003 | conservation 2e-16
+M=6 solver=0 n0=16 N=  3200 L=12 cells  4710 steps   2607 updates 8.13e+05   0.1s | shock +0.0003 | L1 rel rho 0.0214 | u* +0.0001 p*left +0.0024 p*right +0.0004 | conservation 2e-16
+M=6 solver=0 n0=16 N=  6400 L=12 cells  7912 steps   3747 updates 2.48e+06   0.3s | shock +0.0002 | L1 rel rho 0.0183 | u* +0.0001 p*left +0.0001 p*right +0.0003 | conservation 4e-16
+# e07_telescope.py 6 0 16 0 400,800,1600,3200,6400 .5
+M=6 solver=0 n0=16 N=   400 L= 0 cells   400 steps    182 updates 1.38e+04   0.4s | shock +0.0937 | L1 rel rho 1.8060 | u* +0.1322 p*left +3.1907 p*right +0.5724 | conservation 7e-17
+M=6 solver=0 n0=16 N=   800 L= 0 cells   800 steps    361 updates 5.33e+04   0.0s | shock +0.1753 | L1 rel rho 2.3714 | u* +0.0712 p*left +2.2408 p*right -0.0367 | conservation 8e-17
+M=6 solver=0 n0=16 N=  1600 L= 0 cells  1600 steps    709 updates 2.05e+05   0.0s | shock +0.1987 | L1 rel rho 2.0926 | u* +0.0485 p*left +1.2331 p*right -0.4477 | conservation 2e-16
+M=6 solver=0 n0=16 N=  3200 L= 0 cells  3200 steps   1380 updates 7.80e+05   0.1s | shock +0.1890 | L1 rel rho 1.6794 | u* +0.0368 p*left +0.5436 p*right -0.4863 | conservation 2e-16
+M=6 solver=0 n0=16 N=  6400 L= 0 cells  6400 steps   2674 updates 2.94e+06   0.3s | shock +0.1608 | L1 rel rho 1.2792 | u* +0.0304 p*left +0.1019 p*right -0.0295 | conservation 1e-16
+# e07_telescope.py 6 0 16 12 400,800,1600,3200,6400 .5
+M=6 solver=0 n0=16 N=   400 L=12 cells  1901 steps   1587 updates 2.47e+05   0.5s | shock +0.0043 | L1 rel rho 0.1424 | u* -0.0006 p*left -0.0008 p*right -0.0008 | conservation 2e-16
+M=6 solver=0 n0=16 N=   800 L=12 cells  2301 steps   1730 updates 2.75e+05   0.0s | shock +0.0017 | L1 rel rho 0.0718 | u* -0.0004 p*left -0.0011 p*right -0.0009 | conservation 4e-17
+M=6 solver=0 n0=16 N=  1600 L=12 cells  3112 steps   2015 updates 3.84e+05   0.1s | shock +0.0007 | L1 rel rho 0.0310 | u* -0.0002 p*left +0.0077 p*right -0.0004 | conservation 4e-16
+M=6 solver=0 n0=16 N=  3200 L=12 cells  4701 steps   2585 updates 8.06e+05   0.1s | shock +0.0003 | L1 rel rho 0.0244 | u* +0.0001 p*left +0.0025 p*right +0.0004 | conservation 2e-16
+M=6 solver=0 n0=16 N=  6400 L=12 cells  7901 steps   3725 updates 2.48e+06   0.3s | shock +0.0002 | L1 rel rho 0.0118 | u* +0.0001 p*left +0.0001 p*right +0.0003 | conservation 2e-16
+# e07_telescope.py 6 0 16 0 400,800,1600,3200,6400 .77
+M=6 solver=0 n0=16 N=   400 L= 0 cells   400 steps    177 updates 1.31e+04   0.5s | shock +0.0601 | L1 rel rho 1.0687 | u* +0.1306 p*left +2.4048 p*right +0.5171 | conservation 2e-16
+M=6 solver=0 n0=16 N=   800 L= 0 cells   800 steps    352 updates 5.09e+04   0.0s | shock +0.1418 | L1 rel rho 1.9451 | u* +0.0684 p*left +1.7109 p*right +0.0918 | conservation 1e-16
+M=6 solver=0 n0=16 N=  1600 L= 0 cells  1600 steps    691 updates 1.96e+05   0.0s | shock +0.1682 | L1 rel rho 1.7828 | u* +0.0465 p*left +0.9208 p*right -0.2162 | conservation 2e-16
+M=6 solver=0 n0=16 N=  3200 L= 0 cells  3200 steps   1348 updates 7.46e+05   0.1s | shock +0.1609 | L1 rel rho 1.4652 | u* +0.0354 p*left +0.3634 p*right -0.0807 | conservation 2e-16
+M=6 solver=0 n0=16 N=  6400 L= 0 cells  6400 steps   2617 updates 2.82e+06   0.3s | shock +0.1354 | L1 rel rho 1.1380 | u* +0.0302 p*left -0.0101 p*right +0.1164 | conservation 2e-16
+# e07_telescope.py 6 0 16 12 400,800,1600,3200,6400 .77
+M=6 solver=0 n0=16 N=   400 L=12 cells  1911 steps   1596 updates 2.49e+05   0.5s | shock +0.0038 | L1 rel rho 0.0562 | u* -0.0006 p*left -0.0005 p*right -0.0008 | conservation 2e-16
+M=6 solver=0 n0=16 N=   800 L=12 cells  2311 steps   1739 updates 2.78e+05   0.0s | shock +0.0014 | L1 rel rho 0.0912 | u* -0.0004 p*left -0.0009 p*right -0.0008 | conservation 2e-16
+M=6 solver=0 n0=16 N=  1600 L=12 cells  3111 steps   2024 updates 3.86e+05   0.1s | shock +0.0005 | L1 rel rho 0.0387 | u* -0.0002 p*left +0.0078 p*right -0.0004 | conservation 4e-16
+M=6 solver=0 n0=16 N=  3200 L=12 cells  4711 steps   2594 updates 8.09e+05   0.1s | shock +0.0002 | L1 rel rho 0.0284 | u* +0.0001 p*left +0.0026 p*right +0.0004 | conservation 1e-16
+M=6 solver=0 n0=16 N=  6400 L=12 cells  7911 steps   3734 updates 2.48e+06   0.3s | shock +0.0002 | L1 rel rho 0.0137 | u* +0.0001 p*left +0.0001 p*right +0.0003 | conservation 2e-16

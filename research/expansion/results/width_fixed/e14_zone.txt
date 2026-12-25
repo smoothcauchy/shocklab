@@ -1,0 +1,12 @@
+# e14_breakout_params.py 6 800 12 8 1.3
+M=6 N=800 L=12 n0=8 left=1.3: updates 1.02e+06 arrival -9.7e-06 shock -0.0060
+# e14_breakout_params.py 6 800 12 8 2.6
+M=6 N=800 L=12 n0=8 left=2.6: updates 1.20e+06 arrival -7.2e-06 shock -0.0005
+# e14_breakout_params.py 6 800 12 8 5.2
+M=6 N=800 L=12 n0=8 left=5.2: updates 1.65e+06 arrival -5.9e-06 shock +0.0010
+# e14_breakout_params.py 6 800 12 8 10.4
+M=6 N=800 L=12 n0=8 left=10.4: updates 2.84e+06 arrival -4.2e-06 shock +0.0021
+# e14_breakout_params.py 6 1600 12 16 1.3
+M=6 N=1600 L=12 n0=16 left=1.3: updates 3.97e+06 arrival -3.2e-06 shock -0.0024
+# e14_breakout_params.py 6 1600 12 16 2.6
+M=6 N=1600 L=12 n0=16 left=2.6: updates 4.72e+06 arrival -2.6e-06 shock +0.0001

@@ -1,0 +1,6 @@
+# e13_breakout.py 4 0 16 8 400,800,1600,3200
+M=4: shocked gas (5.996502098740756, 0.9127720356804219, 1.0), breakout at 0.1826, p* 9.161e-04 u* 2.439 front speed 3.346
+  N=   400 L= 8 n0=16 steps   1796 updates 7.57e+05 | shock +0.0012 | L1 log p 0.0084 L1 u 0.0042 | conservation 2e-15
+  N=   800 L= 8 n0=16 steps   2067 updates 1.24e+06 | shock -0.0006 | L1 log p 0.0049 L1 u 0.0024 | conservation 3e-15
+  N=  1600 L= 8 n0=16 steps   2580 updates 2.50e+06 | shock -0.0027 | L1 log p 0.0050 L1 u 0.0032 | conservation 2e-15
+  N=  3200 L= 8 n0=16 steps   3604 updates 6.33e+06 | shock -0.0035 | L1 log p 0.0043 L1 u 0.0033 | conservation 2e-15

@@ -15,7 +15,7 @@
 
 1. Settle how runtimes are reported (below), then re-evaluate Gate 0.
 2. Decide whether a third version of the adiabat scheme is worth building (`research/interval/NOTES.md`, section 7).
-3. Rerun the expansion tables affected by the cell-width bug, and add the exact-solution start to every comparison.
+3. Expansion study: add the exact-solution start to every comparison. (The tables hit by the cell-width bug are fixed and rerun.)
 4. Stage 2.
 
 ## Waiting on the user
@@ -36,3 +36,4 @@
 - 2026-12-24: Gate 0 failed on timing repeatability, under a rule fixed before the data.
 - 2026-12-24: three-session rule and 15% ties approved. Gate 0 failed again. Cause traced to the compiler's kernel race.
 - 2026-12-24: independent tests of the Stage 2 schemes found wrong HLLC wave speeds for colliding streams. Fixed.
+- 2026-12-24: atlas error sweep complete. Expansion tables rerun after the cell-width fix; conclusions unchanged.
