@@ -1,0 +1,4 @@
+waves M=6 level 3: zones 6669 steps 70690 188s  shock 0.717842 contact 0.685170
+cylinder M=6 level 3: zones 6669 steps 80068 197s  shock 0.800878 contact 0.746917
+sphere M=6 level 3: zones 6669 steps 93616 240s  shock 0.790785 contact 0.744391
+gradient M=6 level 3: zones 6669 steps 142310 320s  shock 0.745586 contact 0.720557

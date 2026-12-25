@@ -1,0 +1,6 @@
+M=4: shocked gas (5.996502098740756, 0.9127720356804219, 1.0), breakout at 0.1826, p* 9.161e-04 u* 2.439 front speed 3.346
+  N=   400 L= 0 n0=8 steps    279 updates 5.76e+04 | shock -0.0126 | L1 log p 0.0308 L1 u 0.0305 | conservation 7e-16
+  N=   800 L= 0 n0=8 steps    549 updates 2.31e+05 | shock +0.0391 | L1 log p 0.0380 L1 u 0.0438 | conservation 7e-16
+  N=  1600 L= 0 n0=8 steps   1074 updates 9.07e+05 | shock +0.0403 | L1 log p 0.0336 L1 u 0.0356 | conservation 1e-15
+  N=  3200 L= 0 n0=8 steps   2127 updates 3.60e+06 | shock +0.0431 | L1 log p 0.0326 L1 u 0.0325 | conservation 2e-15
+  N=  6400 L= 0 n0=8 steps   4206 updates 1.42e+07 | shock +0.0331 | L1 log p 0.0240 L1 u 0.0229 | conservation 3e-15

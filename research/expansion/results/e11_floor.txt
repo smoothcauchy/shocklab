@@ -1,0 +1,30 @@
+M=6 cfl=0.9 recon=0 solver=1  thin gas adds 1.1e-06 per cell swept
+  steps:H  1:0.0166  2:0.0668  3:0.1027  4:0.1309  6:0.1739  8:0.2065  12:0.2551  16:0.2914  24:0.3453  32:0.3849  48:0.4445  64:0.4908  128:0.6189  256:0.7762  512:0.9628   nondecreasing: True
+  N=1600: floor on the volume error from the first step alone 0.0672, from 64 steps 1.9888
+  N=6400: floor on the volume error from the first step alone 0.0168, from 64 steps 0.4972
+  N=25600: floor on the volume error from the first step alone 0.0042, from 64 steps 0.1243
+  N=102400: floor on the volume error from the first step alone 0.0010, from 64 steps 0.0311
+  N=409600: floor on the volume error from the first step alone 0.0003, from 64 steps 0.0078
+  closed form: mass moved 0.3014, its S = 0.962 (S = 1 is exact)
+M=6 cfl=0.15 recon=0 solver=1  thin gas adds 1.1e-06 per cell swept
+  steps:H  1:0.0448  2:0.0606  3:0.0724  4:0.0822  6:0.0988  8:0.1129  12:0.1369  16:0.1571  24:0.1909  32:0.2188  48:0.2642  64:0.3008  128:0.4049  256:0.5308  512:0.6767   nondecreasing: True
+  N=1600: floor on the volume error from the first step alone 0.1817, from 64 steps 1.2190
+  N=6400: floor on the volume error from the first step alone 0.0454, from 64 steps 0.3047
+  N=25600: floor on the volume error from the first step alone 0.0114, from 64 steps 0.0762
+  N=102400: floor on the volume error from the first step alone 0.0028, from 64 steps 0.0190
+  N=409600: floor on the volume error from the first step alone 0.0007, from 64 steps 0.0048
+  closed form: mass moved 0.0502, its S = 1.969 (S = 1 is exact)
+M=4 cfl=0.9 recon=0 solver=1  thin gas adds 7.4e-05 per cell swept
+  steps:H  1:0.0164  2:0.0665  3:0.1023  4:0.1305  6:0.1737  8:0.2066  12:0.2559  16:0.2926  24:0.3489  32:0.3931  48:0.4620  64:0.5160  128:0.6668  256:0.8494  512:1.0650   nondecreasing: True
+  N=1600: floor on the volume error from the first step alone 0.0036, from 64 steps 0.1124
+  N=6400: floor on the volume error from the first step alone 0.0009, from 64 steps 0.0281
+  N=25600: floor on the volume error from the first step alone 0.0002, from 64 steps 0.0070
+  N=102400: floor on the volume error from the first step alone 0.0001, from 64 steps 0.0018
+  N=409600: floor on the volume error from the first step alone 0.0000, from 64 steps 0.0004
+  closed form: mass moved 0.3014, its S = 0.962 (S = 1 is exact)
+M=6 cfl=0.9 recon=1 solver=1  thin gas adds 1.1e-06 per cell swept
+  steps:H  1:0.0166  2:0.0317  3:0.0299  4:0.0296  6:0.0268  8:0.0243  12:0.0208  16:0.0187  24:0.0164  32:0.0150  48:0.0135  64:0.0124  128:0.0104  256:0.0091  512:0.0085   nondecreasing: False
+  closed form: mass moved 0.3014, its S = 0.962 (S = 1 is exact)
+M=6 cfl=0.9 recon=1 solver=0  thin gas adds 1.1e-06 per cell swept
+  steps:H  1:0.1404  2:0.1887  3:0.1954  4:0.1978  6:0.1987  8:0.1981  12:0.1970  16:0.1962  24:0.1950  32:0.1942  48:0.1932  64:0.1924  128:0.1906  256:0.1894  512:0.1889   nondecreasing: False
+  closed form: mass moved 0.3014, its S = 0.962 (S = 1 is exact)

@@ -1,0 +1,3 @@
+M=6 zones 788 steps 6622 2s  shock +0.00583  contact +0.00266
+M=6 zones 1604 steps 13414 6s  shock +0.00210  contact +0.00073
+M=6 zones 3269 steps 27358 22s  shock +0.00081  contact +0.00020

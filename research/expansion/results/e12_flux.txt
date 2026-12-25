@@ -1,0 +1,15 @@
+M=6 exact Godunov        mass flux 0.3963 momentum flux 0.6698 energy flux 1.1557 contact speed 4.596  velocity 1.690 and internal energy 1.488 of the first gas across
+M=6 HLLC                 mass flux 0.4928 momentum flux 0.4169 energy flux 1.2324 contact speed 0.845  velocity 0.846 and internal energy 2.143 of the first gas across
+M=6 HLLC, exact speeds   mass flux 0.4930 momentum flux 0.4167 energy flux 1.2325 contact speed 0.845  velocity 0.845 and internal energy 2.143 of the first gas across
+M=6 HLL                  mass flux 1.1814 momentum flux 0.9985 energy flux 2.9535 contact speed 0.845  velocity 0.845 and internal energy 2.143 of the first gas across
+  exact flux for          0 steps, then HLLC: 100:-0.2037 200:-0.1067 400:+0.0065 800:+0.0954 1600:+0.1297 3200:+0.1286 6400:+0.1081 12800:+0.0804
+  exact flux for          1 steps, then HLLC: 100:-0.2471 200:-0.1443 400:-0.0338 800:+0.0596 1600:+0.0993 3200:+0.1025 6400:+0.0863 12800:+0.0637
+  exact flux for          2 steps, then HLLC: 100:-0.2461 200:-0.1555 400:-0.0457 800:+0.0483 1600:+0.0888 3200:+0.0931 6400:+0.0781 12800:+0.0571
+  exact flux for          3 steps, then HLLC: 100:-0.2427 200:-0.1603 400:-0.0584 800:+0.0353 1600:+0.0777 3200:+0.0834 6400:+0.0696 12800:+0.0506
+  exact flux for          5 steps, then HLLC: 100:-0.2353 200:-0.1701 400:-0.0786 800:+0.0145 1600:+0.0586 3200:+0.0662 6400:+0.0545 12800:+0.0387
+  exact flux for         10 steps, then HLLC: 100:-0.2184 200:-0.1879 400:-0.1246 800:-0.0358 1600:+0.0142 3200:+0.0261 6400:+0.0195 12800:+0.0121
+  exact flux for         20 steps, then HLLC: 100:-0.2144 200:-0.1979 400:-0.1569 800:-0.0747 1600:-0.0208 3200:-0.0057 6400:-0.0090 12800:-0.0101
+  exact flux for         50 steps, then HLLC: 100:-0.2145 200:-0.1983 400:-0.1581 800:-0.0753 1600:-0.0220 3200:-0.0064 6400:-0.0096 12800:-0.0107
+  exact flux for        200 steps, then HLLC: 100:-0.2145 200:-0.1983 400:-0.1581 800:-0.0753 1600:-0.0220 3200:-0.0064 6400:-0.0096 12800:-0.0107
+  exact flux for 1000000000 steps, then HLLC: 100:-0.2145 200:-0.1983 400:-0.1581 800:-0.0753 1600:-0.0220 3200:-0.0064 6400:-0.0096 12800:-0.0107
+  HLLC with exact speeds throughout:       100:-0.2038 200:-0.1055 400:+0.0082 800:+0.0973 1600:+0.1314 3200:+0.1300 6400:+0.1093 12800:+0.0814

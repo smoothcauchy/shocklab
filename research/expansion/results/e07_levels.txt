@@ -1,0 +1,8 @@
+M=6 solver=0 n0=8 N=  1600 L= 0 cells  1600 steps    657 updates 1.78e+05   2.0s | shock +0.1056 | L1 rel rho 1.4617 | u* +0.0450 p*left +0.5511 p*right +0.2239 | conservation 1e-16
+M=6 solver=0 n0=8 N=  1600 L= 2 cells  1726 steps    760 updates 1.84e+05   2.3s | shock +0.0953 | L1 rel rho 1.0459 | u* +0.0309 p*left -0.0271 p*right +0.0957 | conservation 7e-17
+M=6 solver=0 n0=8 N=  1600 L= 4 cells  1852 steps    862 updates 1.85e+05   3.1s | shock +0.0526 | L1 rel rho 0.6628 | u* +0.0279 p*left -0.3714 p*right +0.0272 | conservation 4e-17
+M=6 solver=0 n0=8 N=  1600 L= 6 cells  1978 steps    969 updates 1.87e+05  22.6s | shock +0.0147 | L1 rel rho 0.1694 | u* +0.0017 p*left -0.0446 p*right +0.0019 | conservation 4e-17
+M=6 solver=0 n0=8 N=  1600 L= 8 cells  2104 steps   1071 updates 1.93e+05  13.8s | shock +0.0026 | L1 rel rho 0.0545 | u* -0.0011 p*left +0.0225 p*right +0.0005 | conservation 4e-17
+M=6 solver=0 n0=8 N=  1600 L=10 cells  2230 steps   1185 updates 2.02e+05   0.6s | shock -0.0014 | L1 rel rho 0.0352 | u* -0.0009 p*left +0.0212 p*right +0.0008 | conservation 2e-16
+M=6 solver=0 n0=8 N=  1600 L=12 cells  2356 steps   1293 updates 2.11e+05   0.7s | shock -0.0024 | L1 rel rho 0.0338 | u* -0.0008 p*left +0.0176 p*right +0.0006 | conservation 2e-16
+M=6 solver=0 n0=8 N=  1600 L=14 cells  2482 steps   1405 updates 2.21e+05   0.7s | shock -0.0026 | L1 rel rho 0.0337 | u* -0.0008 p*left +0.0171 p*right +0.0006 | conservation 2e-16

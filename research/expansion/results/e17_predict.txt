@@ -1,0 +1,7 @@
+M=6 uniform N=51200 K=0.324 err +0.03366 err*K +0.01090
+reached N_eff = 83597
+M=6 uniform N=102400 K=0.648 err +0.01875 err*K +0.01215
+reached N_eff = 124025
+reached N_eff = 153765
+reached N_eff = 178100
+M=6 uniform N=204800 K=1.296 err +0.00962 err*K +0.01247

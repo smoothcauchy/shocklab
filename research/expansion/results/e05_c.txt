@@ -1,0 +1,1 @@
+M=6 N=1600 K=0.01: shock displaced 51.9 cells; dense 36.3 + thin 12.2 + pulse -9.9 = 38.7   (frozen dense excess 0.0160 cells of initial gas)

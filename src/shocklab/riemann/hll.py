@@ -18,20 +18,19 @@ def llf(WL, WR, gamma):
 
 
 def wave_speeds(WL, WR, gamma):
-    """Outer wave speeds from a linearised star pressure: slides 23-25, with p* floored at zero.
+    """Outer wave speeds from a linearised star pressure: slides 23-25, with p* not allowed below zero.
 
-    At p* = pK the speed switches from sonic to shock. The derivative there is that of the sonic branch.
+    The slides' factor sqrt(1 + (gamma + 1) / (2 gamma) * (p* / pK - 1)) is folded into the sound speed, which saves a
+    division. At p* = pK, where a rarefaction turns into a shock, JAX gives the mean of the two one-sided derivatives.
     """
     (rhoL, uL, pL), (rhoR, uR, pR) = WL, WR
     cL, cR = sound_speed(WL, gamma), sound_speed(WR, gamma)
     p_star = 0.5 * (pL + pR) - 0.125 * (uR - uL) * (rhoL + rhoR) * (cL + cR)
 
-    def factor(p):
-        excess = p_star / p - 1
-        shock = excess > 0
-        return jnp.where(shock, jnp.sqrt(1 + (gamma + 1) / (2 * gamma) * jnp.where(shock, excess, 0)), 1)
+    def speed(rho, p):
+        return jnp.sqrt((gamma * p + 0.5 * (gamma + 1) * jnp.maximum(p_star - p, 0)) / rho)
 
-    return uL - cL * factor(pL), uR + cR * factor(pR)
+    return uL - speed(rhoL, pL), uR + speed(rhoR, pR)
 
 
 def hll(WL, WR, gamma):
@@ -45,8 +44,8 @@ def hll(WL, WR, gamma):
 def hllc(WL, WR, gamma):
     """Three-wave flux with the contact restored.
 
-    Variant: the contact speed is the one that gives equal pressure on its two sides (Batten et al. 1997), not the
-    linearised velocity of slide 25. The star flux is written as s* U* + p* (0, 1, s*), which equals the slides'
+    Variant: the contact speed s is the one that gives equal pressure on its two sides (Batten et al. 1997), not the
+    linearised velocity of slide 25. The star flux is written as s U* + p* (0, 1, s), which equals the slides'
     F + S (U* - U) but is exact for a contact at rest and loses fewer digits at high Mach number.
     """
     sL, sR = wave_speeds(WL, WR, gamma)
@@ -54,14 +53,17 @@ def hllc(WL, WR, gamma):
     mL, mR = rhoL * (sL - uL), rhoR * (sR - uR)  # mL < 0 < mR always, so the next division is safe
     s = (pR - pL + mL * uL - mR * uR) / (mL - mR)
 
-    def star_flux(W, speed, mass):
-        rho, u, p = W
-        gap = speed - s
-        rho_star = mass / jnp.where(gap == 0, 1, gap)
-        p_star = p + mass * (s - u)
-        E_star = rho_star * (p / ((gamma - 1) * rho) + 0.5 * u * u + (s - u) * (s + p / mass))
-        return jnp.stack([rho_star * s, rho_star * s * s + p_star, s * (E_star + p_star)])
+    # Everything below is needed only on the side of the contact that contains x/t = 0.
+    left = s >= 0
+    W = jnp.where(left, WL, WR)
+    rho, u, p = W
+    speed, mass = jnp.where(left, sL, sR), jnp.where(left, mL, mR)
+    supersonic = jnp.where(left, sL >= 0, sR <= 0)
 
-    left = jnp.where(sL >= 0, flux(WL, gamma), star_flux(WL, sL, mL))
-    right = jnp.where(sR <= 0, flux(WR, gamma), star_flux(WR, sR, mR))
-    return jnp.where(s >= 0, left, right)
+    gap = speed - s
+    scale = 1 / jnp.where(gap == 0, 1, gap)
+    p_star = p + mass * (s - u)
+    rho_star = mass * scale
+    E_star = ((speed - u) * cons(W, gamma)[2] + (s - u) * (mass * s + p)) * scale
+    star = jnp.stack([rho_star * s, rho_star * s * s + p_star, s * (E_star + p_star)])
+    return jnp.where(supersonic, flux(W, gamma), star)

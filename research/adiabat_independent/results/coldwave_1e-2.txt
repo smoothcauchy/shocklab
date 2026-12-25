@@ -1,0 +1,8 @@
+Random cold waves (cold_setup), periodic, 12 seeds. Worst seed of max|A-1|; rho error = mean over seeds of E1 against exact pressureless flow (meaningful for small eps only)
+eps | time/caustic | N | std (seeds failed) | std+fix (seeds failed) | new | seeds with any release | theta/theta_max | rho E1 std, new
+1e-02 | 0.5 | 64 | 2.3e+00 (0) | 6.4e-01 (0) | 4.2e-05 (0) | 3/12 | inf | 6.86e-03, 3.29e-03
+1e-02 | 0.5 | 128 | 6.5e-01 (0) | 1.2e-01 (0) | 1.0e-04 (0) | 3/12 | 1.74 | 2.64e-03, 1.19e-03
+1e-02 | 0.5 | 256 | 1.6e-01 (0) | 1.8e-02 (0) | 7.7e-05 (0) | 8/12 | inf | 1.22e-03, 7.82e-04
+1e-02 | 0.8 | 64 | 4.7e+00 (2) | 1.9e+00 (0) | 8.0e-03 (0) | 4/12 | inf | 3.19e-02, 2.66e-02
+1e-02 | 0.8 | 128 | 1.7e+00 (0) | 2.7e-01 (0) | 6.1e-04 (0) | 8/12 | 2.41 | 1.55e-02, 1.39e-02
+1e-02 | 0.8 | 256 | 6.1e-01 (0) | 1.0e-01 (0) | 3.7e-04 (0) | 11/12 | inf | 9.62e-03, 9.16e-03

@@ -6,8 +6,8 @@ Equation numbers refer to Shu's open lecture notes, ICASE Report 97-65: candidat
 Variants chosen:
   - Projection uses the arithmetic mean of (rho, u, p) of the two cells at the face (Greenough & Rider 2004, Sec. III).
   - Lax-Friedrichs splitting with a STENCIL-LOCAL speed for each characteristic field: the maximum of |u - c|, |u| or
-    |u + c| over the six cells used. Procedure 2.10 uses the maximum over the whole grid instead, which does not reproduce the
-    published Shu-Osher errors (docs/EVIDENCE.md, item 3).
+    |u + c| over the six cells used. Procedure 2.10 uses the maximum over the whole grid instead, which does not
+    reproduce the published Shu-Osher errors (docs/EVIDENCE.md, item 3).
   - The scheme evolves point values. It applies no conversion, so cell averages passed in are treated as point values.
 
 Traced parameters (eps, boost):
@@ -21,7 +21,7 @@ from jax import lax
 
 from ..euler import flux, prim, sound_speed
 
-GHOST = 3
+GHOST = 4  # three for the stencil and one for the positivity limiter
 DEFAULTS = (1e-6, 1.0)
 
 
@@ -40,7 +40,10 @@ def weno5(a, b, c, d, e, eps):
 
 
 def face_flux(U, gamma, params):
-    """Numerical flux at n + 1 faces from conserved values with 3 ghost cells per side."""
+    """Numerical flux at every face whose six-cell stencil lies inside U, conserved values with ghost cells included.
+
+    With 4 ghost cells per side that is the n + 1 faces of the interior and one more on each side.
+    """
     eps, boost = params
     W = prim(U, gamma)
     F = flux(W, gamma)
@@ -56,11 +59,13 @@ def face_flux(U, gamma, params):
 
     mean = 0.5 * (W[:, stencil[2]] + W[:, stencil[3]])
     u, a = mean[1], sound_speed(mean, gamma)
+    per_a = 1 / a
+    per_heat = (gamma - 1) * per_a * per_a
 
     def project(V):
         """Left eigenvectors applied to V, with the kinetic part grouped so that it needs few operations."""
-        momentum = (V[1] - u * V[0]) / a
-        energy = (gamma - 1) / (a * a) * (V[2] - u * V[1] + 0.5 * u * u * V[0])
+        momentum = per_a * (V[1] - u * V[0])
+        energy = per_heat * (V[2] - u * V[1] + 0.5 * u * u * V[0])
         return jnp.stack([0.5 * (energy - momentum), V[0] - energy, 0.5 * (energy + momentum)])
 
     plus, minus = [], []

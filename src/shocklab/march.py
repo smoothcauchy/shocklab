@@ -19,8 +19,8 @@ _PAD_MODE = {"outflow": "edge", "periodic": "wrap", "reflect": "symmetric"}
 class Result(NamedTuple):
     """Final state of a run.
 
-    ok is False if any value became non-finite, any density or pressure became zero or negative, or the run stopped before
-    t_end. The run then stops at once: U is the offending state as computed, and t and steps say when it happened.
+    ok is False if any value became non-finite, any density or pressure became zero or negative, or the run stopped
+    before t_end. The run then stops at once: U is the offending state as computed, and t and steps say when.
     """
 
     U: jax.Array

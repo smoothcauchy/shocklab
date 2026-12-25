@@ -1,0 +1,12 @@
+M=6: shocked gas (5.999965000209999, 0.9128699402318559, 1.0), breakout at 0.1826, p* 1.180e-05 u* 2.851 front speed 3.790
+  N=   400 L= 0 n0=8 steps    277 updates 5.73e+04 | shock -0.0006 | L1 log p 0.0811 L1 u 0.0558 | conservation 3e-16
+  N=   800 L= 0 n0=8 steps    567 updates 2.43e+05 | shock +0.1185 | L1 log p 0.1713 L1 u 0.1568 | conservation 8e-16
+  N=  1600 L= 0 n0=8 steps   1120 updates 9.66e+05 | shock +0.1280 | L1 log p 0.1465 L1 u 0.1457 | conservation 2e-15
+  N=  3200 L= 0 n0=8 steps   2256 updates 3.93e+06 | shock +0.1596 | L1 log p 0.1576 L1 u 0.1649 | conservation 3e-15
+  N=  6400 L= 0 n0=8 steps   4511 updates 1.58e+07 | shock +0.1700 | L1 log p 0.1568 L1 u 0.1670 | conservation 4e-15
+M=6: shocked gas (5.999965000209999, 0.9128699402318559, 1.0), breakout at 0.1826, p* 1.180e-05 u* 2.851 front speed 3.790
+  N=   400 L= 0 n0=8 steps    277 updates 5.73e+04 | shock -0.0007 | L1 log p 0.0811 L1 u 0.0557 | conservation 2e-16
+  N=   800 L= 0 n0=8 steps    567 updates 2.43e+05 | shock +0.1164 | L1 log p 0.1700 L1 u 0.1553 | conservation 1e-15
+  N=  1600 L= 0 n0=8 steps   1120 updates 9.66e+05 | shock +0.1278 | L1 log p 0.1462 L1 u 0.1454 | conservation 2e-15
+  N=  3200 L= 0 n0=8 steps   2251 updates 3.91e+06 | shock +0.1550 | L1 log p 0.1535 L1 u 0.1602 | conservation 4e-15
+  N=  6400 L= 0 n0=8 steps   4512 updates 1.58e+07 | shock +0.1708 | L1 log p 0.1575 L1 u 0.1677 | conservation 4e-15

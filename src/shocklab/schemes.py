@@ -59,7 +59,7 @@ def ghost_cells(scheme) -> int:
 
 
 def face_flux(scheme, U, dtdx, gamma, params):
-    """Numerical flux at n + 1 faces from conserved values that include ghost cells."""
+    """Numerical flux at the n + 1 faces of n interior cells. U includes ghost_cells(scheme) cells per side."""
     if scheme.recon == "plm":
         trace = dtdx if scheme.integrator == "trace" else 0
         return RIEMANN[scheme.riemann](*plm.face_states(prim(U, gamma), trace, gamma, params), gamma)

@@ -1,0 +1,4 @@
+M=4 N=400 L=8 n0=16 left=5.2: updates 1.65e+06 arrival -4.2e-05 shock +0.0038
+M=4 N=800 L=8 n0=16 left=5.2: updates 2.27e+06 arrival -1.6e-05 shock +0.0018
+M=4 N=1600 L=8 n0=16 left=5.2: updates 3.83e+06 arrival -1.3e-05 shock +0.0004
+M=4 N=3200 L=8 n0=16 left=5.2: updates 8.22e+06 arrival -5.0e-06 shock -0.0002

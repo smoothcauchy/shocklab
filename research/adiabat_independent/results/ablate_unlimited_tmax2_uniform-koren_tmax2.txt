@@ -1,0 +1,2 @@
+variant | N | E1: sod, strong, collision, leblanc, noh(1e-6) | noh wall rho / exact | cold waves eps=1e-6, half caustic time, 6 seeds: worst max|A-1|, releases, theta/theta_max | worst min k/E
+unlimited tmax2 uniform | 100 | 7.75e-03 1.16e-01 8.14e-02 1.58e-02 7.13e-01 | 15.25 | 3.0e-15 0 0.62 | -3e-14

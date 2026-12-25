@@ -1,0 +1,6 @@
+M=6 N=  400 H_64=0.4908 m_R=1.12e-04 s_max=6.85: excess volume function of the dense gas 0.5073 >= floor 0.3499: True   shock error +0.0568
+M=6 N= 1600 H_64=0.4908 m_R=4.63e-04 s_max=6.85: excess volume function of the dense gas 0.8242 >= floor 0.3479: True   shock error +0.1410
+M=6 N= 6400 H_64=0.4908 m_R=1.83e-03 s_max=6.83: excess volume function of the dense gas 1.1749 >= floor 0.3400: True   shock error +0.1388
+M=4 N=  400 H_64=0.5160 m_R=1.12e-02 s_max=4.49: excess volume function of the dense gas 0.5886 >= floor 0.3262: True   shock error +0.0274
+M=4 N= 1600 H_64=0.5160 m_R=4.24e-02 s_max=4.48: excess volume function of the dense gas 0.9694 >= floor 0.2090: True   shock error +0.0375
+M=4 N= 6400 H_64=0.5160 m_R=1.65e-01 s_max=4.47: excess volume function of the dense gas 1.4580 >= floor -0.2516: True   shock error +0.0283

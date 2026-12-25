@@ -1,0 +1,9 @@
+M=3 recon=1 solver=0 N1=583  conservation 2.3e-15  1s
+  N=    100 K=N/N1= 1.72e-01 steps=    63 err=-0.0248
+  N=    200 K=N/N1= 3.43e-01 steps=   102 err=+0.0268
+  N=    400 K=N/N1= 6.86e-01 steps=   177 err=+0.0242
+  N=    800 K=N/N1= 1.37e+00 steps=   324 err=+0.0157
+  N=   1600 K=N/N1= 2.75e+00 steps=   616 err=+0.0086
+  N=   3200 K=N/N1= 5.49e+00 steps=  1198 err=+0.0043
+  N=   6400 K=N/N1= 1.10e+01 steps=  2359 err=+0.0021
+  N=  12800 K=N/N1= 2.20e+01 steps=  4675 err=+0.0010

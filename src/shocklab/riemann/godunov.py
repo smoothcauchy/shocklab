@@ -8,10 +8,13 @@ The star pressure solves fL(p) + fR(p) + uR - uL = 0, where fK is the velocity c
     shock        (p - pK) / sqrt(rhoK ((gamma + 1) p + (gamma - 1) pK) / 2)     (Rankine-Hugoniot)
 
 Newton iteration runs on q = p^z instead of p. Rarefactions are then exactly linear and shocks grow like q^(1/2z), so
-the iteration converges from above without safeguards. The start is the smaller of two upper bounds:
+the iteration converges from above without safeguards. The start is the smallest of these upper bounds on p*:
   - the two-rarefaction root (an upper bound for gamma <= 5/3: Guermond & Popov 2016);
-  - a two-shock bound: for p above P = max(pL, pR) and p* > P, fK(p) >= (p - P) / sqrt(p gamma rhoK), and solving
-    with equality is a quadratic in sqrt(p).
+  - three bounds from fK(p) >= (p - a) / sqrt(p gamma rhoK) for any a >= pK, which follows from the shock formula.
+    Solving "sum of these = D" is a quadratic in sqrt(p). Either use both waves with a = max(pL, pR) and D = uL - uR, or
+    use one wave with a = pK and let the other expand fully into vacuum, D = uL - uR + 2 c_other / (gamma - 1).
+The one-wave bounds matter when p* is far below both pressures. With them, five steps gave p* to 1e-8 or better on
+400,000 random states for each of gamma = 1.1, 1.4 and 5/3, with pressure ratios up to 1e12 and Mach numbers up to 100.
 """
 
 import jax.numpy as jnp
@@ -47,9 +50,17 @@ def star_state(WL, WR, gamma):
     du = uR - uL
 
     q_rarefactions = (cL + cR - 0.5 * (gamma - 1) * du) / (cL / pL**z + cR / pR**z)
-    half = 0.5 * jnp.maximum(-du, 0) / (1 / jnp.sqrt(gamma * rhoL) + 1 / jnp.sqrt(gamma * rhoR))
-    p_shocks = (half + jnp.sqrt(half * half + jnp.maximum(pL, pR))) ** 2
-    q = jnp.maximum(jnp.minimum(q_rarefactions, p_shocks**z), 0)  # zero means vacuum
+
+    def bound(D, impedance, a):
+        """Root p of (p - a) / sqrt(p) = D * impedance, with D clipped at zero."""
+        half = 0.5 * impedance * jnp.maximum(D, 0)
+        return (half + jnp.sqrt(half * half + a)) ** 2
+
+    zL, zR = jnp.sqrt(gamma * rhoL), jnp.sqrt(gamma * rhoR)
+    p_max = bound(-du, zL * zR / (zL + zR), jnp.maximum(pL, pR))
+    p_max = jnp.minimum(p_max, bound(2 * cR / (gamma - 1) - du, zL, pL))
+    p_max = jnp.minimum(p_max, bound(2 * cL / (gamma - 1) - du, zR, pR))
+    q = jnp.maximum(jnp.minimum(q_rarefactions, p_max**z), 0)  # zero means vacuum
 
     for _ in range(NEWTON_STEPS):
         (fL, dL), (fR, dR) = _wave(WL, cL, q, gamma), _wave(WR, cR, q, gamma)
@@ -59,7 +70,7 @@ def star_state(WL, WR, gamma):
 
 
 def _sample_left(rho, u, p, p_star, u_star, gamma):
-    """State at x/t = 0, given that x/t = 0 lies left of the contact. The right side uses this with u negated."""
+    """State at x/t = 0, given that x/t = 0 lies left of the contact. The right side is its mirror image."""
     c = jnp.sqrt(gamma * p / rho)
     ratio = p_star / p
     shock = ratio > 1
@@ -84,8 +95,10 @@ def exact(WL, WR, gamma):
     """Godunov flux: the physical flux of the exact Riemann solution at x/t = 0. A vacuum there gives zero flux."""
     p_star, uL_star, uR_star = star_state(WL, WR, gamma)
     contact = 0.5 * (uL_star + uR_star)
-    vacuum = p_star <= 0
-    left = _sample_left(*WL, p_star, jnp.where(vacuum, uL_star, contact), gamma)
-    mirrored = _sample_left(WR[0], -WR[1], WR[2], p_star, -jnp.where(vacuum, uR_star, contact), gamma)
-    right = jnp.stack([mirrored[0], -mirrored[1], mirrored[2]])
-    return flux(jnp.where(contact >= 0, left, right), gamma)
+    left = contact >= 0
+    u_star = jnp.where(p_star > 0, contact, jnp.where(left, uL_star, uR_star))
+    mirror = jnp.where(left, 1, -1)
+
+    rho, u, p = jnp.where(left, WL, WR)
+    rho, u, p = _sample_left(rho, mirror * u, p, p_star, mirror * u_star, gamma)
+    return flux(jnp.stack([rho, mirror * u, p]), gamma)

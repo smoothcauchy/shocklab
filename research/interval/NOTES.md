@@ -99,3 +99,9 @@ linear fifth-order weights. CFL 0.125 to 2 leaves the WENO5 value between 6.8 an
 1. Remove the frame dependence: a base scheme that dissipates less kinetic energy, or a budget that accounts for what it dissipates without hiding shock heat.
 2. Reconstruct p, not only sigma, so that contacts stay in equilibrium.
 3. A discrete entropy inequality. Positivity. Several dimensions. Single precision.
+
+## 7. Attempted repair (preliminary, `repair.py`)
+
+WENO-Z weights and K* taken over 3 cells each side instead of 1. Cold sine + velocity 10, p0 = 1e-6, max S/S0 - 1 at N = 100, 200:
+published scheme 130, 7.5; WENO-Z alone 10, 0.45; wider K* alone 120, 5.9; **both: round-off**. Sod and collision at N = 200 do not get worse than the published
+scheme. **Two grids, one pressure, and chosen after seeing the failure.** Not tested: N = 50, lower pressures, the patch, moving shocks, Noh, the contact.
