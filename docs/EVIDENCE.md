@@ -1,0 +1,102 @@
+# Planning evidence
+
+Numerical probes run on 2026-12-24, before the plan was written, to test the assumptions it rests on.
+Code is in `probes/`, raw output in `probes/results/`. Everything ran on the CPU (Ryzen 5 5600X) with JAX 0.4.38
+under Windows. **Nothing here has been measured on the GPU.**
+
+- **PLM**: second-order Godunov in the style of Colella (1985), with fourth-order limited slopes, characteristic
+  tracing and HLLC, at CFL 0.9. This is the method Greenough & Rider (2004, "GR04") call PLMDE.
+- **WENO5**: fifth-order finite-difference WENO-JS, characteristic Lax-Friedrichs (LF) splitting, SSPRK3, CFL 0.6.
+
+## What was learned
+
+| # | Question | Result | Effect on the plan |
+|---|---|---|---|
+| 1 | Do the GR04 Sod errors reproduce? | Yes, all six within about 6% | Stage 1 gate is realistic |
+| 2 | Does the error metric matter? | Yes. WENO5/PLM error ratio is 1.8-1.9 in theirs, 2.2-2.5 in cell-average L1 | Metrics are frozen in `PROTOCOL.md` |
+| 3 | Which WENO5 did GR04 use? | Stencil-local LF fits; global LF is 2.3x off on Shu-Osher at N=200 | Variant is specified for Stage 1 |
+| 4 | Is WENO5 still about 6x the cost? | It ranges from 2.0x to 5.4x with precision and grid size | Cost must be mapped, never assumed |
+| 5 | Which method wins on structured flow? | Undecided: the sign depends on 20-30% differences between implementations | Stage 4 asks this; it does not presume it |
+| 6 | Are extreme expansions really broken? | Yes at 10^6:1. LeBlanc is not the hard case | Stage 6 targets 10^6:1 |
+| 7 | Is single precision enough? | For expansions, yes. For cold adiabatic flow, no | GPU is usable for Stage 6, less so for Stage 3 |
+| 8 | What causes adiabat errors? | Mostly unresolved kinetic energy inside each cell, not round-off | Stage 3 has a concrete mechanism |
+| 9 | Are gradients needed for tuning? | They are correct, but brute force is nearly free with 2 parameters | Gradients must beat brute force (Stage 5) |
+| 10 | Is tuning on shocks alone safe? | No, it destroys convergence on smooth flow | Smooth-flow guard is mandatory |
+
+## Details
+
+**1-2. Sod (`p01`).** Relative pointwise L1 on density, as in GR04:
+
+| N | PLM ours / published | WENO5 ours / published | WENO5/PLM ours (published) | same ratio, cell-average L1 |
+|---|---|---|---|---|
+| 100 | 8.72e-3 / 8.22e-3 | 1.66e-2 / 1.58e-2 | 1.91 (1.92) | 2.51 |
+| 200 | 4.70e-3 / 4.48e-3 | 8.66e-3 / 8.24e-3 | 1.84 (1.84) | 2.24 |
+| 400 | 2.59e-3 / 2.62e-3 | 4.66e-3 / 4.47e-3 | 1.80 (1.71) | 2.30 |
+
+GR04 compare against *point values* of the exact solution at cell centres, not cell averages.
+
+**3 and 5. Shu-Osher (`p06`, `p08`).** With stencil-local LF, WENO5 is within 7% of GR04 up to N=1600 and 14% high at
+N=3200. PLM is within 2% up to N=800, then 19% and 25% *better* than published at N=1600 and 3200. The PLM/WENO5 error
+ratio on fine grids is therefore 1.33 and 1.18 here, against 1.75 and 1.78 published. That decides the outcome: at a
+cost ratio of 2.5, the published error ratio makes WENO5 faster to a given error in 2D (factor 1.23), while ours makes
+it slower (0.71). Caveat: the reference is a 25,600-cell PLM solution, which may favour PLM.
+
+**4. Cost (`p02`).** WENO5 cost relative to PLM per unit of simulated time (GR04 measured 4.1-6.4 on Sod in 2004):
+
+| | N=256 | N=4096 | N=65536 |
+|---|---|---|---|
+| float32 | 2.9 | 2.1 | 2.6 |
+| float64 | 2.0 | 4.1 | 5.4 |
+
+Neither implementation is optimised. Repeats varied by up to 17%.
+
+**6. Expansions (`p03`).** Density and pressure both drop by 10^M. Shock-position error, relative to distance travelled:
+
+| Case | N=400 | N=1600 | N=6400 | N=25600 | N=51200 |
+|---|---|---|---|---|---|
+| 10^4:1 | 4.7% | 3.4% | 1.1% | | |
+| 10^6:1 | **0.7%** | 13% | 11% | 5.5% | 3.4% |
+
+The 0.7% is an accident: the density error there is still 46%, and the position error grows on refinement. **Never judge
+this problem from one grid.** LeBlanc converges at first order (2.2% at N=450, 0.27% at N=3600). Taking slopes in
+log-density and log-pressure makes 10^6:1 worse, not better.
+
+**7. Precision (`p03`, `p04`).** In the expansions float32 and float64 agree to about 0.2% or better. For a smooth
+isentropic pulse carried at Mach M, float32 entropy errors are 1e-6, 3e-5, 3e-3 and 0.29 at M = 1, 10, 100, 1000;
+float64 stays near 2e-7.
+
+**8. Adiabats (`p04`).** Uniform shockless collapse, 10x compression, exactly isentropic. A cell average of total energy
+includes rho*var(u)/2. Subtracting only rho*ubar^2/2 leaves the rest behind as false heat. Computed entropy relative to
+exact (1 is perfect), float64:
+
+| Initial pressure | N | Standard | With sub-cell correction |
+|---|---|---|---|
+| 1e-4 | 200 | 1.279 | 1.017 |
+| 1e-6 | 200 | 28.9 | 2.64 |
+| 1e-6 | 800 | 2.74 | 1.10 |
+
+- The excess is a constant 1.86-1.89 times the estimate rho*(du)^2/24 across four orders of magnitude.
+- The correction removes 93-94% of it. It is one term, untested with shocks.
+- It is not a start-up artifact: starting from point values changes the excess by about 20%.
+- In float32 at pressure 1e-6 and N=800 the corrected scheme is 29% low, so round-off then dominates.
+
+**9-10. Tuning (`p05`).** Two PLM parameters, N=200, four Riemann problems.
+- Brute force cut error by 12-38% against default PLM, using 1,156 runs in 11 s. Three of the four optima sat on the
+  edge of the search range.
+- Tuning on Sod and testing on Lax gives an error 25% above Lax's own optimum.
+- Forward-mode derivatives match central differences to all printed digits, and the landscape is smooth.
+- On a smooth wave the Lax-tuned scheme looks harmless at 32-64 cells but is 17.5x worse at 256, where its error *rises*
+  on refinement.
+
+**The "peak" test (`p07`) is not usable as a gate.** Our PLM errors match GR04 under neither reading of their grid
+labels, and WENO5 without a positivity fix fails within two steps.
+
+**Inconsistencies in GR04.** The text says the peak test used 200/400/800 cells, but its error tables say 100/200/400.
+The PLMDE and WENO columns of Table X appear swapped: our PLM takes 121/213/396 steps, matching the 121/212/395 printed
+under WENO.
+
+## Mistakes caught while probing
+
+- The first expansion probe stopped too late. The numerical shock reached the boundary, silently capping the error at +11%.
+- A first reading put the WENO5 cost ratio at "2-3x". That was for the global-LF variant, which does not match GR04.
+- The plan's early claim that extreme expansions need double precision was wrong.

@@ -1,0 +1,19 @@
+1156 runs in 11.2 s including compilation
+sod        default (2,1) 2.316e-03 best 2.035e-03 at th=2.3 k4=1.4: 12% lower
+lax        default (2,1) 1.020e-02 best 6.301e-03 at th=2.6 k4=1.6: 38% lower
+strong     default (2,1) 4.636e-02 best 3.474e-02 at th=2.6 k4=1.6: 25% lower
+collision  default (2,1) 1.330e-02 best 1.105e-02 at th=2.3 k4=1.6: 17% lower
+regret (%) when tuned on the row problem and used on the column problem: ['sod', 'lax', 'strong', 'collision']
+  sod        [0.0, 25.0, 14.2, 7.0]
+  lax        [6.1, 0.0, 0.0, 0.4]
+  strong     [6.1, 0.0, 0.0, 0.4]
+  collision  [2.9, 9.1, 5.7, 0.0]
+AD [-0.00142, -0.000739] central differences [-0.00142, -0.000739]
+AD [-0.000367, -0.001016] central differences [-0.000367, -0.001016]
+AD [-0.000378, -0.000646] central differences [-0.000378, -0.000646]
+521-point line scan in th: slope sign changes 0 | largest neighbour jump / range 0.0082
+smooth entropy wave, 4 periods, L1: cells | default | tuned on sod | tuned on lax
+   32 5.33e-03 | 4.69e-03 | 4.88e-03   lax-tuned / default = 0.9
+   64 1.22e-03 | 1.15e-03 | 1.44e-03   lax-tuned / default = 1.2
+  128 2.73e-04 | 2.90e-04 | 6.15e-04   lax-tuned / default = 2.3
+  256 6.30e-05 | 7.83e-05 | 1.10e-03   lax-tuned / default = 17.5

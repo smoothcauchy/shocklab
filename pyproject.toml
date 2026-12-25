@@ -1,0 +1,13 @@
+[project]
+name = "shocklab"
+version = "0.0.0"
+description = "Error-versus-runtime laboratory for shock-capturing schemes in JAX"
+requires-python = ">=3.12"
+dependencies = ["jax>=0.12,<0.13", "numpy", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+gpu = ["jax[cuda13]>=0.12,<0.13"]
+tune = ["optax", "cma"]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]

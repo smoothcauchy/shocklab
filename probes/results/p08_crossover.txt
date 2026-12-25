@@ -1,0 +1,8 @@
+Sod (P1: r = 1/1.84, p = 0.9)      cost ratio 2.5: 1D  0.10  2D  0.05  3D  0.03
+Sod (P1: r = 1/1.84, p = 0.9)      cost ratio 6.0: 1D  0.04  2D  0.02  3D  0.01
+Shu-Osher, published r = 1.75      cost ratio 2.5: 1D  0.84  2D  1.23  3D  1.78
+Shu-Osher, published r = 1.75      cost ratio 6.0: 1D  0.35  2D  0.51  3D  0.74
+Shu-Osher, our N=1600 r = 1.33     cost ratio 2.5: 1D  0.59  2D  0.71  3D  0.86
+Shu-Osher, our N=1600 r = 1.33     cost ratio 6.0: 1D  0.24  2D  0.29  3D  0.36
+Shu-Osher, our N=3200 r = 1.18     cost ratio 2.5: 1D  0.50  2D  0.56  3D  0.62
+Shu-Osher, our N=3200 r = 1.18     cost ratio 6.0: 1D  0.21  2D  0.23  3D  0.26

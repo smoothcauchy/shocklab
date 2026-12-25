@@ -1,0 +1,18 @@
+exact p*, u* = 0.30313 0.927453 (literature 0.303130 0.927453)
+conservation defect of exact cell averages: 2.2e-16
+plm          N=100 GR04 metric 8.721e-03 published 8.22e-03 ratio 1.06 steps 78/72 | cell-average L1 3.777e-03
+plm          N=200 GR04 metric 4.702e-03 published 4.48e-03 ratio 1.05 steps 127/127 | cell-average L1 2.316e-03
+plm          N=400 GR04 metric 2.588e-03 published 2.62e-03 ratio 0.99 steps 224/238 | cell-average L1 1.126e-03
+plm          N=800 GR04 metric 1.622e-03  | cell-average L1 5.445e-04
+weno         N=100 GR04 metric 1.662e-02 published 1.58e-02 ratio 1.05 steps 101/95 | cell-average L1 9.484e-03
+weno         N=200 GR04 metric 8.662e-03 published 8.24e-03 ratio 1.05 steps 175/173 | cell-average L1 5.186e-03
+weno         N=400 GR04 metric 4.662e-03 published 4.47e-03 ratio 1.04 steps 321/329 | cell-average L1 2.596e-03
+weno         N=800 GR04 metric 2.601e-03  | cell-average L1 1.260e-03
+weno_global  N=100 GR04 metric 1.706e-02 published 1.58e-02 ratio 1.08 steps 101/95 | cell-average L1 9.717e-03
+weno_global  N=200 GR04 metric 8.878e-03 published 8.24e-03 ratio 1.08 steps 174/173 | cell-average L1 5.300e-03
+weno_global  N=400 GR04 metric 4.775e-03 published 4.47e-03 ratio 1.07 steps 321/329 | cell-average L1 2.656e-03
+weno_global  N=800 GR04 metric 2.657e-03  | cell-average L1 1.291e-03
+WENO5/PLM error ratio  N: GR04 metric (published) | cell-average L1
+  100: 1.91 (1.92) | 2.51
+  200: 1.84 (1.84) | 2.24
+  400: 1.80 (1.71) | 2.30

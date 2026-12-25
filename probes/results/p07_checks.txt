@@ -1,0 +1,8 @@
+PLM step, NumPy against JAX, max difference: 0.0e+00
+peak N=100: PLM 1.27 (75 steps)  WENO5 nan (2 steps)
+peak N=200: PLM 0.34 (121 steps)  WENO5 nan (2 steps)
+peak N=400: PLM 0.41 (213 steps)  WENO5 nan (2 steps)
+peak N=800: PLM 0.15 (396 steps)  WENO5 nan (2 steps)
+published error tables label N=100/200/400 (text says 200/400/800): PLMDE 1.02/.86/.29, WENO .93/.86/.29
+published timing table steps at N=200/400/800: "PLMDE" 168/305/579, "WENO" 121/212/395
+WENO5 observed order on a smooth wave: [5.03, 5.01]
