@@ -153,8 +153,9 @@ Forward runs use `lax.while_loop`. Reverse-mode runs use `lax.scan` with a fixed
 
 - RTX 4070 (12 GB, about 1.7 GB used by the desktop), Ryzen 5 5600X, 16 GB RAM, of which WSL gets about 8 GB.
 - Every 1D problem up to N = 6400 ran in seconds on the CPU.
-- GPU, first measurement: float64 is about 45x slower than float32 on pure arithmetic (165 against 7,500 GFLOP/s) but only about 2x
-  slower on memory-bound work. Solver speed is still to be measured.
+- GPU, first measurements: on memory-bound arithmetic float64 runs at about half the speed of float32 (110 against 225 GFLOP/s). On
+  compute-bound arithmetic float64 reaches 165 GFLOP/s, and float32 varied between 800 and 7,500 across four runs, so no ratio is quoted.
+  Solver speed is still to be measured.
 - Cold adiabatic flow needs float64, which this GPU runs slowly. Expect Stage 3 to live mostly on the CPU in 1D.
 
 ## Main risks
