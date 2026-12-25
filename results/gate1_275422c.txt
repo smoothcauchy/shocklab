@@ -1,0 +1,38 @@
+device NVIDIA GeForce RTX 4070 JAX 0.12.2
+sod plm N=100 E_GR 8.911e-03 published 8.22e-03 +8.4% (limit 10) | E1 3.962e-03
+sod plm N=200 E_GR 4.781e-03 published 4.48e-03 +6.7% (limit 10) | E1 2.400e-03
+sod plm N=400 E_GR 2.630e-03 published 2.62e-03 +0.4% (limit 10) | E1 1.170e-03
+sod weno5 N=100 E_GR 1.662e-02 published 1.58e-02 +5.2% (limit 10) | E1 9.484e-03
+sod weno5 N=200 E_GR 8.662e-03 published 8.24e-03 +5.1% (limit 10) | E1 5.186e-03
+sod weno5 N=400 E_GR 4.662e-03 published 4.47e-03 +4.3% (limit 10) | E1 2.596e-03
+shu-osher plm N=200 E_GR 1.817e-02 / 1.817e-02 (two references) published 1.858e-02 -2.2% / -2.2% (limit 10)
+shu-osher plm N=400 E_GR 1.839e-02 / 1.838e-02 (two references) published 1.837e-02 +0.1% / +0.0% (limit 10)
+shu-osher plm N=800 E_GR 1.653e-02 / 1.651e-02 (two references) published 1.669e-02 -0.9% / -1.1% (limit 10)
+shu-osher plm N=1600 E_GR 5.628e-03 / 5.595e-03 (two references) published 7.018e-03 -19.8% / -20.3% (reported, not gated)
+shu-osher plm N=3200 E_GR 1.810e-03 / 1.780e-03 (two references) published 2.423e-03 -25.3% / -26.5% (reported, not gated)
+shu-osher weno5 N=200 E_GR 2.260e-02 / 2.259e-02 (two references) published 2.104e-02 +7.4% / +7.4% (limit 10)
+shu-osher weno5 N=400 E_GR 2.024e-02 / 2.023e-02 (two references) published 1.959e-02 +3.3% / +3.2% (limit 10)
+shu-osher weno5 N=800 E_GR 1.660e-02 / 1.658e-02 (two references) published 1.626e-02 +2.1% / +2.0% (limit 10)
+shu-osher weno5 N=1600 E_GR 4.229e-03 / 4.197e-03 (two references) published 4.001e-03 +5.7% / +4.9% (reported, not gated)
+shu-osher weno5 N=3200 E_GR 1.521e-03 / 1.475e-03 (two references) published 1.358e-03 +12.0% / +8.6% (reported, not gated)
+order plm 2.13 2.17 2.12 2.11 min 2.11 (limit 1.9)
+order weno5 5.01 5.01 5.03 min 5.01 (limit 4.8)
+blast wave plm N=400 ok=True max density 5.732 mass/energy drift 2.0e-16
+sod plm N=400 drift with boundary pressure 2.8e-17
+blast wave weno5 N=400 ok=True max density 5.925 mass/energy drift 4.0e-16
+sod weno5 N=400 drift with boundary pressure 1.8e-16
+closed box sod plm N=100 drift walls 2.7e-17 periodic 1.6e-17
+closed box sod plm N=200 drift walls 1.6e-17 periodic 1.0e-16
+closed box sod plm N=400 drift walls 4.7e-17 periodic 5.2e-17
+closed box shu_osher plm N=200 drift walls 2.8e-17 periodic 1.8e-16
+closed box shu_osher plm N=800 drift walls 1.1e-16 periodic 1.4e-16
+closed box sod weno5 N=100 drift walls 1.1e-16 periodic 6.7e-17
+closed box sod weno5 N=200 drift walls 1.6e-16 periodic 1.0e-16
+closed box sod weno5 N=400 drift walls 1.3e-16 periodic 1.3e-16
+closed box shu_osher weno5 N=200 drift walls 3.7e-16 periodic 3.3e-16
+closed box shu_osher weno5 N=800 drift walls 9.2e-17 periodic 2.2e-16
+largest conservation drift 4.6e-16 (limit 1e-12)
+peak (reported, not gated) N=100 plm E_GR 1.267 ok=True steps 76 weno5 E_GR 0.447 ok=True steps 102
+peak (reported, not gated) N=200 plm E_GR 0.345 ok=True steps 122 weno5 E_GR 0.158 ok=True steps 171
+peak (reported, not gated) N=400 plm E_GR 0.413 ok=True steps 214 weno5 E_GR 0.257 ok=True steps 309
+peak (reported, not gated) N=800 plm E_GR 0.148 ok=True steps 399 weno5 E_GR 0.101 ok=True steps 586

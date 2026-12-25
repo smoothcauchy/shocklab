@@ -24,7 +24,7 @@ CLASSES = {
 }
 GRIDS = (100, 200, 400, 800, 1600, 3200)
 SMOOTH_GRIDS = (25, 50, 100, 200, 400, 800)  # the wave runs for 4 periods, and high order reaches round-off long before 3200
-CFLS = (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)
+CFLS = tuple(round(0.1 * k, 1) for k in range(2, 21))  # 0.2 to 2.0
 BLAST = Path(os.environ.get("BLAST_REFERENCE", OUT / "blast_reference.npz"))  # the variable is for trial runs
 
 

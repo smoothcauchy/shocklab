@@ -1,4 +1,4 @@
-"""Errors of every scheme on every problem, grid and Courant number. usage: errors.py out.jsonl dtype [schemes or "all"] [grids or "all"]
+"""Errors of every scheme on every problem, grid and Courant number. usage: errors.py out.jsonl dtype [schemes or "all"] [grids or "all"] [Courant numbers]
 
 All problems with the same boundary condition and all Courant numbers run as one batch. Every scheme starts from cell averages and is
 compared with cell averages, as Greenough & Rider did, including the finite-difference schemes that evolve point values.
@@ -7,7 +7,8 @@ Failed runs are recorded with ok = false and no errors.
 import sys
 import time
 
-from common import CFLS, CLASSES, PROBLEMS, grids, references, write
+import common
+from common import CLASSES, PROBLEMS, grids, references, write
 
 import jax
 import jax.numpy as jnp
@@ -19,6 +20,7 @@ from shocklab.schemes import SCHEMES, default_params
 
 path, dtype = sys.argv[1], jnp.dtype(sys.argv[2])
 names = list(SCHEMES) if len(sys.argv) < 4 or sys.argv[3] == "all" else sys.argv[3].split(",")
+CFLS = common.CFLS if len(sys.argv) < 6 else tuple(map(float, sys.argv[5].split(",")))
 only = None if len(sys.argv) < 5 or sys.argv[4] == "all" else set(map(int, sys.argv[4].split(",")))
 
 
