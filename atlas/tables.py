@@ -8,7 +8,7 @@ Rules, fixed before the data were taken, with one later change that is marked:
    to 2.0 for every scheme, so that the end of the range decides nothing.
 2. Time to error. Runtime is steps x time per step (median of three sessions). For each problem the targets are the errors of `plm` at
    N = 200, 400 and 800. Log(time) is interpolated against log(error) where the error first falls below the target. Never extrapolated.
-3. Verdict against `plm`. "faster" or "slower" only if the ratio is beyond 1.15 at every target that both reach, under both error
+3. Verdict against `plm`. "faster" or "slower" only if the ratio is beyond 1.10 at every target that both reach, under both error
    measures, under every reference, and for single runs and batches alike. Anything else is "undecided". A scheme that does not reach a
    target on the grids used has no ratio there.
 """
@@ -21,7 +21,7 @@ from common import CFLS, CLASSES, GRIDS, grids, read, references
 from shocklab.metrics import E1
 from shocklab.schemes import SCHEMES
 
-TIE, BASE, LEVELS = 1.15, "plm", {"smooth": (50, 100, 200)}
+TIE, BASE, LEVELS = 1.10, "plm", {"smooth": (50, 100, 200)}
 PROBLEMS = [k for ks in CLASSES.values() for k in ks]
 MODES, METRICS = ("batch", "single"), ("E1", "E_GR")
 
@@ -153,7 +153,7 @@ if __name__ == "__main__":
         table(["scheme", *PROBLEMS], [[s, *(show((a.rows[s, p, 100 if p in CLASSES["smooth"] else 400, a.cfl[s][0], "float64"].get(metric) or [None])[0], "{:.2e}") for p in PROBLEMS)] for s in SCHEMES])
 
     for dtype in ("float64", "float32") if timing else ():
-        print(f"## Verdict against `plm`, {dtype}\n\nBeyond 1.15 at every target, under both error measures, all references, single and batch. Otherwise undecided.\n")
+        print(f"## Verdict against `plm`, {dtype}\n\nBeyond 1.10 at every target, under both error measures, all references, single and batch. Otherwise undecided.\n")
         table(["scheme", *PROBLEMS], [[s, *(a.verdict(s, p, dtype) for p in PROBLEMS)] for s in SCHEMES if s != BASE])
         for mode in MODES:
             for metric in METRICS:

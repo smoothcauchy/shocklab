@@ -39,7 +39,7 @@ Stages 0 to 2 run in order. Stages 3 to 6 depend only on Stage 2, so any of them
 - JAX sees the GPU and runs in both precisions. The float32 to float64 speed ratio is recorded.
 - Star states match `PROTOCOL.md` to 5 digits, and agree with ExactPack on Sod, Lax and LeBlanc.
 - Exact cell averages conserve mass, momentum and energy to 1e-14.
-- Timing repeats stay within max/min 1.20, and three sessions agree within 15%. *(Was: a second session within 10%. Changed with the user's approval after the first evaluation failed.)*
+- Timing repeats stay within max/min 1.20, and three sessions agree within 10%. *(Was: a second session within 10%. The user approved three sessions within 15% after the first evaluation failed, and 10% again after the second.)*
 
 ### Stage 1: reproduce 2004 (medium)
 
@@ -163,7 +163,7 @@ Forward runs use `lax.while_loop`. Reverse-mode runs use `lax.scan` with a fixed
 | Risk | Guard |
 |---|---|
 | Results depend on implementation quality more than on the method | Two independent implementations of any scheme in a headline; publish the code |
-| Timing noise is mistaken for a result | 15% tie rule, three sessions |
+| Timing noise is mistaken for a result | 10% tie rule, three sessions, compiler pinned |
 | Overfitting to well-known shock tubes | Fixed training/held-out split, smooth guard |
 | The sub-cell idea is already known | Novelty check opens Stage 3 |
 | Too broad | One research stage at a time, each with a stop rule |

@@ -19,3 +19,16 @@ The first evaluation failed (3 of 24 cases). The user then approved a changed pr
 4. Only the new sessions count. The old ones are not pooled with them.
 
 **Known weakness:** 15% was chosen after a worst case of 12.3% had been seen. The 1.20 limit was not changed, although one case missed it last time (1.30).
+
+# Third evaluation, written before its data
+
+The second evaluation failed (2 of 24 cases) and its cause was found: the compiler races kernels and may build a different program in each process. The user approved switching that off, putting the limit
+back to 10%, and a third evaluation. Fixed here before any new run:
+
+1. Three new CPU sessions and three new GPU sessions, alternating, on an idle machine, from a clean clone of the commit that adds this section, all with `XLA_FLAGS=--xla_gpu_autotune_level=0`. Same 24 cases.
+2. Every case needs max/min at most 1.20 in **every** session, and all three session medians within **10%** of each other.
+3. No repeats. If any case fails either limit, Gate 0 fails again. Only the new sessions count.
+
+**What differs from the second evaluation besides the flag:** PLM uses the corrected HLLC wave speeds, the harness can also time batches (not used here), records the flag, and marks a GPU record invalid without it.
+
+**Known weaknesses:** this is the third attempt. The flag was chosen after seeing that it makes the two failed cases repeat. It cannot help the CPU cases, one of which missed 10% in the first evaluation (12.3%).

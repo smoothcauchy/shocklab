@@ -6,22 +6,20 @@
 |---|---|
 | 0 Environment | **failed twice** on timing (3 of 24 cases, then 2 of 24). Cause found: the compiler picks a different GPU program in each process. Everything else passes (`docs/gates/stage-0.md`) |
 | 1 Reproduce 2004 | **passed, with limits** at commit 0a993ba (`docs/gates/stage-1.md`). A bug in HLLC was fixed since. Every criterion was measured again and holds, but the gate procedure was not repeated |
-| 2 1D atlas | 18 schemes built and tested independently. Error sweep complete: 45,144 runs (`results/atlas/tables_errors_only.md`). Timings wait for the decision below, so no scheme is called faster yet |
+| 2 1D atlas | 18 schemes built and tested independently. Error sweep complete: 45,144 runs (`results/atlas/tables_errors_only.md`). Timings follow Gate 0, so no scheme is called faster yet |
 | 3 Adiabats | research ahead of schedule: `research/interval`, second version reviewed. Partial result with a known serious flaw |
 | 4 Two dimensions, 5 Tuning | not started |
 | 6 Expansions | studied and reviewed; its gate is not met (`research/expansion/REVIEW.md`) |
 
 ## Next steps
 
-1. Settle how runtimes are reported (below), then re-evaluate Gate 0.
+1. Third Gate 0 evaluation, with the compiler pinned (`docs/gates/stage-0-timing-rule.md`), then three atlas timing sessions.
 2. Decide whether a third version of the adiabat scheme is worth building (`research/interval/NOTES.md`, section 7).
 3. Expansion study: add the exact-solution start to every comparison. (The tables hit by the cell-width bug are fixed and rerun.)
 4. Stage 2.
 
 ## Waiting on the user
 
-- **Pin the compiler for timings.** Proposed: `--xla_gpu_autotune_level=0` for every timing, ties back to 10%, and a third Gate 0 evaluation under that rule. See `docs/gates/stage-0.md`.
-- **Stage 5 gate.** It asks for a 10% improvement, which a 15% tie band would call a tie. This settles itself if ties go back to 10%.
 - **Licence.** The repository is public, and without one nobody else may legally reuse the code.
 - Protocol gaps: distribution of the random Riemann problems, end time of the boosted pulse, exact ghost cells for the collapse.
 
@@ -37,3 +35,4 @@
 - 2026-12-24: three-session rule and 15% ties approved. Gate 0 failed again. Cause traced to the compiler's kernel race.
 - 2026-12-24: independent tests of the Stage 2 schemes found wrong HLLC wave speeds for colliding streams. Fixed.
 - 2026-12-24: atlas error sweep complete. Expansion tables rerun after the cell-width fix; conclusions unchanged.
+- 2026-12-24: compiler pinned for all timings and ties back to 10%, approved by the user.

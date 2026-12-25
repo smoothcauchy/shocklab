@@ -22,6 +22,7 @@ from .schemes import default_params
 MAX_BLOCK_STEPS = 200  # steps in one timed block; fewer if the whole run is shorter
 MIN_SAMPLE_SECONDS = 1.0  # target length of a repeat, set from one short run, so repeats can be shorter. With 0.2 s, max/min reached 3
 MIN_REPEATS, MAX_SPREAD = 7, 1.20  # protocol section 3
+PINNED = "--xla_gpu_autotune_level=0"  # without this flag in XLA_FLAGS, the compiled GPU program can differ between processes
 
 
 @partial(jax.jit, static_argnames=("scheme", "bc", "steps"))
@@ -54,7 +55,7 @@ def time_scheme(problem, scheme, n, dtype, repeats=7, batch=None) -> dict:
 
     step_seconds is the median over repeats of the time per step inside a compiled block. solve_seconds multiplies it by
     the step count of a full run, so it excludes compilation and data transfer. within_protocol is False if there were
-    fewer than 7 repeats or max/min exceeded 1.20: such a record must be repeated, not used.
+    fewer than 7 repeats, max/min exceeded 1.20, or a GPU run did not pin the compiler (PINNED): do not use such a record.
     """
     dtype = np.dtype(dtype)
     if dtype == np.float64 and not jax.config.jax_enable_x64:
@@ -87,6 +88,7 @@ def time_scheme(problem, scheme, n, dtype, repeats=7, batch=None) -> dict:
     sample(loops)  # one full-length sample, not recorded, brings the device to its working clock speed
     seconds = np.array([sample(loops) for _ in range(repeats)]) / (loops * steps)
     median, spread = float(np.median(seconds)), float(seconds.max() / seconds.min())
+    pinned = jax.devices()[0].platform != "gpu" or PINNED in os.environ.get("XLA_FLAGS", "").split()
 
     return {
         "problem": problem.name,
@@ -106,7 +108,7 @@ def time_scheme(problem, scheme, n, dtype, repeats=7, batch=None) -> dict:
         "solve_seconds": median * total_steps,
         "max_over_min": spread,
         "repeats": repeats,
-        "within_protocol": repeats >= MIN_REPEATS and spread <= MAX_SPREAD,
+        "within_protocol": repeats >= MIN_REPEATS and spread <= MAX_SPREAD and pinned,
         "block_steps": steps,
         "loops": loops,
         "compile_seconds": compile_seconds,
@@ -151,6 +153,7 @@ def _metadata():
         "commit": _command("git", "-C", here, "rev-parse", "HEAD"),
         "dirty": None if changes is None else bool(changes),
         "jax": jax.__version__,
+        "xla_flags": os.environ.get("XLA_FLAGS", ""),
         "platform": device.platform,
         "device": device.device_kind,
         "os": platform.system(),

@@ -37,7 +37,8 @@ Density is the primary variable. Report velocity and pressure as well, but do no
 - Samples aim at 1 s each, after one full-length warm-up that is not recorded. Shorter samples catch the GPU while its clock is still rising.
 - **Headline runtimes come from the GPU.** JAX's CPU cost per cell jumps by up to 5x with array size, through code generation and threading. CPU timings are diagnostic.
 - Time every case in three sessions, each in its own process. The runtime is the median of the three session medians, and their spread (max/min - 1) is its uncertainty.
-- Differences below 15% are ties.
+- Set `XLA_FLAGS=--xla_gpu_autotune_level=0` for every timing and record it. Otherwise the compiler races kernels while it compiles, and each process may get a different program, up to 2x apart in speed.
+- Differences below 10% are ties.
 
 ## 4. Comparing schemes
 
@@ -101,3 +102,5 @@ Ideal gas, gamma = 1.4, unit domain and jump at x = 0.5 unless stated. States ar
   records a harness change made after the first Gate 0 attempt had failed. (c) CPU records carry processor and thread count, and headline runtimes come from the GPU.
 - 2026-12-24: three sessions per runtime with their spread as uncertainty, and ties raised from 10% to 15%. Approved by the user after Gate 0 had failed with sessions up to 12.3% apart, so 15%
   was chosen knowing that figure. The limit of 1.20 on max/min within a session is unchanged. The fourth Gate 0 criterion in `PLAN.md` was reworded to match.
+- 2026-12-24: the compiler's kernel race is switched off for all timings, and ties go back from 15% to 10%. Approved by the user after a second failed Gate 0 evaluation was traced to that race
+  (`docs/gates/stage-0.md`). The fourth Gate 0 criterion in `PLAN.md` was reworded to match.
