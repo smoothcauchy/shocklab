@@ -57,3 +57,7 @@ The fourth evaluation failed on 7 of 12 cases while other programs kept the proc
 
 **Known weaknesses:** it is the fifth attempt, and each change was made after seeing a failure. The load is averaged over a session of about two minutes, so a short burst can still hide in it; its largest sample is recorded.
 The processor load says nothing about other use of the GPU.
+
+**Outcome of the fifth evaluation: no result.** Stopped by hand after 13 sessions, all void (`results/gate0_rule5_void.jsonl`). The PC was quiet enough to start each time, but "other load" came to 8 to 10% in every session.
+The check was flawed: while the benchmark runs, Windows itself does extra work for it, and the check counted that as other programs. Measured on 2026-12-25 with a small GPU case running: whole PC 26%, the benchmark
+8.3%, the System process 5% (2.5% without the benchmark), load that belongs to no process about 9%, all other programs together about 3%. The timings of the void sessions were not looked at.
