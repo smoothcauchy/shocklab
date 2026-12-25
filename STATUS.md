@@ -29,5 +29,5 @@
 - 2026-12-24: read Zhao et al. 2019 in full. The gap holds, more narrowly stated. Added MPWENO5 and a ninth probe.
 - 2026-12-24: both protocol additions approved, tested against the paper's figures, and added.
 - 2026-12-24: Stage 0-1 code and tests, novelty check, adversarial review of the adiabat closure, expansion study. Stopped at the usage limit.
-- 2026-12-25: second implementation, reviews of the expansion study and of both gates. Gate 1 passed with limits.
+- 2026-12-24: second implementation, reviews of the expansion study and of both gates. Gate 1 passed with limits.
 - 2026-12-24: three protocol clarifications approved and added.

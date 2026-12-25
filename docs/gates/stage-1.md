@@ -1,6 +1,6 @@
 # Gate 1: reproduce 2004. PASSED, with limits
 
-Commit 0a993ba, 2026-12-25, clean checkout. Raw output: `results/gate1.txt`, `results/gate_clean_checkout.txt`. Script: `verification/gate1.py`.
+Commit 0a993ba, 2026-12-24, clean checkout. Raw output: `results/gate1.txt`, `results/gate_clean_checkout.txt`. Script: `verification/gate1.py`.
 
 **What this gate shows:** our PLM and WENO5 match Greenough & Rider (2004) *for variants selected to match it*. It is a calibration, not a blind reproduction.
 
