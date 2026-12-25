@@ -79,7 +79,8 @@ exact (1 is perfect), float64:
 | 1e-6 | 800 | 2.74 | 1.10 |
 
 - The excess is a constant 1.86-1.89 times the estimate rho*(du)^2/24 across four orders of magnitude.
-- The correction removes 93-94% of it. It is one term, untested with shocks.
+- The correction removes 93-94% of it. It is one term, untested with shocks. *Found
+  later:* the term is known, from WHAM (Tchekhovskoy et al. 2007). See `NOVELTY_ADIABATS.md`.
 - It is not a start-up artifact: starting from point values changes the excess by about 20%.
 - In float32 at pressure 1e-6 and N=800 the corrected scheme is 29% low, so round-off then dominates.
 

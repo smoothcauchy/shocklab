@@ -11,7 +11,7 @@ before relying on them.
 | Idea | State of the field | Our opening |
 |---|---|---|
 | Error against runtime on shocked problems | Done in 2004, rarely since. The closest paper (2019) maps cost only for smooth waves | **Open, and useful even if every other idea fails** |
-| Curing adiabat errors in conservative schemes | Cause known in cosmology; the usual cures give up strict conservation | **Promising.** Novelty of the sub-cell correction is unverified |
+| Curing adiabat errors in conservative schemes | Cause and a conservative cure known since 2007 (WHAM), with an error that still grows as pressure falls | **Promising**: an exact, switch-free version. See `research/interval/` |
 | Learning or tuning limiters | Crowded: at least six groups | Weak, unless judged on runtime and held-out problems |
 | Extreme expansions | Unsolved in general, with strong partial solutions | Open but hard |
 | Differentiable compressible solver in JAX | Several exist | None. This is a tool, not a contribution |
@@ -56,20 +56,27 @@ before relying on them.
 
 ## 2. Adiabats: conservation against entropy
 
-- **Bryan et al. 1995** [A], [doi](https://doi.org/10.1016/0010-4655(94)00191-4), **Teyssier 2002** (RAMSES) [A],
-  [doi](https://doi.org/10.1051/0004-6361:20011817), and **Enzo 2014** [A],
-  [doi](https://doi.org/10.1088/0067-0049/211/2/19). In cold supersonic flow, temperature is swamped by truncation error in
-  the velocity field. The standard cure is a second internal-energy equation with a switch.
-- **Trac & Pen 2004** [A], [doi](https://doi.org/10.1016/j.newast.2004.02.002). Solves in a locally moving frame, which
-  removes bulk motion but not velocity gradients.
-- **McCorquodale & Colella 2011** [A], [doi](https://doi.org/10.2140/camcos.2011.6.1). Fourth-order finite volume must
-  convert carefully between cell averages and point values. **This conversion should contain our sub-cell correction, so
-  the idea may already be implicit here.** Check it first in Stage 3.
-- **Rider's challenge** [R]: [both priorities at once](http://bill-rider.com/2026/03/04/a-methods-challenge-worthy-of-being-called-world-class/).
-  He identifies kinetic energy as the core of the problem. Our probe agrees.
+Full check with exact criteria per code: [NOVELTY_ADIABATS.md](NOVELTY_ADIABATS.md). In short:
 
-Two searches found no paper applying a second-order sub-cell kinetic-energy correction to this problem. That is weak
-evidence of novelty.
+- **WHAM: Tchekhovskoy, McKinney & Narayan 2007** [R], [arXiv](https://arxiv.org/abs/0704.2608). **The baseline to beat.** Derives the
+  sub-cell term rho (du)^2/24, shows the error grows with Mach number squared, and removes it by converting averages to point
+  values in a fifth-order scheme that conserves total energy. **So the sub-cell correction in `EVIDENCE.md` item 8 is not new.** It keeps a
+  hand-set switch near shocks and still has an error that grows as pressure falls.
+- **Semenov 2025** [R], [arXiv](https://arxiv.org/abs/2410.23339). Stores total minus kinetic minus adiabatic energy as decaying turbulent energy.
+  The closest relative of our energy budget, with a different purpose and with the stored energy still exerting pressure.
+- **Bryan et al. 1995** [A], [doi](https://doi.org/10.1016/0010-4655(94)00191-4), and **Enzo 2014** [R],
+  [doi](https://doi.org/10.1088/0067-0049/211/2/19). The dual-energy method: a second thermal variable and a fixed threshold. As published it does
+  not overwrite total energy. Several other codes do, and lose conservation.
+- **Teyssier 2002** (RAMSES) [A], [doi](https://doi.org/10.1051/0004-6361:20011817). A truncation-error criterion for that switch is usually
+  credited to RAMSES, but it is not in the preprint of this paper.
+- **Khobalatte & Perthame 1994, Waagan 2009** [R]. Conservative reconstructions that already carry the sub-cell term, for positivity.
+- **McCorquodale & Colella 2011** [R], [doi](https://doi.org/10.2140/camcos.2011.6.1). Contains the term implicitly.
+- **Trac & Pen 2004** [A], [doi](https://doi.org/10.1016/j.newast.2004.02.002). A moving frame removes bulk motion but not velocity gradients.
+- **Rider's challenge** [R]: [both priorities at once](http://bill-rider.com/2026/03/04/a-methods-challenge-worthy-of-being-called-world-class/).
+  He names kinetic energy as the core of the problem and suggests carrying a "bank" of the discrepancy.
+
+**Not found in the search:** choosing the thermal energy inside a range bounded by sub-cell motion (`research/interval/`), or a formal
+impossibility result. Medium confidence: papers citing WHAM could not be traced systematically.
 
 ## 3. Extreme expansions
 

@@ -18,6 +18,12 @@ We want an explicit scheme that is
 
 Usual schemes have 1 and 3 but not 2. Entropy or internal-energy schemes have 2 but not 1 or 3.
 
+**What was already known** (details in `docs/NOVELTY_ADIABATS.md`). WHAM (Tchekhovskoy et al. 2007) derived the sub-cell term used
+below, the growth of the error with Mach number squared, and a conservative high-order cure. Semenov (2025) stores the unexplained
+energy separately. Bryan et al. (1995) introduced the transported second variable. Rider suggested a "bank" in words. What we have not
+found elsewhere is the *bounded choice* (3.2): it is what makes the adiabat exact instead of accurate to some order in h, and it
+removes the fixed threshold.
+
 ## 2. Why the usual recovery fails
 
 Write v = m/rho for the cell velocity and top = E - m^2/(2 rho), all from cell averages. With Var the mass-weighted variance of u,

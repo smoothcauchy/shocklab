@@ -1,4 +1,0 @@
-leblanc   N=400 std    FAILED
-leblanc   N=400 stage  E1 4.824e-03 E_GR 1.718e-01 p 3.999e-03 x_shock +4.15e-02 TV 1.019 entropy added 1.7e-03 removed 9.8e-07
-leblanc   N=400 step   E1 4.847e-03 E_GR 1.728e-01 p 4.004e-03 x_shock +4.14e-02 TV 1.019 entropy added 1.1e-02 removed 2.5e-05
-1e4       N=400 std    E1 1.880e-03 E_GR 2.943e-01 p 1.621e-03 x_shock +8.93e-02 TV 1.000 entropy added 4.3e-05 removed 2.2e-06
