@@ -1,10 +1,10 @@
 # Status
 
-**Current stage:** Gate 1 passed, with limits. **Gate 0 failed three times** on timing repeatability. The GPU part is solved, the CPU part is not.
+**Current stage:** Gate 1 passed, with limits. **Gate 0 failed four times** on timing repeatability. The last run was disturbed by other programs, and nothing checks for that yet.
 
 | Gate | State |
 |---|---|
-| 0 Environment | **failed three times** on timing. With the compiler pinned all 12 GPU cases pass, but 3 of 12 CPU cases miss. Everything else passes (`docs/gates/stage-0.md`) |
+| 0 Environment | **failed four times** on timing. The compiler problem is solved. The last run, GPU only, missed 7 of 12 cases while other programs loaded the PC to 30-84%. Everything else passes (`docs/gates/stage-0.md`) |
 | 1 Reproduce 2004 | **passed, with limits** at commit 0a993ba (`docs/gates/stage-1.md`). A bug in HLLC was fixed since. Every criterion was measured again and holds, but the gate procedure was not repeated |
 | 2 1D atlas | 18 schemes built and tested independently. Error sweep complete: 45,144 runs (`results/atlas/tables_errors_only.md`). Timings follow Gate 0, so no scheme is called faster yet |
 | 3 Adiabats | research ahead of schedule: `research/interval`, second version reviewed. Partial result with a known serious flaw |
@@ -13,7 +13,7 @@
 
 ## Next steps
 
-1. Fourth Gate 0 timing evaluation, GPU only (`docs/gates/stage-0-timing-rule.md`), then three atlas timing sessions.
+1. Settle how "idle machine" is checked (below), then a fifth Gate 0 timing evaluation and three atlas timing sessions.
 2. Decide whether a third version of the adiabat scheme is worth building (`research/interval/NOTES.md`, section 7).
 3. Expansion study: add the exact-solution start to every comparison. (The tables hit by the cell-width bug are fixed and rerun.)
 4. Stage 2.
@@ -21,6 +21,7 @@
 ## Waiting on the user
 
 - **Licence.** The repository is public, and without one nobody else may legally reuse the code.
+- **Idle check for timings.** Proposed: a session starts only when other programs use less than 5% of the processor, and is void if they average more than that while it runs. Needs a PC that nobody and no other agent is using.
 - Protocol gaps: distribution of the random Riemann problems, end time of the boosted pulse, exact ghost cells for the collapse.
 
 ## Log
@@ -38,3 +39,4 @@
 - 2026-12-24: compiler pinned for all timings and ties back to 10%, approved by the user.
 - 2026-12-24: third Gate 0 evaluation failed on 3 CPU cases. All GPU cases pass.
 - 2026-12-24: Gate 0 timing criterion limited to the GPU, approved by the user.
+- 2026-12-24: fourth Gate 0 evaluation, GPU only, failed on a busy PC.

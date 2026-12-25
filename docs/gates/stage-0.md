@@ -1,4 +1,4 @@
-# Gate 0: environment and exact solutions. FAILED on timing, three times
+# Gate 0: environment and exact solutions. FAILED on timing, four times
 
 Timing data from commit 3564db5, 2026-12-24, clean tree. Everything else from commit 0a993ba, clean checkout.
 
@@ -79,5 +79,22 @@ GPU timings are now fit for claims at the 10% level. CPU timings of threaded cas
 
 ## What would fix it (third answer)
 
-Either judge the timing criterion on the GPU alone and report CPU timings with their spread, or keep the criterion and repeat with every other program closed. The first changes the criterion after its result is
-known, so it would need the user's approval and fresh GPU sessions. Stage 0 has no stop rule.
+Judge the timing criterion on the GPU alone. The user approved this, on fresh GPU sessions under unchanged limits.
+
+## Fourth evaluation, GPU only: FAILED, 7 of 12 cases
+
+Commit a06d9db, 2026-12-24, clean clone, compiler pinned, rule fixed in advance. Table: `results/gate0_rule4_table.md`. Sessions differ by up to 17.9%, and max/min inside a session reaches 1.37.
+
+**The PC was busy.** Its processor load, logged every 10 s for the first time (`results/gate0_rule4_load.csv`), was between 30 and 84% throughout, because of other programs. All 12 cases ran 6 to 15% slower than in the third
+evaluation. A GPU run needs the processor too: it launches every step, and for small grids that is most of the time. The load log was declared informative only, so this explains the failure and does not excuse it.
+
+## What it means
+
+Four evaluations, four failures, with two separate causes. The compiler's kernel race is solved. The other is that the protocol asks for "an otherwise idle machine" but nothing ever checked it.
+
+**More attempts under the same conditions would be fishing for a pass.** The missing piece is an objective test for "idle", fixed before the data.
+
+## What would fix it (fourth answer)
+
+Let the harness measure the load caused by other programs. A session starts only when that load is low, and a session during which it rises above a fixed limit is void, whatever its timings say. This is a timing rule, so it
+needs the user's approval, and so does a fifth evaluation. Stage 0 has no stop rule.
