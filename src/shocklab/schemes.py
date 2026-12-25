@@ -61,7 +61,7 @@ RECON = {
     "fv-weno5": _conserved(weno.weno5, weno.DEFAULTS[:1]),
     "fv-weno5z": _conserved(fifth.weno5z, fifth.Z_DEFAULTS),
 }
-_INTEGRATORS = {"primitive": {"trace", "ssprk2", "ssprk3"}, "conserved": {"ssprk2", "ssprk3"}, "split": {"ssprk3"}}
+_INTEGRATORS = {"primitive": {"trace", "hancock", "ssprk2", "ssprk3"}, "conserved": {"ssprk2", "ssprk3"}, "split": {"ssprk3"}}
 
 
 @dataclass(frozen=True)
@@ -70,7 +70,8 @@ class Scheme:
 
     recon       a key of RECON
     riemann     a key of RIEMANN, or "lf-split" for the finite-difference schemes
-    integrator  "trace" (one step, time-centred by characteristic tracing), "ssprk2" or "ssprk3"
+    integrator  "trace" (one step, time-centred by characteristic tracing), "hancock" (one step, time-centred with all waves, PLM
+                only), "ssprk2" or "ssprk3". LLF and HLL are only first order with "trace", so that pair is refused.
     cfl         default Courant number, based on max(|u| + c)
     params      default continuous parameters, if they differ from those of the reconstruction
     """
@@ -91,6 +92,10 @@ class Scheme:
             raise ValueError(f"{self.recon} needs riemann in {sorted(solvers)}, got {self.riemann!r}")
         if self.integrator not in _INTEGRATORS[family]:
             raise ValueError(f"{self.recon} needs integrator in {sorted(_INTEGRATORS[family])}, got {self.integrator!r}")
+        if self.integrator == "hancock" and self.recon != "plm":
+            raise ValueError("hancock works with plm only")
+        if self.integrator == "trace" and self.riemann in ("llf", "hll"):
+            raise ValueError(f"{self.riemann} with characteristic tracing is only first order: use hancock")
 
 
 SCHEMES = {
@@ -101,8 +106,8 @@ SCHEMES = {
         Scheme("plm_mc", "plm", "hllc", "trace", 0.9, (2.0, 0.0)),
         Scheme("plm_rk2", "plm", "hllc", "ssprk2", 0.6),
         Scheme("plm_rk3", "plm", "hllc", "ssprk3", 0.6),
-        Scheme("plm_llf", "plm", "llf", "trace", 0.9),
-        Scheme("plm_hll", "plm", "hll", "trace", 0.9),
+        Scheme("plm_llf", "plm", "llf", "hancock", 0.9),
+        Scheme("plm_hll", "plm", "hll", "hancock", 0.9),
         Scheme("plm_exact", "plm", "exact", "trace", 0.9),
         Scheme("ppm84", "ppm84", "hllc", "trace", 0.9),
         Scheme("ppm08", "ppm08", "hllc", "trace", 0.9),
@@ -130,15 +135,18 @@ def ghost_cells(scheme) -> int:
 def scalar_edge(scheme, Q, params=None):
     """The scheme's reconstruction applied to a scalar: value at the right edge of cells 2 to n - 3 of (..., n) values."""
     params = default_params(scheme) if params is None else params
-    return RECON[scheme.recon].edge(Q, params)
+    return RECON[scheme.recon].edge(Q, jnp.asarray(params, Q.dtype))
 
 
 def face_flux(scheme, U, dtdx, gamma, params):
     """Numerical flux at the n + 1 faces of n interior cells. U includes ghost_cells(scheme) cells per side."""
     recon = RECON[scheme.recon]
     if recon.family == "primitive":
-        trace = dtdx if scheme.integrator == "trace" else 0
-        return RIEMANN[scheme.riemann](*recon.apply(prim(U, gamma), trace, gamma, params), gamma)
+        if scheme.integrator == "hancock":
+            states = recon.apply(prim(U, gamma), dtdx, gamma, params, upwind=False)
+        else:
+            states = recon.apply(prim(U, gamma), dtdx if scheme.integrator == "trace" else 0, gamma, params)
+        return RIEMANN[scheme.riemann](*states, gamma)
     F = recon.apply(U, gamma, params)
     if recon.family == "conserved":
         F = RIEMANN[scheme.riemann](*F, gamma)

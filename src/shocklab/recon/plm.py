@@ -42,11 +42,15 @@ def limited_slopes(Q, params):
     return jnp.sign(central) * jnp.minimum(jnp.abs(steep), limit)  # Eq. (2.6)
 
 
-def face_states(W, dtdx, gamma, params):
+def face_states(W, dtdx, gamma, params, upwind=True):
     """States on both sides of each face at the half step.
 
     W holds primitive values with 3 ghost cells per side. For n interior cells the n + 1 faces are returned, as
     (left state, right state). With dtdx = 0 there is no tracing, which is what a method-of-lines scheme needs.
+
+    upwind = False keeps the waves that move away from the face too, which is the predictor of the MUSCL-Hancock scheme. LLF and
+    HLL need it: dropping those waves makes the two states differ by O(dx) even in smooth flow. A solver that resolves every
+    wave ignores that difference, but LLF and HLL turn it into first-order diffusion.
 
     With wave speeds l = (u - c, u, u + c), slope dW and its projection P_k dW on wave k, the average of the linear
     profile over the part of the cell that reaches the right face through wave k gives
@@ -60,6 +64,10 @@ def face_states(W, dtdx, gamma, params):
     c = sound_speed(W, gamma)
     dp_c, c_rho = dp / c, c / rho
     h = 0.5 * dtdx
+    if not upwind:
+        change = h * jnp.stack([u * drho + rho * du, u * du + dp / rho, u * dp + rho * c * c * du])
+        right_face, left_face = keep_positive(W - change + 0.5 * dW, W), keep_positive(W - change - 0.5 * dW, W)
+        return right_face[:, :-1], left_face[:, 1:]
 
     # Projections of dW, scaled by the gap between that wave's speed and the fastest one: 2c (acoustic) or c (entropy).
     minus = dp_c - rho * du  # 2c * strength of the u - c wave

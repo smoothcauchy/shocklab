@@ -1,7 +1,7 @@
 """Approximate Riemann solvers: local Lax-Friedrichs, HLL and HLLC.
 
 Sources: Rusanov 1961; Harten, Lax & van Leer 1983; Toro, Spruce & Speares 1994. The forms used were checked against
-Toro's 2010 Malaga lecture slides "HLL/HLLC" (slide 11 for LLF, slides 21 and 23-25 for HLLC and the wave speeds).
+Toro's 2010 Malaga lecture slides "HLL/HLLC" (slide 11 for LLF, slide 21 for HLLC). Wave speeds: Batten, Clarke, Lambert & Causon 1997.
 """
 
 import jax.numpy as jnp
@@ -18,19 +18,21 @@ def llf(WL, WR, gamma):
 
 
 def wave_speeds(WL, WR, gamma):
-    """Outer wave speeds from a linearised star pressure: slides 23-25, with p* not allowed below zero.
+    """Outer wave speeds of Batten et al. 1997, Eq. (13): the slowest of u - c on the left and in the Roe average, and the mirror image.
 
-    The slides' factor sqrt(1 + (gamma + 1) / (2 gamma) * (p* / pK - 1)) is folded into the sound speed, which saves a
-    division. At p* = pK, where a rarefaction turns into a shock, JAX gives the mean of the two one-sided derivatives.
+    The left speed is always below both uL and the right speed, so the waves cannot cross. That is why these speeds are used: an
+    estimate from a linearised star pressure, used here before, puts it far too low when two streams collide. From about
+    Mach 1.8 each the waves crossed, and HLLC returned a one-sided flux for a symmetric collision. The Roe sound speed is written
+    without the total enthalpy, which would lose digits in cold flow:
+        c^2 = weighted mean of cL^2, cR^2 + (gamma - 1) / 2 * wL wR (uR - uL)^2,   weights sqrt(rho) / sum of sqrt(rho).
     """
-    (rhoL, uL, pL), (rhoR, uR, pR) = WL, WR
+    (rhoL, uL, _), (rhoR, uR, _) = WL, WR
     cL, cR = sound_speed(WL, gamma), sound_speed(WR, gamma)
-    p_star = 0.5 * (pL + pR) - 0.125 * (uR - uL) * (rhoL + rhoR) * (cL + cR)
-
-    def speed(rho, p):
-        return jnp.sqrt((gamma * p + 0.5 * (gamma + 1) * jnp.maximum(p_star - p, 0)) / rho)
-
-    return uL - speed(rhoL, pL), uR + speed(rhoR, pR)
+    rootL, rootR = jnp.sqrt(rhoL), jnp.sqrt(rhoR)
+    wL, wR = rootL / (rootL + rootR), rootR / (rootL + rootR)  # 1 - wL would lose digits when one side is much denser
+    u = wL * uL + wR * uR
+    c = jnp.sqrt(wL * cL * cL + wR * cR * cR + 0.5 * (gamma - 1) * wL * wR * (uR - uL) ** 2)
+    return jnp.minimum(uL - cL, u - c), jnp.maximum(uR + cR, u + c)
 
 
 def hll(WL, WR, gamma):

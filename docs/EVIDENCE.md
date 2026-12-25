@@ -150,6 +150,14 @@ XLA races candidate kernels on the live GPU while compiling. Identical code gave
 step). Inside one process the timing repeats to 1%, so **repeats within a session cannot reveal it**. With `XLA_FLAGS=--xla_gpu_autotune_level=0` the program is the same every time and about as fast as the best.
 GPU timings taken without that flag, ours or anyone's, need several separate processes before they mean much. Details: `docs/gates/stage-0.md`.
 
+## Two solver properties found by independent tests (Stage 2)
+
+- **Our HLLC and HLL were wrong for strong head-on collisions.** Their wave speeds came from a linearised star pressure. For (rho, u, p) = (1, 1, 0.2) against (1, -1, 0.2) that gives +0.05 for the left wave and -0.05 for
+  the right one, while the true shocks move at -0.4 and +0.4. HLLC then returned a mass flux of 1 where symmetry requires 0. No earlier test had two streams meeting faster than Mach 1.8 each. The speeds now follow Batten
+  et al. 1997 and cannot cross. The Gate 1 criteria were measured again and still hold. The planning probes and `research/expansion/solver.py` keep the old formula. Expansions have no colliding streams.
+- **The 2008 PPM limiter is sensitive to round-off next to shocks.** In a Mach 1.9 collision at N = 100, changing the input in its last digit changes the density of a cell by up to 0.12, against about 1e-14 for nine other
+  schemes. McCorquodale & Colella 2011 report the same sensitivity. Results for `ppm08` and `ppm08_rk3` near shocks carry that uncertainty.
+
 ## Mistakes caught while probing
 
 - The first expansion probe stopped too late. The numerical shock reached the boundary, silently capping the error at +11%.

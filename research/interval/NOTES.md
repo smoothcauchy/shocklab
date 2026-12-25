@@ -15,6 +15,10 @@ No claim of novelty (`docs/NOVELTY_ADIABATS.md`).
 - **Against a proper fifth-order scheme** it is worse on Noh (2.4 to 3.3 times) and Shu-Osher (1.5 to 1.8 times), 5% worse on Sod, 10% better on the shock collision, and costs 2 to 3.2 times as much.
 - **It can cool gas unphysically:** S falls to 0.16 of its initial value in 2 or 3 cells at the centre of a double rarefaction, at every N.
 
+**HLLC wave speeds (2026-12-24).** The HLLC in `scheme.py` estimates its wave speeds from a linearised star pressure. When two streams collide faster than about Mach 1.8 each, the two outer waves cross and the flux is
+wrong. Rerun with corrected speeds (`recheck_speeds.py`), the conclusions stand: entropy ahead of the shocks is unchanged, the moving collision is the same to every printed digit, and Sod and the warm collision move
+by about 1% or less. Noh errors move by -7%, +2% and +11% at N = 100, 200, 400. The second reviewer's comparisons used the old speeds for every scheme and were not rerun.
+
 **In one paragraph.** Cell averages cannot tell heat from unresolved motion. The scheme transports entropy as a fourth quantity and lets gas stay on its adiabat as long as
 the energy this leaves unexplained is small enough to be unresolved motion. The unexplained part is stored in the total energy and carried with the gas. Otherwise it becomes
 heat. Total energy is conserved to round-off. In the cold smooth flows tested, with one wave in the box, entropy is exact to round-off once the grid is fine enough. Shocks converge.

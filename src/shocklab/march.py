@@ -54,10 +54,12 @@ def step(scheme, U, dt, dx, gamma, params, bc):
         F = face_flux(scheme, pad(V, ghost_cells(scheme), bc), dtdx, gamma, params)
         return V - dtdx * (F[:, 1:] - F[:, :-1])
 
-    if scheme.integrator == "trace":
+    if scheme.integrator in ("trace", "hancock"):  # the face states are already centred in time
         return euler(U)
     if scheme.integrator == "ssprk2":  # Heun's method, with the mean written as an increment, as below
         return U + 0.5 * (euler(euler(U)) - U)
+    if scheme.integrator != "ssprk3":
+        raise ValueError(f"unknown integrator {scheme.integrator!r}")
     # SSPRK3: Shu 1997, ICASE 97-65, Eq. (4.11). The weighted means are written as increments so that a constant state
     # stays constant to the last bit. Rounding would otherwise drift the same way in every cell.
     U1 = euler(U)

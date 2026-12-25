@@ -20,7 +20,7 @@ scalar_edge(scheme, Q, params=None) -> values   # the reconstruction on a scalar
                                                 # value at the downwind edge of cells 2 .. n-3, as (..., n - 4). "split" schemes read Q as point values
                                                 # of a flux, all others as cell averages. The formula is the same.
 # Stage 2 names: plm plm_minmod plm_mc plm_rk2 plm_rk3 plm_llf plm_hll plm_exact ppm84 ppm08 ppm08_rk3 weno5 weno5z teno5 mp5 mpweno5 fv_weno5 fv_weno5z
-# Integrators: "trace" (single step), "ssprk2", "ssprk3"
+# Integrators: "trace" (single step), "hancock" (single step for LLF and HLL), "ssprk2", "ssprk3"
 
 # shocklab.march
 class Result(NamedTuple): U; t; steps; ok          # ok is False after a NaN, rho <= 0 or p <= 0 (never masked)
