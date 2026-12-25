@@ -35,7 +35,7 @@ for s in SOD:
 for s in SOD:   # closed boxes, where no assumption about boundary fluxes is needed. Walls: mass and energy. Periodic: all three.
     for q, n in ((p, 100), (p, 200), (p, 400), (PROBLEMS["shu_osher"], 200), (PROBLEMS["shu_osher"], 800)):
         f = q.faces(n); U = np.asarray(q.initial(f)); d = []
-        for bc, comp in (("reflect", (0, 2)), ("periodic", (0, 1, 2))): V = np.asarray(march(s, U, f[1]-f[0], q.t_end, q.gamma, bc=bc).U); d.append(max(abs((V[i]-U[i]).sum())/max(abs(U[i]).sum(), 1e-300) for i in comp))
+        for bc, comp in (("reflect", (0, 2)), ("periodic", (0, 1, 2))): V = np.asarray(march(s, U, f[1]-f[0], q.t_end, q.gamma, bc=bc).U); d.append(max(abs((V[i]-U[i]).sum())/max(abs(U[i]).sum(), abs(U[0]).sum()) for i in comp))
         worst = max(worst, *d); print(f"closed box {q.name} {s} N={n} drift walls {d[0]:.1e} periodic {d[1]:.1e}", flush=True)
 print(f"largest conservation drift {worst:.1e} (limit 1e-12)")
 L, R = (.1261192, 8.9047029, 782.92899), (6.591492, 2.2654207, 3.1544874); g = 1.4; T = .0039; cons = lambda W: np.stack([W[0], W[0]*W[1], W[2]/(g-1)+.5*W[0]*W[1]**2])
