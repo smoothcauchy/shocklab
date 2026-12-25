@@ -26,14 +26,16 @@ problems. Read `STATUS.md` first, then the current stage in `PLAN.md`.
 
 ## Running things
 
-The GPU is visible only from WSL. Native Windows JAX is CPU-only. From the project folder:
+The GPU is visible only from WSL. Native Windows JAX (0.4.38) is CPU-only. From the project folder:
 
 ```bash
 wsl.exe -d Ubuntu-22.04 --exec bash -lc 'export UV_PROJECT_ENVIRONMENT=$HOME/.venvs/shocklab; uv run pytest -q'
 ```
 
 - Use `--exec`, not `--`. With `--`, an outer shell expands every `$VAR` first, so script variables arrive blank.
-- First-time setup, not yet run: `uv sync --extra gpu --extra tune` in the same wrapper.
+- First-time setup: `uv sync --python 3.12 --extra gpu --extra tune` in the same wrapper. Python 3.14 and the CUDA 13 build of JAX
+  both crash on start-up here; Python 3.12 with CUDA 12 works.
+- Set `XLA_PYTHON_CLIENT_PREALLOCATE=false`, because the desktop shares the GPU.
 - Keep the virtual environment inside WSL, as above. One on the Windows drive is slow and clashes with a Windows one.
 - Timing jobs run alone. Everything else may run in parallel.
 - Split long sweeps into independent chunks that finish in about a minute, and run the rest in the background.

@@ -1,3 +1,0 @@
-collide p0=1e-02 N=100 standard  pre-shock S/S0 median 0.9905 max 0.9916 | centre rho 5.4703 p 0.34007 | energy drift 5e-15 | L1(rho) against fine standard 1.539e-01
-collide p0=1e-02 N=100 dual1e-3  pre-shock S/S0 median 0.9907 max 0.9918 | centre rho 5.5509 p 0.34447 | energy drift 4e-15 | L1(rho) against fine standard 1.477e-01
-collide p0=1e-02 N=100 dual1e-1  pre-shock S/S0 median 0.9905 max 0.9936 | centre rho 5.5510 p 0.34452 | energy drift 5e-15 | L1(rho) against fine standard 1.477e-01

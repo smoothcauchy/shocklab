@@ -1,5 +1,0 @@
-collide p0=1e-06 N=100 standard  FAILED
-collide p0=1e-06 N=100 dual1e-3  FAILED
-collide p0=1e-06 N=100 dual1e-1  FAILED
-collide p0=1e-06 N=100 deaverage FAILED
-collide p0=1e-06 N=100 interval  pre-shock S/S0 median 1 max 1 | centre rho 6.0314 p 0.33902 | energy drift 4e-15

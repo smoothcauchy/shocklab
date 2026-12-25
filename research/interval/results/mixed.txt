@@ -1,9 +1,9 @@
-mixed entropy p0=1e-03 N= 50 mean|S-exact|, max (1.6), min (.4): standard 4.61e-01 2.91 0.595 | dual1e-3 4.49e-01 2.74 0.609 | dual1e-1 1.65e-01 2.03 0.46 | interval 7.30e-04 1.6 0.409
-mixed entropy p0=1e-03 N=100 mean|S-exact|, max (1.6), min (.4): standard 1.17e-01 1.59 0.623 | dual1e-3 1.15e-01 1.6 0.629 | dual1e-1 2.97e-02 1.68 0.441 | interval 1.62e-04 1.6 0.402
-mixed entropy p0=1e-03 N=200 mean|S-exact|, max (1.6), min (.4): standard 2.92e-02 1.6 0.546 | dual1e-3 2.90e-02 1.6 0.546 | dual1e-1 7.28e-03 1.62 0.414 | interval 2.78e-05 1.6 0.401
-mixed entropy p0=1e-06 N= 50 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 4.31e+02 2.34e+03 0.855 | dual1e-1 1.65e+02 1.66e+03 0.46 | interval 7.22e-04 1.6 0.409
-mixed entropy p0=1e-06 N=100 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 9.54e+01 652 0.57 | dual1e-1 2.20e+01 437 0.417 | interval 1.78e-04 1.6 0.402
-mixed entropy p0=1e-06 N=200 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 1.75e+01 170 0.455 | dual1e-1 2.79e+00 111 0.404 | interval 4.47e-05 1.6 0.401
-mixed entropy p0=1e-10 N= 50 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 4.29e+06 2.34e+07 0.131 | dual1e-1 1.65e+06 1.67e+07 0.46 | interval 7.20e-04 1.6 0.409
-mixed entropy p0=1e-10 N=100 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 9.59e+05 6.51e+06 0.016 | dual1e-1 2.21e+05 4.39e+06 0.417 | interval 1.78e-04 1.6 0.402
-mixed entropy p0=1e-10 N=200 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 1.72e+05 1.7e+06 0.247 | dual1e-1 2.81e+04 1.12e+06 0.404 | interval 4.47e-05 1.6 0.401
+mixed entropy p0=1e-03 N= 50 mean|S-exact|, max (1.6), min (.4): standard 4.58e-01 2.9 0.61 | dual1e-3 4.47e-01 2.73 0.629 | dual1e-1 1.62e-01 2 0.449 | deaverage 1.98e-02 1.6 0.385 | interval 7.56e-04 1.6 0.409
+mixed entropy p0=1e-03 N=100 mean|S-exact|, max (1.6), min (.4): standard 1.17e-01 1.59 0.626 | dual1e-3 1.15e-01 1.6 0.631 | dual1e-1 2.97e-02 1.66 0.436 | deaverage 7.27e-04 1.6 0.406 | interval 1.66e-04 1.6 0.402
+mixed entropy p0=1e-03 N=200 mean|S-exact|, max (1.6), min (.4): standard 2.92e-02 1.6 0.546 | dual1e-3 2.90e-02 1.6 0.546 | dual1e-1 7.16e-03 1.61 0.417 | deaverage 3.84e-05 1.6 0.401 | interval 2.82e-05 1.6 0.401
+mixed entropy p0=1e-06 N= 50 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 4.30e+02 2.33e+03 0.896 | dual1e-1 1.57e+02 1.57e+03 0.449 | deaverage 6.83e+01 413 3.92e-295 | interval 7.49e-04 1.6 0.409
+mixed entropy p0=1e-06 N=100 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 9.51e+01 651 0.609 | dual1e-1 2.09e+01 413 0.414 | deaverage 2.52e+01 324 1.03 | interval 1.81e-04 1.6 0.402
+mixed entropy p0=1e-06 N=200 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 1.73e+01 170 0.479 | dual1e-1 2.66e+00 105 0.404 | deaverage 2.20e-02 1.6 0.363 | interval 4.51e-05 1.6 0.401
+mixed entropy p0=1e-10 N= 50 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 4.28e+06 2.33e+07 0.974 | dual1e-1 1.57e+06 1.57e+07 0.449 | deaverage nan nan nan | interval 7.47e-04 1.6 0.409
+mixed entropy p0=1e-10 N=100 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 9.45e+05 6.5e+06 0.656 | dual1e-1 2.09e+05 4.12e+06 0.414 | deaverage nan nan nan | interval 1.81e-04 1.6 0.402
+mixed entropy p0=1e-10 N=200 mean|S-exact|, max (1.6), min (.4): standard nan nan nan | dual1e-3 1.70e+05 1.7e+06 0.499 | dual1e-1 2.65e+04 1.04e+06 0.404 | deaverage nan nan nan | interval 4.51e-05 1.6 0.401

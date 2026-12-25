@@ -1,12 +1,12 @@
-sine p0=1e-02 N= 50 S/S0 max, mean: standard 1.246 1.042 | dual1e-3 1.231 1.041 | dual1e-1 1.23 1.037 | interval 1 1
-sine p0=1e-02 N=100 S/S0 max, mean: standard 1.066 1.01 | dual1e-3 1.064 1.01 | dual1e-1 1.064 1.01 | interval 1 1
-sine p0=1e-02 N=200 S/S0 max, mean: standard 1.017 1.003 | dual1e-3 1.017 1.003 | dual1e-1 1.017 1.002 | interval 1 1
-sine p0=1e-04 N= 50 S/S0 max, mean: standard 26.07 5.29 | dual1e-3 24.37 5.317 | dual1e-1 17.37 2.622 | interval 1 1
-sine p0=1e-04 N=100 S/S0 max, mean: standard 7.794 2.053 | dual1e-3 7.515 2.074 | dual1e-1 5.266 1.215 | interval 1 1
-sine p0=1e-04 N=200 S/S0 max, mean: standard 2.736 1.263 | dual1e-3 2.697 1.256 | dual1e-1 2.295 1.035 | interval 1 1
-sine p0=1e-06 N= 50 S/S0 max, mean: standard nan nan | dual1e-3 2339 431.8 | dual1e-1 1660 166 | interval 1 1
-sine p0=1e-06 N=100 S/S0 max, mean: standard nan nan | dual1e-3 652.3 96.89 | dual1e-1 436.5 22.98 | interval 1 1
-sine p0=1e-06 N=200 S/S0 max, mean: standard nan nan | dual1e-3 170.9 18.21 | dual1e-1 111.1 3.783 | interval 1 1
-sine p0=1e-10 N= 50 S/S0 max, mean: standard nan nan | dual1e-3 2.338e+07 4.293e+06 | dual1e-1 1.665e+07 1.646e+06 | interval 1 1
-sine p0=1e-10 N=100 S/S0 max, mean: standard nan nan | dual1e-3 6.513e+06 9.593e+05 | dual1e-1 4.385e+06 2.205e+05 | interval 1 1
-sine p0=1e-10 N=200 S/S0 max, mean: standard nan nan | dual1e-3 1.699e+06 1.723e+05 | dual1e-1 1.115e+06 2.812e+04 | interval 1 1
+sine p0=1e-02 N= 50 S/S0 max, mean: standard 1.245 1.042 | dual1e-3 1.23 1.041 | dual1e-1 1.228 1.037 | deaverage 1.01 1 | interval 1 1
+sine p0=1e-02 N=100 S/S0 max, mean: standard 1.066 1.01 | dual1e-3 1.064 1.01 | dual1e-1 1.064 1.01 | deaverage 1.001 1 | interval 1 1
+sine p0=1e-02 N=200 S/S0 max, mean: standard 1.017 1.003 | dual1e-3 1.017 1.003 | dual1e-1 1.017 1.002 | deaverage 1 1 | interval 1 1
+sine p0=1e-04 N= 50 S/S0 max, mean: standard nan nan | dual1e-3 24.24 5.305 | dual1e-1 16.76 2.557 | deaverage 1.618 1.019 | interval 1 1
+sine p0=1e-04 N=100 S/S0 max, mean: standard 7.782 2.052 | dual1e-3 7.505 2.069 | dual1e-1 5.135 1.208 | deaverage 1.038 1.001 | interval 1 1
+sine p0=1e-04 N=200 S/S0 max, mean: standard 2.735 1.263 | dual1e-3 2.697 1.257 | dual1e-1 2.266 1.034 | deaverage 1.001 1 | interval 1 1
+sine p0=1e-06 N= 50 S/S0 max, mean: standard nan nan | dual1e-3 2327 430.8 | dual1e-1 1571 158 | deaverage 982.4 113.9 | interval 1 1
+sine p0=1e-06 N=100 S/S0 max, mean: standard nan nan | dual1e-3 651.4 96.68 | dual1e-1 413.3 21.88 | deaverage 165.5 11.27 | interval 1 1
+sine p0=1e-06 N=200 S/S0 max, mean: standard nan nan | dual1e-3 170.8 18 | dual1e-1 105.5 3.658 | deaverage 1.113 1.007 | interval 1 1
+sine p0=1e-10 N= 50 S/S0 max, mean: standard nan nan | dual1e-3 2.325e+07 4.285e+06 | dual1e-1 1.568e+07 1.565e+06 | deaverage nan nan | interval 1 1
+sine p0=1e-10 N=100 S/S0 max, mean: standard nan nan | dual1e-3 6.503e+06 9.453e+05 | dual1e-1 4.119e+06 2.086e+05 | deaverage nan nan | interval 1 1
+sine p0=1e-10 N=200 S/S0 max, mean: standard nan nan | dual1e-3 1.698e+06 1.701e+05 | dual1e-1 1.044e+06 2.649e+04 | deaverage nan nan | interval 1 1

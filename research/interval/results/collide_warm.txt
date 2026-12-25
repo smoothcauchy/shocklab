@@ -1,0 +1,15 @@
+collide p0=1e-02 N=100 standard  pre-shock S/S0 median 0.9905 max 0.9916 | centre rho 4.9169 p 0.34032 | energy drift 5e-15 | L1(rho) against fine standard 2.647e-01
+collide p0=1e-02 N=100 dual1e-3  pre-shock S/S0 median 0.9907 max 0.9918 | centre rho 4.9498 p 0.33714 | energy drift 5e-15 | L1(rho) against fine standard 2.698e-01
+collide p0=1e-02 N=100 dual1e-1  pre-shock S/S0 median 0.9907 max 0.9921 | centre rho 4.9500 p 0.33717 | energy drift 5e-15 | L1(rho) against fine standard 2.697e-01
+collide p0=1e-02 N=100 deaverage pre-shock S/S0 median 1 max 1 | centre rho 4.7305 p 0.33252 | energy drift 5e-15 | L1(rho) against fine standard 2.939e-01
+collide p0=1e-02 N=100 interval  pre-shock S/S0 median 1 max 1 | centre rho 4.9522 p 0.33099 | energy drift 5e-15 | L1(rho) against fine standard 2.716e-01
+collide p0=1e-02 N=200 standard  pre-shock S/S0 median 0.9976 max 0.9979 | centre rho 5.8381 p 0.34873 | energy drift 9e-15 | L1(rho) against fine standard 1.235e-01
+collide p0=1e-02 N=200 dual1e-3  pre-shock S/S0 median 0.9976 max 0.9979 | centre rho 5.8566 p 0.34995 | energy drift 9e-15 | L1(rho) against fine standard 1.201e-01
+collide p0=1e-02 N=200 dual1e-1  pre-shock S/S0 median 0.9976 max 0.9979 | centre rho 5.8566 p 0.35003 | energy drift 9e-15 | L1(rho) against fine standard 1.200e-01
+collide p0=1e-02 N=200 deaverage pre-shock S/S0 median 1 max 1 | centre rho 5.8693 p 0.34976 | energy drift 9e-15 | L1(rho) against fine standard 1.300e-01
+collide p0=1e-02 N=200 interval  pre-shock S/S0 median 1 max 1 | centre rho 5.9420 p 0.34905 | energy drift 9e-15 | L1(rho) against fine standard 1.123e-01
+collide p0=1e-02 N=400 standard  pre-shock S/S0 median 0.9994 max 0.9995 | centre rho 6.0816 p 0.34248 | energy drift 2e-14 | L1(rho) against fine standard 4.596e-02
+collide p0=1e-02 N=400 dual1e-3  pre-shock S/S0 median 0.9994 max 0.9995 | centre rho 6.0859 p 0.34274 | energy drift 2e-14 | L1(rho) against fine standard 4.634e-02
+collide p0=1e-02 N=400 dual1e-1  pre-shock S/S0 median 0.9994 max 0.9995 | centre rho 6.0853 p 0.34268 | energy drift 2e-14 | L1(rho) against fine standard 4.635e-02
+collide p0=1e-02 N=400 deaverage pre-shock S/S0 median 1 max 1 | centre rho 6.1056 p 0.34311 | energy drift 2e-14 | L1(rho) against fine standard 4.479e-02
+collide p0=1e-02 N=400 interval  pre-shock S/S0 median 1 max 1 | centre rho 6.1045 p 0.34307 | energy drift 2e-14 | L1(rho) against fine standard 3.991e-02

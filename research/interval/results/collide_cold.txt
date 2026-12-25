@@ -1,0 +1,45 @@
+collide p0=1e-06 N=100 standard  FAILED
+collide p0=1e-06 N=100 dual1e-3  FAILED
+collide p0=1e-06 N=100 dual1e-1  FAILED
+collide p0=1e-06 N=100 deaverage pre-shock S/S0 median 1.001 max 1.002 | centre rho 4.9158 p 0.31649 | energy drift 4e-15
+collide p0=1e-06 N=100 interval  pre-shock S/S0 median 1 max 1 | centre rho 5.5794 p 0.31289 | energy drift 4e-15
+collide p0=1e-06 N=200 standard  FAILED
+collide p0=1e-06 N=200 dual1e-3  FAILED
+collide p0=1e-06 N=200 dual1e-1  FAILED
+collide p0=1e-06 N=200 deaverage pre-shock S/S0 median 1 max 1 | centre rho 6.2931 p 0.34683 | energy drift 8e-15
+collide p0=1e-06 N=200 interval  pre-shock S/S0 median 1 max 1 | centre rho 6.6382 p 0.34781 | energy drift 8e-15
+collide p0=1e-06 N=400 standard  FAILED
+collide p0=1e-06 N=400 dual1e-3  FAILED
+collide p0=1e-06 N=400 dual1e-1  FAILED
+collide p0=1e-06 N=400 deaverage pre-shock S/S0 median 1 max 1 | centre rho 6.5663 p 0.34010 | energy drift 2e-14
+collide p0=1e-06 N=400 interval  pre-shock S/S0 median 1 max 1 | centre rho 6.6836 p 0.34030 | energy drift 2e-14
+collide p0=1e-10 N=100 standard  FAILED
+collide p0=1e-10 N=100 dual1e-3  FAILED
+collide p0=1e-10 N=100 dual1e-1  FAILED
+collide p0=1e-10 N=100 deaverage FAILED
+collide p0=1e-10 N=100 interval  pre-shock S/S0 median 1 max 1 | centre rho 5.5812 p 0.31277 | energy drift 4e-15
+collide p0=1e-10 N=200 standard  FAILED
+collide p0=1e-10 N=200 dual1e-3  FAILED
+collide p0=1e-10 N=200 dual1e-1  FAILED
+collide p0=1e-10 N=200 deaverage FAILED
+collide p0=1e-10 N=200 interval  pre-shock S/S0 median 1 max 1 | centre rho 6.6404 p 0.34794 | energy drift 8e-15
+collide p0=1e-10 N=400 standard  FAILED
+collide p0=1e-10 N=400 dual1e-3  FAILED
+collide p0=1e-10 N=400 dual1e-1  FAILED
+collide p0=1e-10 N=400 deaverage FAILED
+collide p0=1e-10 N=400 interval  pre-shock S/S0 median 1 max 1 | centre rho 6.6795 p 0.33992 | energy drift 2e-14
+collide p0=1e-14 N=100 standard  FAILED
+collide p0=1e-14 N=100 dual1e-3  FAILED
+collide p0=1e-14 N=100 dual1e-1  FAILED
+collide p0=1e-14 N=100 deaverage FAILED
+collide p0=1e-14 N=100 interval  pre-shock S/S0 median 1 max 1 | centre rho 5.5812 p 0.31277 | energy drift 4e-15
+collide p0=1e-14 N=200 standard  FAILED
+collide p0=1e-14 N=200 dual1e-3  FAILED
+collide p0=1e-14 N=200 dual1e-1  FAILED
+collide p0=1e-14 N=200 deaverage FAILED
+collide p0=1e-14 N=200 interval  pre-shock S/S0 median 1 max 1 | centre rho 6.6404 p 0.34794 | energy drift 9e-15
+collide p0=1e-14 N=400 standard  FAILED
+collide p0=1e-14 N=400 dual1e-3  FAILED
+collide p0=1e-14 N=400 dual1e-1  FAILED
+collide p0=1e-14 N=400 deaverage FAILED
+collide p0=1e-14 N=400 interval  pre-shock S/S0 median 1 max 1 | centre rho 6.6796 p 0.33994 | energy drift 2e-14

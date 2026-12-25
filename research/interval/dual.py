@@ -45,7 +45,7 @@ if __name__ == '__main__':
             for N in (50, 100, 200): print(f'mixed entropy p0={p0:.0e} N={N:3d} mean|S-exact|, max (1.6), min (.4):', ' | '.join('%s %.2e %.3g %.3g' % ((m,)+mixed(N, p0, m)) for m in MODES), flush=True)
     elif sys.argv[1] == 'collide':
         ref = collide(1600, 1e-2, 'standard')[0] if len(sys.argv) > 2 and sys.argv[2] == 'warm' else None
-        for p0 in ((1e-2,) if ref is not None else (1e-6, 1e-10)):
+        for p0 in ((1e-2,) if ref is not None else (1e-6, 1e-10, 1e-14)):
             for N in (100, 200, 400):
                 for m in MODES:
                     W, B = collide(N, p0, m); x = (np.arange(N)+.5)/N; s = W[2]/W[0]**g_/p0; pre = (x < .2) | (x > .8); mid = abs(x-.5) < .03

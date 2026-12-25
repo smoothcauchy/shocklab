@@ -41,7 +41,8 @@ def march(A, dx, g, T, cfl, C, mode, ghost, linear=False, ramp=False, when='step
         G = ghost(A, t); W = closure(G, g, C, mode)[0] if stage else adia(G); r, v, p, s = W; n = r.size-5; m = G[1]
         lin = lambda a, b, c, d, e: (2*a-13*b+47*c+27*d-3*e)/60; f = lin if linear else J.weno5; at = lambda q, i: q[i:i+n]
         def side(ix, c):
-            w = at(v, c); return jnp.stack([f(*[at(r, i) for i in ix]), f(*[at(m, i)-w*at(r, i) for i in ix]), f(*[at(s, i) for i in ix])]), w   # momentum in the frame of the upwind cell
+            w = at(v, c); sn = [at(s, i) for i in ix]; near = jnp.stack(sn[1:4]); lim = jnp.minimum(near.max(0)-sn[2], sn[2]-near.min(0))   # a cell may not export more entropy than a monotone profile holds
+            return jnp.stack([f(*[at(r, i) for i in ix]), f(*[at(m, i)-w*at(r, i) for i in ix]), sn[2]+jnp.clip(f(*sn)-sn[2], -lim, lim)]), w   # momentum in the frame of the upwind cell
         (L, vL), (Rr, vR) = side((0, 1, 2, 3, 4), 2), side((5, 4, 3, 2, 1), 3)
         def st(Q, w, c):
             ok = (Q[0] > .05*r[c]) & (Q[2] > 0); rf = jnp.where(ok, Q[0], r[c]); uf = jnp.where(ok, w+Q[1]/rf, v[c]); sf = jnp.where(ok, Q[2], s[c]); return jnp.stack([rf, uf, sf**(g+1)*rf**g]), sf

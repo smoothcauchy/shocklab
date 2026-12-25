@@ -32,7 +32,7 @@ Stages 0 to 2 run in order. Stages 3 to 6 depend only on Stage 2, so any of them
 
 ### Stage 0: environment and exact solutions (small)
 
-- Create a Python 3.12 environment inside WSL with `uv`, JAX 0.12 and CUDA 13. Confirm the GPU works.
+- Create a Python 3.12 environment inside WSL with `uv`, JAX 0.12 and CUDA 12. Confirm the GPU works.
 - Build the package skeleton, the exact Riemann solver with cell averages, the error metrics and the timing harness.
 
 **Gate 0**
@@ -153,7 +153,8 @@ Forward runs use `lax.while_loop`. Reverse-mode runs use `lax.scan` with a fixed
 
 - RTX 4070 (12 GB, about 1.7 GB used by the desktop), Ryzen 5 5600X, 16 GB RAM, of which WSL gets about 8 GB.
 - Every 1D problem up to N = 6400 ran in seconds on the CPU.
-- GPU speed is **unmeasured**. Stage 0 measures it, and Stage 4 grid sizes depend on the result.
+- GPU, first measurement: float64 is about 45x slower than float32 on pure arithmetic (165 against 7,500 GFLOP/s) but only about 2x
+  slower on memory-bound work. Solver speed is still to be measured.
 - Cold adiabatic flow needs float64, which this GPU runs slowly. Expect Stage 3 to live mostly on the CPU in 1D.
 
 ## Main risks
