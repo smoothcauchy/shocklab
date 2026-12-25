@@ -25,6 +25,13 @@ import jax.numpy as jnp
 from ..euler import flux, max_speed, prim
 
 
+def keep_positive(face, W):
+    """Fall back to the cell value where tracing gives a negative density or pressure. First order there, and the
+    update itself is still checked by the time loop. A NaN passes through unchanged."""
+    bad = (face[0] <= 0) | (face[2] <= 0)
+    return jnp.where(bad, W, face)
+
+
 def _weight(value, low, floor):
     """Largest t in [0, 1] with (1 - t) * low + t * value >= floor. Its derivative is zero where it is inactive."""
     bad = value < floor

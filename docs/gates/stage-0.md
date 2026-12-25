@@ -49,7 +49,7 @@ Not noise. **The XLA compiler builds a different GPU program in each process fro
 a slow program for the life of the process. Evidence (scripts in `verification/`):
 
 - In 13 processes the same case ran at 52 us in nine of them and at 74, 82, 83 and 103 us in the other four. Processes whose compiled programs had equal hashes had equal speeds (`slow_process.py`).
-- JAX passed the same input to the compiler in 16 of 16 processes, and got 14 different programs back (`program_hash.py`).
+- JAX passed the same input to the compiler in 16 of 16 processes, and got 15 different programs back (`program_hash.py`).
 - Clocks, power state and temperature were the same in a slow process as in fast ones, and recompiling inside it did not help (`slow_sessions.py`). Moving the buffers changed nothing (`buffer_placement.py`).
 - With `XLA_FLAGS=--xla_gpu_autotune_level=0` every process gets the same program, in all four combinations of scheme and precision tried. The two failing cases then repeat to 0.6% over three processes, at
   53.7 and 50.9 us, within 2% of the fastest seen.

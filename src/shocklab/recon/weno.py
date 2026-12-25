@@ -20,6 +20,7 @@ import jax.numpy as jnp
 from jax import lax
 
 from ..euler import flux, prim, sound_speed
+from .positivity import keep_positive
 
 GHOST = 4  # three for the stencil and one for the positivity limiter
 DEFAULTS = (1e-6, 1.0)
@@ -39,43 +40,70 @@ def weno5(a, b, c, d, e, eps):
     return (w0 * q0 + w1 * q1 + w2 * q2) / (w0 + w1 + w2)
 
 
-def face_flux(U, gamma, params):
-    """Numerical flux at every face whose six-cell stencil lies inside U, conserved values with ghost cells included.
+def _characteristic(mean, gamma):
+    """Maps to and from the characteristic variables of a mean primitive state, for conserved values and fluxes alike.
 
-    With 4 ghost cells per side that is the n + 1 faces of the interior and one more on each side.
+    The kinetic part is grouped so that both need few operations.
     """
-    eps, boost = params
-    W = prim(U, gamma)
-    F = flux(W, gamma)
-    c = sound_speed(W, gamma)
-    speeds = jnp.abs(jnp.stack([W[1] - c, W[1], W[1] + c]))
-
-    faces = U.shape[1] - 5
-    stencil = [slice(k, k + faces) for k in range(6)]
-    speed = speeds[:, stencil[0]]
-    for s in stencil[1:]:
-        speed = jnp.maximum(speed, speeds[:, s])
-    speed = boost * speed
-
-    mean = 0.5 * (W[:, stencil[2]] + W[:, stencil[3]])
     u, a = mean[1], sound_speed(mean, gamma)
     per_a = 1 / a
     per_heat = (gamma - 1) * per_a * per_a
 
     def project(V):
-        """Left eigenvectors applied to V, with the kinetic part grouped so that it needs few operations."""
         momentum = per_a * (V[1] - u * V[0])
         energy = per_heat * (V[2] - u * V[1] + 0.5 * u * u * V[0])
         return jnp.stack([0.5 * (energy - momentum), V[0] - energy, 0.5 * (energy + momentum)])
 
+    def assemble(g):
+        mass = g[0] + g[1] + g[2]
+        sound = a * (g[2] - g[0])
+        heat = a * a / (gamma - 1) * (g[0] + g[2])
+        return jnp.stack([mass, u * mass + sound, 0.5 * u * u * mass + u * sound + heat])
+
+    return project, assemble
+
+
+def _stencil(n):
+    """Slices that pick the six cells around every face from n cells."""
+    return [slice(k, k + n - 5) for k in range(6)]
+
+
+def face_states(U, gamma, params, reconstruct=weno5):
+    """Finite-volume form: primitive states on both sides of every face, from cell averages of the conserved variables.
+
+    Same faces as `face_flux`. In one dimension no quadrature is needed: face values of conserved variables are point values.
+    """
+    W = prim(U, gamma)
+    stencil = _stencil(U.shape[1])
+    project, assemble = _characteristic(0.5 * (W[:, stencil[2]] + W[:, stencil[3]]), gamma)
+    V = [project(U[:, s]) for s in stencil]
+    left = prim(assemble(reconstruct(*V[:5], *params)), gamma)
+    right = prim(assemble(reconstruct(*V[:0:-1], *params)), gamma)
+    return keep_positive(left, W[:, stencil[2]]), keep_positive(right, W[:, stencil[3]])
+
+
+def face_flux(U, gamma, params, reconstruct=weno5):
+    """Numerical flux at every face whose six-cell stencil lies inside U, conserved values with ghost cells included.
+
+    With 4 ghost cells per side that is the n + 1 faces of the interior and one more on each side. `reconstruct` may be any
+    five-point formula with the interface of `weno5`. The last entry of params is boost, the ones before it go to `reconstruct`.
+    """
+    *shape, boost = params
+    W = prim(U, gamma)
+    F = flux(W, gamma)
+    c = sound_speed(W, gamma)
+    speeds = jnp.abs(jnp.stack([W[1] - c, W[1], W[1] + c]))
+
+    stencil = _stencil(U.shape[1])
+    speed = speeds[:, stencil[0]]
+    for s in stencil[1:]:
+        speed = jnp.maximum(speed, speeds[:, s])
+    speed = boost * speed
+
+    project, assemble = _characteristic(0.5 * (W[:, stencil[2]] + W[:, stencil[3]]), gamma)
     plus, minus = [], []
     for s in stencil:
         f, q = project(F[:, s]), speed * project(U[:, s])
         plus.append(0.5 * (f + q))
         minus.append(0.5 * (f - q))
-    g = weno5(*plus[:5], eps) + weno5(*minus[:0:-1], eps)
-
-    mass = g[0] + g[1] + g[2]
-    sound = a * (g[2] - g[0])
-    heat = a * a / (gamma - 1) * (g[0] + g[2])
-    return jnp.stack([mass, u * mass + sound, 0.5 * u * u * mass + u * sound + heat])
+    return assemble(reconstruct(*plus[:5], *shape) + reconstruct(*minus[:0:-1], *shape))

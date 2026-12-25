@@ -17,6 +17,7 @@ Traced parameters (th, k4):
 import jax.numpy as jnp
 
 from ..euler import sound_speed
+from .positivity import keep_positive
 
 GHOST = 3
 DEFAULTS = (2.0, 1.0)
@@ -75,12 +76,5 @@ def face_states(W, dtdx, gamma, params):
     b = h * jnp.where(u < 0, entropy, 0)
     left_face = W - to_left - jnp.stack([a + b, a * c_rho, a * c * c])
 
-    right_face, left_face = _keep_positive(right_face, W), _keep_positive(left_face, W)
+    right_face, left_face = keep_positive(right_face, W), keep_positive(left_face, W)
     return right_face[:, :-1], left_face[:, 1:]
-
-
-def _keep_positive(face, W):
-    """Fall back to the cell value where tracing gives a negative density or pressure. First order there, and the
-    update itself is still checked by the time loop. A NaN passes through unchanged."""
-    bad = (face[0] <= 0) | (face[2] <= 0)
-    return jnp.where(bad, W, face)

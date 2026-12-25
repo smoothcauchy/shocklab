@@ -13,9 +13,14 @@ cons(W, gamma) -> U        prim(U, gamma) -> W        flux(W, gamma) -> F       
 
 # shocklab.schemes
 @dataclass(frozen=True)
-class Scheme: name: str; recon: str; riemann: str; integrator: str; cfl: float     # static, hashable
+class Scheme: name: str; recon: str; riemann: str; integrator: str; cfl: float; params: tuple | None = None   # static, hashable
 SCHEMES: dict[str, Scheme]             # "plm" and "weno5" are required for Stage 1
 default_params(scheme) -> jax.Array    # traced continuous parameters, e.g. (th, k4) = (2, 1) for PLM
+scalar_edge(scheme, Q, params=None) -> values   # the reconstruction on a scalar: (..., n) cell values, ordered from upwind to downwind, give the
+                                                # value at the downwind edge of cells 2 .. n-3, as (..., n - 4). "split" schemes read Q as point values
+                                                # of a flux, all others as cell averages. The formula is the same.
+# Stage 2 names: plm plm_minmod plm_mc plm_rk2 plm_rk3 plm_llf plm_hll plm_exact ppm84 ppm08 ppm08_rk3 weno5 weno5z teno5 mp5 mpweno5 fv_weno5 fv_weno5z
+# Integrators: "trace" (single step), "ssprk2", "ssprk3"
 
 # shocklab.march
 class Result(NamedTuple): U; t; steps; ok          # ok is False after a NaN, rho <= 0 or p <= 0 (never masked)

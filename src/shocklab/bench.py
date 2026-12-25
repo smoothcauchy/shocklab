@@ -26,19 +26,31 @@ MIN_REPEATS, MAX_SPREAD = 7, 1.20  # protocol section 3
 
 @partial(jax.jit, static_argnames=("scheme", "bc", "steps"))
 def _block(U0, loops, dx, t_end, gamma, params, cfl, scheme, bc, steps):
-    """March `steps` steps from U0, `loops` times over, with the same step function and step control as march.run."""
+    """March `steps` steps from U0, `loops` times over, with the same step function and step control as march.run.
+
+    A leading batch axis on U0 is mapped over, so that many independent runs share each step.
+    """
+
+    def march_block(U):
+        s = march.initial_state(U, gamma, ramp=True)
+        step = lambda s, _: (march.advance(s, dx, t_end, gamma, params, cfl, scheme, bc), None)
+        return lax.scan(step, s, None, length=steps)[0].U
+
+    march_all = march_block if U0.ndim == 2 else jax.vmap(march_block)
 
     def solve(_, previous):
         # Adding 0 * previous makes each pass depend on the last, so the compiler cannot move work out of the loop.
-        s = march.initial_state(U0 + 0 * previous, gamma, ramp=True)
-        step = lambda s, _: (march.advance(s, dx, t_end, gamma, params, cfl, scheme, bc), None)
-        return lax.scan(step, s, None, length=steps)[0].U
+        return march_all(U0 + 0 * previous)
 
     return lax.fori_loop(0, loops, solve, jnp.zeros_like(U0))
 
 
-def time_scheme(problem, scheme, n, dtype, repeats=7) -> dict:
+def time_scheme(problem, scheme, n, dtype, repeats=7, batch=None) -> dict:
     """Time one scheme on one problem with n cells, using its default parameters and Courant number.
+
+    With `batch`, that many copies are marched together. step_seconds is then the time per step of the whole batch, and
+    ns_per_cell_step is per cell of the whole batch. A GPU spends most of a small single run launching work, so only a large
+    batch shows what the arithmetic costs.
 
     step_seconds is the median over repeats of the time per step inside a compiled block. solve_seconds multiplies it by
     the step count of a full run, so it excludes compilation and data transfer. within_protocol is False if there were
@@ -56,6 +68,8 @@ def time_scheme(problem, scheme, n, dtype, repeats=7) -> dict:
     total_steps = int(full.steps)
     steps = max(1, min(total_steps, MAX_BLOCK_STEPS))
 
+    if batch is not None:
+        U0 = jnp.repeat(U0[None], batch, axis=0)
     params = default_params(scheme)
     traced = [jnp.asarray(v, dtype) for v in (dx, problem.t_end, problem.gamma, params, scheme.cfl)]
     start = time.perf_counter()
@@ -87,7 +101,8 @@ def time_scheme(problem, scheme, n, dtype, repeats=7) -> dict:
         "steps": total_steps,
         "ok": bool(full.ok),
         "step_seconds": median,
-        "ns_per_cell_step": median / n * 1e9,
+        "batch": batch,
+        "ns_per_cell_step": median / (n * (batch or 1)) * 1e9,
         "solve_seconds": median * total_steps,
         "max_over_min": spread,
         "repeats": repeats,
