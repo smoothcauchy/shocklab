@@ -126,6 +126,14 @@ labels, and WENO5 without a positivity fix fails within two steps.
 The PLMDE and WENO columns of Table X appear swapped: our PLM takes 121/213/396 steps, matching the 121/212/395 printed
 under WENO.
 
+## Second implementation (Gate 1)
+
+`verification/second_implementation.py` was written without reading the package solver. WENO5 agrees with the package to round-off. PLM on Sod
+differs by 7-11%, fully explained by two choices the 2004 paper leaves open: the Riemann solver, and the reference state of the characteristic
+tracing. The four combinations span 7.67e-3 to 9.98e-3 at N = 100, and the published value lies inside that range at every N.
+**So the WENO5/PLM error ratio on Sod is 1.8 to 2.1 depending on details nobody states.** Quote it with that spread. Not a fully blind test: the
+published numbers were known to its author, and both codes share the same reading of the WENO5 variant.
+
 ## Mistakes caught while probing
 
 - The first expansion probe stopped too late. The numerical shock reached the boundary, silently capping the error at +11%.

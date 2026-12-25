@@ -1,0 +1,106 @@
+Raw output of second_implementation.py, float64, one CPU thread.
+Implementation frozen before the first comparison with published numbers.
+SHA-256 at freezing: 394ef3d88a77b8da4ed108aacc7fbf97583c31a9f403ef95a0ad335bb41ed4fd
+
+=== second_implementation.py checks ===
+Exact Riemann solver, 2000 random problems: largest relative difference from shocklab.exact 1.0e-14, from its mirror image 2.6e-15
+Eigenvectors, 200 random states: largest entry of L R - I and L A R - diag(speeds) 2.6e-14
+Mirrored Sod, PLMDE: largest difference 3.2e-15
+Mirrored Sod, WENO5: largest difference 3.6e-15
+
+Entropy wave, 4 periods, E1 on density. PLMDE: cell averages, CFL 0.9. WENO5: point values, CFL 0.6 * (16/N)^(2/3), so dt ~ dx^(5/3)
+scheme       N          E1   order   steps   drift of mass, momentum, energy
+PLMDE       32   5.431e-03     nan     359   [2.2e-16 9.1e-17 3.0e-16]
+PLMDE       64   1.243e-03    2.13     690   [0.0e+00 4.5e-17 4.4e-16]
+PLMDE      128   2.755e-04    2.17    1351   [0.e+00 0.e+00 3.e-16]
+PLMDE      256   6.343e-05    2.12    2672   [4.4e-16 9.1e-17 1.3e-15]
+PLMDE      512   1.466e-05    2.11    5315   [4.4e-16 4.5e-17 1.5e-16]
+WENO5       16   3.061e-03     nan     277   [3.3e-16 9.1e-17 3.0e-16]
+WENO5       32   1.144e-04    4.74     816   [0.0e+00 3.6e-16 7.4e-16]
+WENO5       64   3.537e-06    5.02    2527   [1.6e-15 2.7e-16 1.5e-16]
+WENO5      128   1.097e-07    5.01    7958   [5.6e-16 3.6e-16 1.5e-16]
+WENO5      256   3.344e-09    5.04   25202   [4.4e-16 9.1e-17 1.8e-15]
+
+Riemann problems, E1 on density against exact cell averages
+problem             scheme        N=100      N=200      N=400      N=800   orders
+sod                 PLMDE     2.946e-03  1.864e-03  9.173e-04  4.421e-04   0.66 1.02 1.05   drift at N=800 9.7e-16
+sod                 WENO5     9.484e-03  5.186e-03  2.596e-03  1.260e-03   0.87 1.00 1.04   drift at N=800 1.0e-15
+lax                 PLMDE     1.645e-02  1.021e-02  4.786e-03  3.559e-03   0.69 1.09 0.43   drift at N=800 6.1e-15
+lax                 WENO5     2.214e-02  1.417e-02  7.316e-03  4.422e-03   0.64 0.95 0.73   drift at N=800 4.5e-15
+double_rarefaction  PLMDE     2.002e-02  1.096e-02  5.923e-03  3.373e-03   0.87 0.89 0.81   drift at N=800 3.6e-15
+double_rarefaction  WENO5     2.199e-02  1.273e-02  7.540e-03  5.144e-03   0.79 0.76 0.55   drift at N=800 1.2e-15
+collision           PLMDE     2.047e-02  1.349e-02  7.889e-03  6.183e-03   0.60 0.77 0.35   drift at N=800 5.8e-14
+collision           WENO5     2.576e-02  1.440e-02  7.945e-03  5.083e-03   0.84 0.86 0.64   drift at N=800 4.1e-14
+
+=== second_implementation.py published ===
+
+Sod, E_GR on density: exact solution sampled at cell centres
+scheme      N        here   published  here/pub - 1  steps   drift of mass, momentum, energy
+PLMDE     100   7.884e-03   8.220e-03         -4.1%     78   [5.9e-16 0.0e+00 3.2e-16]
+PLMDE     200   4.205e-03   4.480e-03         -6.1%    127   [2.0e-16 0.0e+00 9.7e-16]
+PLMDE     400   2.406e-03   2.620e-03         -8.2%    224   [5.9e-16 1.3e-16 8.1e-16]
+WENO5     100   1.662e-02   1.580e-02         +5.2%    101   [1.e-16 0.e+00 3.e-16]
+WENO5     200   8.662e-03   8.240e-03         +5.1%    175   [1.8e-16 3.1e-16 4.6e-16]
+WENO5     400   4.662e-03   4.470e-03         +4.3%    321   [6.1e-16 2.9e-16 5.1e-16]
+
+Shu-Osher, E_GR on density against cell averages of the two cached references (25,600 cells)
+scheme  start         N    vs muscl     vs weno   published  muscl/pub - 1  steps   drift of mass, momentum, energy
+PLMDE   averages    200   1.821e-02   1.820e-02   1.858e-02          -2.0%    216   [1.1e-15 7.1e-16 1.4e-15]
+PLMDE   averages    400   1.841e-02   1.839e-02   1.837e-02          +0.2%    404   [1.7e-15 3.6e-16 2.8e-15]
+PLMDE   averages    800   1.655e-02   1.652e-02   1.669e-02          -0.9%    788   [5.5e-16 3.9e-15 6.5e-15]
+WENO5   averages    200   2.260e-02   2.259e-02   2.104e-02          +7.4%    309   [2.8e-16 3.6e-16 4.1e-15]
+WENO5   averages    400   2.024e-02   2.023e-02   1.959e-02          +3.3%    590   [1.1e-15 3.9e-15 4.6e-16]
+WENO5   averages    800   1.660e-02   1.658e-02   1.626e-02          +2.1%   1165   [1.9e-15 1.1e-15 6.5e-15]
+WENO5   points      200   2.334e-02   2.333e-02   2.104e-02         +10.9%    309   [1.9e-15 7.1e-16 4.1e-15]
+WENO5   points      400   2.045e-02   2.043e-02   1.959e-02          +4.4%    590   [2.2e-15 1.1e-15 6.9e-15]
+WENO5   points      800   1.665e-02   1.663e-02   1.626e-02          +2.4%   1165   [1.1e-15 8.9e-15 6.5e-15]
+
+=== After freezing ===
+One change to second_implementation.py: the report number in its docstring was wrong (now UCRL-JRNL-200857). The code is
+identical, checked on the syntax tree. SHA-256 is now 73e40aad93c54038b3cd453d70c6de95cd26d5e6c89b9b41f62063e7613ef745
+
+=== compare.py runs ===
+scheme settings in the package: {'plm': Scheme(name='plm', recon='plm', riemann='hllc', integrator='trace', cfl=0.9), 'weno5': Scheme(name='weno5', recon='weno5', riemann='lf-split', integrator='ssprk3', cfl=0.6)}
+
+`apart` is E1 between the two density fields and `largest` the largest relative difference in one cell.
+Error: E_GR for Sod and Shu-Osher (muscl reference), E1 for the entropy wave.
+problem       scheme      N      second     package  second/pkg - 1      apart   largest         steps  package drift
+sod           PLMDE     100   7.884e-03   8.721e-03          -9.61%    1.8e-03   2.4e-02         78/78        2.2e-17
+sod           PLMDE     200   4.205e-03   4.702e-03         -10.57%    8.7e-04   1.7e-02       127/127        2.2e-17
+sod           PLMDE     400   2.406e-03   2.588e-03          -7.03%    4.8e-04   1.7e-02       224/224        2.2e-17
+sod           WENO5     100   1.662e-02   1.662e-02          +0.00%    8.0e-16   2.7e-15       101/101        3.0e-12
+sod           WENO5     200   8.662e-03   8.662e-03          -0.00%    8.5e-16   4.4e-15       175/175        2.0e-16
+sod           WENO5     400   4.662e-03   4.662e-03          -0.00%    9.0e-16   5.3e-14       321/321        2.0e-16
+shu_osher     PLMDE     200   1.821e-02   1.823e-02          -0.10%    9.2e-05   5.0e-03       216/216        4.6e-16
+shu_osher     PLMDE     400   1.841e-02   1.842e-02          -0.06%    4.7e-05   6.9e-03       404/404        4.6e-16
+shu_osher     PLMDE     800   1.655e-02   1.655e-02          -0.02%    1.1e-05   2.6e-03       788/788        4.6e-16
+shu_osher     WENO5     200   2.260e-02   2.260e-02          +0.00%    3.1e-15   6.2e-14       309/309        5.8e-09
+shu_osher     WENO5     400   2.024e-02   2.024e-02          -0.00%    3.3e-15   1.9e-14       590/590        2.2e-13
+shu_osher     WENO5     800   1.660e-02   1.660e-02          -0.00%    1.0e-14   5.7e-14     1165/1165        2.7e-14
+entropy_wave  PLMDE      32   5.431e-03   5.431e-03          -0.00%    1.6e-15   5.6e-15       359/359        3.0e-16
+entropy_wave  PLMDE      64   1.243e-03   1.243e-03          -0.00%    9.7e-16   4.0e-15       690/690        3.0e-16
+entropy_wave  PLMDE     128   2.755e-04   2.755e-04          -0.00%    1.1e-15   3.6e-15     1351/1351        1.5e-16
+entropy_wave  PLMDE     256   6.343e-05   6.343e-05          -0.00%    3.0e-15   8.7e-15     2672/2672        1.5e-16
+              orders, second: 2.13 2.17 2.12
+              orders, package: 2.13 2.17 2.12
+entropy_wave  WENO5      32   1.144e-04   1.144e-04          -0.00%    2.4e-15   5.8e-15       816/816        4.4e-16
+entropy_wave  WENO5      64   3.537e-06   3.537e-06          -0.00%    9.8e-15   2.3e-14     2527/2527        4.4e-16
+entropy_wave  WENO5     128   1.097e-07   1.097e-07          +0.00%    5.7e-15   2.3e-14     7958/7958        4.4e-16
+entropy_wave  WENO5     256   3.344e-09   3.344e-09          +0.00%    2.6e-14   9.0e-14   25202/25202        4.4e-16
+              orders, second: 5.02 5.01 5.04
+              orders, package: 5.02 5.01 5.04
+
+=== compare.py explain ===
+
+PLMDE with the two open choices swapped. Error is E_GR; `apart` is E1 between it and the package density.
+reference state  flux   problem           error     apart       error     apart       error     apart
+cell mean        exact  sod           7.884e-03     2e-03   4.205e-03     9e-04   2.406e-03     5e-04
+cell mean        exact  shu_osher     1.821e-02     9e-05   1.841e-02     5e-05   1.655e-02     1e-05
+cell mean        HLLC   sod           9.975e-03     1e-03   5.220e-03     8e-04   2.905e-03     4e-04
+cell mean        HLLC   shu_osher     1.821e-02     6e-05   1.842e-02     3e-05   1.655e-02     1e-05
+fastest wave     exact  sod           7.674e-03     2e-03   4.233e-03     8e-04   2.385e-03     4e-04
+fastest wave     exact  shu_osher     1.823e-02     3e-05   1.841e-02     2e-05   1.655e-02     7e-06
+fastest wave     HLLC   sod           8.721e-03     3e-16   4.702e-03     4e-16   2.588e-03     6e-16
+fastest wave     HLLC   shu_osher     1.823e-02     8e-16   1.842e-02     4e-10   1.655e-02     7e-11
+published (GR04)        sod           8.220e-03             4.480e-03             2.620e-03          
+published (GR04)        shu_osher     1.858e-02             1.837e-02             1.669e-02          
