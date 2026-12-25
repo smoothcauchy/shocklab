@@ -6,7 +6,7 @@
 |---|---|
 | 0 Environment | **failed twice** on timing (3 of 24 cases, then 2 of 24). Cause found: the compiler picks a different GPU program in each process. Everything else passes (`docs/gates/stage-0.md`) |
 | 1 Reproduce 2004 | **passed, with limits** at commit 0a993ba (`docs/gates/stage-1.md`). A bug in HLLC was fixed since. Every criterion was measured again and holds, but the gate procedure was not repeated |
-| 2 1D atlas | 18 schemes built and tested independently. Error sweep running. Timings wait for the decision below |
+| 2 1D atlas | 18 schemes built and tested independently. Error sweep complete: 45,144 runs (`results/atlas/tables_errors_only.md`). Timings wait for the decision below, so no scheme is called faster yet |
 | 3 Adiabats | research ahead of schedule: `research/interval`, second version reviewed. Partial result with a known serious flaw |
 | 4 Two dimensions, 5 Tuning | not started |
 | 6 Expansions | studied and reviewed; its gate is not met (`research/expansion/REVIEW.md`) |
