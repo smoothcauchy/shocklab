@@ -44,6 +44,11 @@ def pad(U, n):
     return jnp.concatenate([jnp.repeat(U[:, :1], n, 1), U, jnp.repeat(U[:, -1:], n, 1)], 1)
 
 
+def hold_ends(change):
+    """No wave reaches the three cells at either end, so the exact solution there is the initial state."""
+    return change.at[:, :3].set(0.0).at[:, -3:].set(0.0)
+
+
 def hllc(L, R):
     aL, aR = sound(L), sound(R)
     SL, SR = jnp.minimum(L[1] - aL, R[1] - aR), jnp.maximum(L[1] + aL, R[1] + aR)
@@ -86,7 +91,7 @@ def muscl_step(U, dt, dx):
     rate = jnp.stack([M[1] * s[0] + M[0] * s[1], M[1] * s[1] + s[2] / M[0], M[1] * s[2] + GAMMA * M[2] * s[1]])
     half = M - 0.5 * dt / dx * rate
     F = hllc((half + 0.5 * s)[:, :-1], (half - 0.5 * s)[:, 1:])
-    return U - dt / dx * (F[:, 1:] - F[:, :-1])
+    return U - dt / dx * hold_ends(F[:, 1:] - F[:, :-1])
 
 
 def weno5(a, b, c, d, e):
@@ -116,7 +121,7 @@ def weno_rhs(U, dx):
     c = [to(P[:, i : n - 5 + i]) for i in range(6)]
     back = lambda c: jnp.stack([c.sum(0), (u - a) * c[0] + u * c[1] + (u + a) * c[2], (H - u * a) * c[0] + 0.5 * u * u * c[1] + (H + u * a) * c[2]])
     F = rusanov(prim(back(weno5(*c[:5]))), prim(back(weno5(*c[:0:-1]))))
-    return -(F[:, 1:] - F[:, :-1]) / dx
+    return -hold_ends(F[:, 1:] - F[:, :-1]) / dx
 
 
 def weno_step(U, dt, dx):

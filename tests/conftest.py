@@ -5,4 +5,4 @@ jax.config.update("jax_enable_x64", True)
 
 
 def pytest_configure(config):
-    config.addinivalue_line("markers", "slow: takes more than about five seconds. Deselect with -m 'not slow'.")
+    config.addinivalue_line("markers", "slow: long simulations. Deselect with -m 'not slow'.")

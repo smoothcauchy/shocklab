@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from shocklab import metrics
-from shocklab.exact.riemann import sample, waves
+from shocklab.exact.riemann import waves
 from shocklab.problems import PROBLEMS, WaveJump, expansion
 
 SOD = PROBLEMS["sod"]
