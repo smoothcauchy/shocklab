@@ -1,0 +1,14 @@
+commit 0a993ba, clean checkout
+closed box sod plm N=400 drift walls 5.2e-17 periodic 1.6e-17
+closed box shu_osher plm N=200 drift walls 2.8e-16 periodic 1.1e-16
+closed box shu_osher plm N=800 drift walls 8.3e-17 periodic 1.1e-16
+closed box sod weno5 N=100 drift walls 7.0e-17 periodic 9.7e-17
+closed box sod weno5 N=200 drift walls 9.5e-17 periodic 3.2e-17
+closed box sod weno5 N=400 drift walls 5.2e-17 periodic 1.0e-16
+closed box shu_osher weno5 N=200 drift walls 1.8e-16 periodic 3.3e-16
+closed box shu_osher weno5 N=800 drift walls 8.3e-17 periodic 3.3e-16
+largest conservation drift 6.6e-16 (limit 1e-12)
+[CudaDevice(id=0)]
+377 passed in 168.13s (0:02:48)
+[CpuDevice(id=0)]
+377 passed in 120.66s (0:02:00)

@@ -21,6 +21,16 @@ blast wave plm N=400 ok=True max density 5.732 mass/energy drift 1.4e-16
 sod plm N=400 drift with boundary pressure 7.1e-17
 blast wave weno5 N=400 ok=True max density 5.925 mass/energy drift 2.0e-16
 sod weno5 N=400 drift with boundary pressure 7.1e-17
+closed box sod plm N=100 drift walls 2.5e-17 periodic 4.5e-17
+closed box sod plm N=200 drift walls 3.2e-17 periodic 1.0e-16
+closed box sod plm N=400 drift walls 5.2e-17 periodic 1.6e-17
+closed box shu_osher plm N=200 drift walls 2.8e-16 periodic 1.1e-16
+closed box shu_osher plm N=800 drift walls 8.3e-17 periodic 1.1e-16
+closed box sod weno5 N=100 drift walls 7.0e-17 periodic 9.7e-17
+closed box sod weno5 N=200 drift walls 9.5e-17 periodic 3.2e-17
+closed box sod weno5 N=400 drift walls 5.2e-17 periodic 1.0e-16
+closed box shu_osher weno5 N=200 drift walls 1.8e-16 periodic 3.3e-16
+closed box shu_osher weno5 N=800 drift walls 8.3e-17 periodic 3.3e-16
 largest conservation drift 6.6e-16 (limit 1e-12)
 peak (reported, not gated) N=100 plm E_GR 1.271 ok=True steps 75 weno5 E_GR 0.447 ok=True steps 102
 peak (reported, not gated) N=200 plm E_GR 0.342 ok=True steps 121 weno5 E_GR 0.158 ok=True steps 171
