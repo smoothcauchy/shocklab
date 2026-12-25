@@ -36,7 +36,8 @@ Density is the primary variable. Report velocity and pressure as well, but do no
 - Record commit, dirty flag, device, driver, JAX version, precision, N, step count, CFL and, on the CPU, the processor model and thread count.
 - Samples aim at 1 s each, after one full-length warm-up that is not recorded. Shorter samples catch the GPU while its clock is still rising.
 - **Headline runtimes come from the GPU.** JAX's CPU cost per cell jumps by up to 5x with array size, through code generation and threading. CPU timings are diagnostic.
-- Differences below 10% are ties.
+- Time every case in three sessions, each in its own process. The runtime is the median of the three session medians, and their spread (max/min - 1) is its uncertainty.
+- Differences below 15% are ties.
 
 ## 4. Comparing schemes
 
@@ -98,3 +99,5 @@ Ideal gas, gamma = 1.4, unit domain and jump at x = 0.5 unless stated. States ar
   Both were tested first in `probes/p10_wave_jump.py`.
 - 2026-12-24: three clarifications, approved by the user. (a) `E_GR` uses cell-averaged references where no exact solution exists. (b) Timing samples aim at 1 s after a full warm-up; this
   records a harness change made after the first Gate 0 attempt had failed. (c) CPU records carry processor and thread count, and headline runtimes come from the GPU.
+- 2026-12-24: three sessions per runtime with their spread as uncertainty, and ties raised from 10% to 15%. Approved by the user after Gate 0 had failed with sessions up to 12.3% apart, so 15%
+  was chosen knowing that figure. The limit of 1.20 on max/min within a session is unchanged. The fourth Gate 0 criterion in `PLAN.md` was reworded to match.
